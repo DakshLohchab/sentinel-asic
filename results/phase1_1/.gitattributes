@@ -1,0 +1,5 @@
+# Collapse machine-generated evidence by default in GitHub's Files changed view.
+*.svg linguist-generated=true
+*.csv linguist-generated=true
+*.csv.gz linguist-generated=true
+*.done.json linguist-generated=true

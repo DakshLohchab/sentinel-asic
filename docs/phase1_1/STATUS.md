@@ -4,7 +4,7 @@ Started on codex/sentinel-phase-1-1 from 93258e41108c445f0a3bc51470c04174aa5315d
 
 | Complete | Running | Next | Blocked |
 |---|---|---|---|
-| M0–M5 | M6 | Review | No new external corpus available |
+| M0–M6 | None | Review Phase 1.1 | No unused external corpus or native Windows host available |
 
 ## M0 · Independent audit
 
@@ -33,3 +33,13 @@ Held each verifier and selected 64 ms gate fixed. Compared probability alone, lo
 Kept archived R0, the original gate and calibration timelines identical. At shared t=.41, hits for B/C/D/E1/E4 were 410/413/408/410/412 of 800. C used 11,592 candidate bins and D 11,324 before its background cost. E1/E4 each used 11,368 before scans. Validation recall matching gives t=.42/.40/.41/.42 for C/D/E1/E4. See full/m5/{goertzel_grid.csv,cuts.json}. The initial spectral sweep ran separately before the prefix fit.
 
 Kept the frozen R4 verifier and wake policy. Added one linear score at each of three partial durations, trained on 1,709 training-gate windows. The calibration cutoff skips 200 windows but loses 3 of 73 hits, within the preset half-point allowance. Negative rate remains 1/h. See full/m5/{early_grid.csv,frozen.json,prefix.npz}. Fourteen new tests passed. Next, charge all work on confirmation speakers and separate long negatives. Resume with python scripts/run_phase1_1.py --mode full --stage policies.
+
+## M6 · Frozen confirmation and reporting
+
+Hypothesis — a calibrated R4 listener might preserve useful recall at one negative wake/h. Moved only the input from calibration to confirmation, holding the gate, weights and decisions fixed. Primary hits were 57/43/19/0/1 out of 330 in each condition. Recall was 7.27% versus 9.13% on calibration, and 29 wakes occurred in 10 h versus two in 2 h. All primary hits were retry decisions. At most 912/1,650 words could satisfy the two-end timing requirement before cooldown. Removed twins had no wakes at those insertion windows and one unmatched wake. See full/m6/{metrics.csv,paired.csv.gz,sources.json} and full/summary/{pooled.csv,intervals.csv,counterfactual.csv,verifier_work.csv}.
+
+Hypothesis — avoiding periodic sensing might make adaptive order cheaper. Held R0, gates, windows and thresholds fixed. In a quiet minute D performed 240,128 recurrence steps without classifying. B/C/E and the new gate made zero spectral or classifier calls. Across 40,800 seconds of target-present and long negative input, D/E1/E4 cost 2.36/1.40/5.39% more than C. Only C saved as much as 4.04% versus B. Validation recall matching did not fix the negative rate. See full/idle_minute.csv, full/summary/break_even.csv and full/figures/05_work.png.
+
+Hypothesis — stopping unpromising R4 windows might save 30% of transforms. Held the primary gate, retry and full decision fixed. The partial checks saved 1.66% of FFTs and lost five hits while increasing raw reads. The negative rate remained 2.90/h. See full/m6/*_early.csv.gz and full/figures/07_prefix.png.
+
+All three questions failed. Retire this NSSE design and preserve the controls. Short looping sources limit generalization. Wall time and operation counts cannot establish hardware power. The Linux suite passed 51 tests without skips, a fresh synthetic run completed, and 107 baseline blobs and the local original evidence checksums matched. A separate Goertzel replay agreed on counts for all nine settings. See REPORT.md, full/{pytest.txt,verification.log,confirmation.log}, and docs/phase1_1/REPRODUCE.md. Regenerate the report figures with `python scripts/run_phase1_1.py --mode full --stage plots`. Start or resume a separate reproduction with `python scripts/run_phase1_1.py --mode full --output data/reproduction`. Next action is review. No Phase 2 work has started.

@@ -105,6 +105,9 @@ def main():
         previous=key
         if args.stage==stage:
             return
+    if args.mode=="full" and not (out/"summary/spectral_latency.csv.gz").exists():
+        from replay_phase1_1 import replay
+        replay(out)
     from sentinel.p11.plots import draw
     draw(out)
 
