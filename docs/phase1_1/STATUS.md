@@ -4,7 +4,7 @@ Started on codex/sentinel-phase-1-1 from 93258e41108c445f0a3bc51470c04174aa5315d
 
 | Complete | Running | Next | Blocked |
 |---|---|---|---|
-| M0–M3 | M4 | M5–M6 | No new external corpus available |
+| M0–M4 | M5 | M6 | No new external corpus available |
 
 ## M0 · Independent audit
 
@@ -23,3 +23,7 @@ Changed only hard-negative inclusion at fixed training steps. Mined 1,500 of 6,4
 ## M3 · Capture with one fixed model
 
 Changed only schedule and gate, using seed 7319 R4 and P(GO) ≥ .41 on identical development streams. Legacy, rolling and new 64/128/256 ms retry opportunity fractions were .717/1/.910/.909/.903. At 128 ms a retry improved mean coverage .791 to .845. Selected 64 ms by opportunity. It reaches .891 with one-to-one assignment. The 98% target was missed. Busy time rose from .295 to .408. See full/m3/{paths.csv,means.csv,gate.json}. Next, calibrate under a negative-hour constraint. Resume with python scripts/run_phase1_1.py --mode full --stage capture.
+
+## M4 · Wake calibration
+
+Held each verifier and selected 64 ms gate fixed. Compared probability alone, log odds plus margin, confirmation and suppression on calibration speakers only. Seed 7319 obtained .725 recall at 506.5 negative wakes/h with the old .41 cutoff. With the one-per-hour constraint, probability and margin alone tied at .08375. Temporal confirmation increased this to .09125. Highest recall was .7575 at 1,210/h. Two negative hours make the tail uncertain. See full/m4/{comparisons.csv,curve_*.csv.gz,operating.json,monitoring.csv}. Next, hold Goertzel candidates constant for the separate cost test. Resume with python scripts/run_phase1_1.py --mode full --stage calibrate.
