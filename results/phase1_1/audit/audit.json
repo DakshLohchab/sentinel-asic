@@ -1,0 +1,43 @@
+{
+  "outcomes": {
+    "hit": 1236,
+    "no_wake": 387,
+    "no_timed_edge": 339,
+    "cooldown": 29,
+    "busy": 19
+  },
+  "opportunities": 1652,
+  "thresholds_equal": true,
+  "paired": [
+    [
+      769,
+      1
+    ],
+    [
+      5,
+      1235
+    ]
+  ],
+  "pre_insertion": 313,
+  "speech": {
+    "hits": 1236.0,
+    "wakes": 1829.0,
+    "hours": 3.4304,
+    "triggers": 4579.0,
+    "boundary32": 1512.0,
+    "candidates": 4151.0,
+    "full": 3783.0,
+    "refreshes": 111910.0
+  },
+  "negative": {
+    "condition": "negative",
+    "hits": 0,
+    "wakes": 3489,
+    "hours": 10.000497777777777,
+    "triggers": 13650,
+    "boundary32": 5794,
+    "candidates": 12475,
+    "full": 11604,
+    "refreshes": 308386
+  }
+}
