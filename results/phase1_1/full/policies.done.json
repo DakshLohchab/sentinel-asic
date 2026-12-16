@@ -1,0 +1,9 @@
+{
+  "key": "170c2ce66d734ea5",
+  "elapsed_s": 24.020260870005586,
+  "artifacts": {
+    "m5/early_grid.csv": "8a8ef3d82811f82faebb941f6948ec8b4ee0c9077ffbec6a99e991d9e5ca0aa4",
+    "m5/frozen.json": "249279b27d93b9f7a3750a6677965c3cb53a0379b47d70ac1c0597030af7d222",
+    "m5/prefix.npz": "435432c2b09d6e5263073250657f3aa30b88aef51e7dd1c782868153cc22a359"
+  }
+}

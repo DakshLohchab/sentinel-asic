@@ -4,7 +4,7 @@ Started on codex/sentinel-phase-1-1 from 93258e41108c445f0a3bc51470c04174aa5315d
 
 | Complete | Running | Next | Blocked |
 |---|---|---|---|
-| M0–M4 | M5 | M6 | No new external corpus available |
+| M0–M5 | M6 | Review | No new external corpus available |
 
 ## M0 · Independent audit
 
@@ -27,3 +27,9 @@ Changed only schedule and gate, using seed 7319 R4 and P(GO) ≥ .41 on identica
 ## M4 · Wake calibration
 
 Held each verifier and selected 64 ms gate fixed. Compared probability alone, log odds plus margin, confirmation and suppression on calibration speakers only. Seed 7319 obtained .725 recall at 506.5 negative wakes/h with the old .41 cutoff. With the one-per-hour constraint, probability and margin alone tied at .08375. Temporal confirmation increased this to .09125. Highest recall was .7575 at 1,210/h. Two negative hours make the tail uncertain. See full/m4/{comparisons.csv,curve_*.csv.gz,operating.json,monitoring.csv}. Next, hold Goertzel candidates constant for the separate cost test. Resume with python scripts/run_phase1_1.py --mode full --stage calibrate.
+
+## M5 · Independent spectral and temporal tests
+
+Kept archived R0, the original gate and calibration timelines identical. At shared t=.41, hits for B/C/D/E1/E4 were 410/413/408/410/412 of 800. C used 11,592 candidate bins and D 11,324 before its background cost. E1/E4 each used 11,368 before scans. Validation recall matching gives t=.42/.40/.41/.42 for C/D/E1/E4. See full/m5/{goertzel_grid.csv,cuts.json}. The initial spectral sweep ran separately before the prefix fit.
+
+Kept the frozen R4 verifier and wake policy. Added one linear score at each of three partial durations, trained on 1,709 training-gate windows. The calibration cutoff skips 200 windows but loses 3 of 73 hits, within the preset half-point allowance. Negative rate remains 1/h. See full/m5/{early_grid.csv,frozen.json,prefix.npz}. Fourteen new tests passed. Next, charge all work on confirmation speakers and separate long negatives. Resume with python scripts/run_phase1_1.py --mode full --stage policies.
