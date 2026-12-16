@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.nb[ci]
+.cache/
+data/*
+!data/README.md
+!data/manifests/
+data/manifests/*.csv
+results/smoke/
+*.part
+.vscode/
+models/smoke/

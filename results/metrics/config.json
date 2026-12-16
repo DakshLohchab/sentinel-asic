@@ -1,0 +1,126 @@
+{
+  "seed": 2027,
+  "audio": {
+    "rate": 16000,
+    "frame": 256,
+    "history": 1024,
+    "frames": 64,
+    "groups": 8,
+    "bins": [
+      125,
+      250,
+      375,
+      500,
+      625,
+      750,
+      875,
+      1000,
+      1250,
+      1500,
+      1750,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000
+    ],
+    "log_floor": 1e-12
+  },
+  "detector": {
+    "alpha": 0.0625,
+    "gain": 2.4,
+    "delta": 0.002,
+    "attack": 2,
+    "release": 6,
+    "hysteresis": 0.65,
+    "startup": 24,
+    "timeout": 100,
+    "recovery_alpha": 0.2,
+    "cooldown": 80
+  },
+  "noise": {
+    "beta": 0.125,
+    "period": 4,
+    "stale": 320,
+    "normalization": "median",
+    "strength": 0.8
+  },
+  "train": {
+    "hidden": 16,
+    "lr": 0.003,
+    "batch": 256,
+    "patience": 9,
+    "shift_ms": 90,
+    "gain_db": 6,
+    "silence_probability": 0.15,
+    "competition_probability": 0.12,
+    "noise_probability": 0.65,
+    "snrs": [
+      20,
+      10,
+      0,
+      -5
+    ]
+  },
+  "modes": {
+    "ECO": [
+      0.45,
+      0.15
+    ],
+    "BALANCED": [
+      0.75,
+      0.05
+    ],
+    "PRECISION": [
+      0.92,
+      0.01
+    ]
+  },
+  "evaluation": {
+    "stride": 16,
+    "snrs": [
+      "clean",
+      20,
+      10,
+      0,
+      -5
+    ],
+    "slot_frames": 128,
+    "match_seconds": [
+      0.2,
+      1.95
+    ],
+    "recall_goal": 0.95,
+    "false_per_hour_goal": 1,
+    "candidate_reduction_goal": 0.3
+  },
+  "smoke": {
+    "max_go": 64,
+    "ratio": 5,
+    "repeats": 2,
+    "epochs": 4,
+    "eval_go": 8,
+    "validation_go": 8,
+    "negative_hours": 0.01
+  },
+  "full": {
+    "max_go": 10000,
+    "ratio": 40,
+    "repeats": 8,
+    "epochs": 65,
+    "eval_go": 10000,
+    "validation_go": 10000,
+    "negative_hours": 10.0
+  },
+  "external": [],
+  "run": {
+    "max_go": 10000,
+    "ratio": 40,
+    "repeats": 8,
+    "epochs": 65,
+    "eval_go": 10000,
+    "validation_go": 10000,
+    "negative_hours": 10.0
+  },
+  "mode": "full"
+}

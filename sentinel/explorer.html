@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTINEL · Phase 1 results</title>
+<style>
+:root{--ink:#172f45;--sea:#006e66;--border:#d3dee3;--bg:#f3f6f7;--muted:#566c7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{background:var(--ink);color:white}header>div,main{width:min(1170px,94%);margin:auto}
+header>div,.row,.controls,.brand,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header>div,.row{justify-content:space-between}header>div{padding:17px 0}.brand{letter-spacing:.15em;font-size:19px;font-weight:750}
+.tag,small,th,label span{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.tag{border:1px solid #507080;padding:4px 10px;border-radius:4px;color:#9bf0df}
+main{padding:26px 0 60px}h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,33px);letter-spacing:-.035em}h2{font-size:19px;letter-spacing:-.02em}
+p{color:var(--muted)}label span,small{display:block;color:var(--muted);margin-bottom:5px}
+select,button,a{font:inherit;color:var(--ink);background:white;border:1px solid #bfced6;border-radius:6px;padding:8px 12px;cursor:pointer;text-decoration:none}
+button:hover,a:hover,select:hover{border-color:var(--sea);color:var(--sea)}:focus-visible{outline:3px solid #af671e}
+section,article{background:white;border:1px solid var(--border);border-radius:10px;margin-top:19px;overflow:hidden}
+section{padding:18px 22px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:right;padding:11px 15px;font-variant-numeric:tabular-nums;border-bottom:1px solid #e1e8ec}
+th{color:var(--muted);background:#f9fbfc}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}
+tbody tr:last-child{background:#e6f6f2;color:#005b54}tbody tr:last-child td{border-bottom:none}
+b{display:inline-grid;place-items:center;background:var(--ink);color:white;width:26px;height:26px;border-radius:5px;margin-right:10px}
+tr:last-child b{background:var(--sea)}.bar{display:inline-block;width:74px;background:#dce6eb;margin-right:12px;vertical-align:middle;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:7px;background:#446ac0}tr:last-child .bar i{background:var(--sea)}
+#context{font-size:13px;border-top:1px solid var(--border);padding:11px 16px}.details{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#stack{display:flex;border-radius:5px;overflow:hidden;height:14px;margin:10px 0}.legend{display:flex;gap:16px;font-size:13px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#image{display:block;width:min(850px,100%);max-height:530px;object-fit:contain;margin:26px auto 8px}
+#chart{max-width:min(510px,82vw);text-overflow:ellipsis}#note{padding-top:10px;font-size:13px}nav{gap:8px}
+footer{font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:760px){.details{grid-template-columns:1fr}.controls{gap:10px}section{padding:14px}.bar{display:none}th,td{padding:10px}#chart{width:100%}nav{max-width:100%}}
+</style></head>
+<body><header><div><div class="brand"><svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true">
+<path d="M2 15v3m6-9v14M14 2v28m6-19v11m6-17v22m6-14v6" stroke="#62d5bb" stroke-width="3.5" stroke-linecap="round"/></svg>SENTINEL</div>
+<div class="tag">Phase 1 &nbsp; / &nbsp; %%MODE%% RUN</div></div></header>
+<main><div class="row"><div><h1>Acoustic wake-up results</h1><p>Keyword “go” · Floating-point CPU reference · Speech Commands V2</p></div>
+<div class="controls"><label><span>Stream</span><select id="condition">
+<option value="pooled">All speech conditions</option><option value="clean">Clean speech</option>
+<option value="20">20 dB</option><option value="10">10 dB</option><option value="0">0 dB</option><option value="-5">−5 dB</option><option value="negative">Negative only</option></select></label>
+<label><span>C and D mode</span><select id="mode"><option>ECO</option><option selected>BALANCED</option><option>PRECISION</option></select></label></div></div>
+<article><div class="scroll"><table><thead><tr><th>Architecture</th><th>Recall</th><th>F1</th><th>False / h</th>
+<th>Mean bins</th><th>Goertzel steps / s</th><th>Median latency</th></tr></thead><tbody id="body"></tbody></table></div><p id="context"></p></article>
+<section class="details">
+<div><small>NSSE · Exit distribution</small><div id="stack"></div><div id="legend" class="legend"></div></div>
+<div><small>NSSE compared with event-triggered full spectrum</small><h2 id="savings"></h2>
+<p id="detail"></p></div></section>
+<section><div class="row"><h2>Research figures</h2><nav><button id="prev" aria-label="Previous chart">←</button><select aria-label="Research figure" id="chart"></select>
+<button id="next" aria-label="Next chart">→</button><a id="open" target="_blank" rel="noopener">Open SVG</a></nav></div>
+<p id="note">Figures show their original experiment settings. The controls above change the comparison table and exit distribution.</p>
+<img id="image" alt=""></section>
+<footer>All time intervals refer to monitored audio. The same held-out recordings recur across conditions. Computation counts do not measure ASIC power.</footer>
+</main>
+<script>
+const records=%%RECORDS%%, charts=%%CHARTS%%;
+const get=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('en-US'), pct=n=>n==null?'—':(100*n).toFixed(1)+'%';
+function draw(){
+ const name=get('mode').value, c=get('condition').value;
+ const [a,b,f,d]=['A','B','C_'+name,'D_'+name].map(n=>records.find(r=>r.name===n && r.condition===c));
+ const labels=['Sliding full spectrum','Triggered full spectrum','Fixed order','NSSE'];
+ get('body').innerHTML=[a,b,f,d].map((r,i)=>'<tr><td><b>'+r.name[0]+'</b>'+labels[i]+'</td><td>'+pct(r.recall)+'</td><td>'+pct(r.f1)+'</td><td>'+r.false_per_hour.toFixed(1)+'</td><td>'+r.mean_bins.toFixed(2)+'</td><td><span class="bar"><i style="width:'+Math.min(100,r.recurrence_rate/a.recurrence_rate*100)+'%"></i></span>'+fmt(r.recurrence_rate)+'</td><td>'+(r.median_ms==null?'—':fmt(r.median_ms)+' ms')+'</td></tr>').join('');
+ get('context').textContent=(d.seconds/3600).toFixed(3)+' monitored hours  ·  '+fmt(d.keywords)+' GO annotations  ·  '+fmt(d.candidates)+' completed triggered windows  ·  '+fmt(d.fp)+' false NSSE wakes';
+ const weights=[d.exit_4,d.exit_8,d.exit_16].map(v=>v/Math.max(1,d.candidates)), colors=['#007f79','#4669be','#192f45'];
+ get('stack').innerHTML=weights.map((w,i)=>'<span style="width:'+100*w+'%;background:'+colors[i]+'"></span>').join('');
+ get('legend').innerHTML=weights.map((w,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+[4,8,16][i]+' bins · '+pct(w)+'</span>').join('');
+ const diff=1-d.recurrence_rate/b.recurrence_rate;
+ get('savings').textContent=pct(Math.abs(diff))+(diff>=0?' fewer':' more')+' Goertzel steps';
+ get('detail').textContent=c==='negative'?'No GO annotations in this stream. Recall is undefined.':'Recall difference '+((d.recall-b.recall)*100).toFixed(2)+' percentage points · '+fmt(d.tp)+' matched wakes';
+}
+get('mode').onchange=get('condition').onchange=draw;draw();
+charts.forEach(([id,title],i)=>get('chart').add(new Option(String(i+1).padStart(2,'0')+'  '+title,i)));
+function plot(i){
+ i=(Number(i)+charts.length)%charts.length;get('chart').value=i;
+ get('image').alt=charts[i][1];get('image').src=get('open').href='figures/'+charts[i][0]+'.svg';
+}
+get('chart').onchange=e=>plot(e.target.value);get('next').onclick=()=>plot(+get('chart').value+1);
+get('prev').onclick=()=>plot(+get('chart').value-1);plot(11);
+</script></body></html>

@@ -1,0 +1,66 @@
+2026-12-16 10:53:10,572 Speaker-disjoint official splits verified: {'train': 2112, 'validation': 256, 'test': 250}
+2026-12-16 10:53:10,573 Training key 5e419bedea4d9d7b
+2026-12-16 10:54:48,503 Training / validation counts [24848 81737 24848] / [ 744 9609  744]
+2026-12-16 10:54:49,427 Epoch 1 | loss 0.6299 | validation 0.5289 | balanced accuracy 0.714
+2026-12-16 10:54:50,163 Epoch 2 | loss 0.5190 | validation 0.4875 | balanced accuracy 0.754
+2026-12-16 10:54:50,830 Epoch 3 | loss 0.4990 | validation 0.4526 | balanced accuracy 0.773
+2026-12-16 10:54:51,556 Epoch 4 | loss 0.4889 | validation 0.4536 | balanced accuracy 0.773
+2026-12-16 10:54:52,488 Epoch 5 | loss 0.4854 | validation 0.4552 | balanced accuracy 0.769
+2026-12-16 10:54:53,059 Epoch 6 | loss 0.4795 | validation 0.4445 | balanced accuracy 0.778
+2026-12-16 10:54:53,692 Epoch 7 | loss 0.4758 | validation 0.4572 | balanced accuracy 0.772
+2026-12-16 10:54:54,293 Epoch 8 | loss 0.4696 | validation 0.4527 | balanced accuracy 0.777
+2026-12-16 10:54:54,940 Epoch 9 | loss 0.4710 | validation 0.4386 | balanced accuracy 0.781
+2026-12-16 10:54:55,646 Epoch 10 | loss 0.4650 | validation 0.4321 | balanced accuracy 0.787
+2026-12-16 10:54:56,529 Epoch 11 | loss 0.4610 | validation 0.4265 | balanced accuracy 0.797
+2026-12-16 10:54:57,538 Epoch 12 | loss 0.4635 | validation 0.4315 | balanced accuracy 0.788
+2026-12-16 10:54:58,541 Epoch 13 | loss 0.4591 | validation 0.4236 | balanced accuracy 0.792
+2026-12-16 10:54:59,307 Epoch 14 | loss 0.4536 | validation 0.4256 | balanced accuracy 0.789
+2026-12-16 10:55:00,389 Epoch 15 | loss 0.4545 | validation 0.4293 | balanced accuracy 0.793
+2026-12-16 10:55:01,261 Epoch 16 | loss 0.4513 | validation 0.4400 | balanced accuracy 0.784
+2026-12-16 10:55:02,271 Epoch 17 | loss 0.4456 | validation 0.4235 | balanced accuracy 0.795
+2026-12-16 10:55:03,170 Epoch 18 | loss 0.4457 | validation 0.4292 | balanced accuracy 0.785
+2026-12-16 10:55:04,027 Epoch 19 | loss 0.4436 | validation 0.4363 | balanced accuracy 0.790
+2026-12-16 10:55:04,903 Epoch 20 | loss 0.4431 | validation 0.4292 | balanced accuracy 0.787
+2026-12-16 10:55:05,770 Epoch 21 | loss 0.4452 | validation 0.4233 | balanced accuracy 0.796
+2026-12-16 10:55:06,491 Epoch 22 | loss 0.4395 | validation 0.4263 | balanced accuracy 0.793
+2026-12-16 10:55:07,349 Epoch 23 | loss 0.4429 | validation 0.4218 | balanced accuracy 0.794
+2026-12-16 10:55:08,207 Epoch 24 | loss 0.4388 | validation 0.4177 | balanced accuracy 0.799
+2026-12-16 10:55:09,005 Epoch 25 | loss 0.4375 | validation 0.4179 | balanced accuracy 0.795
+2026-12-16 10:55:09,826 Epoch 26 | loss 0.4369 | validation 0.4200 | balanced accuracy 0.797
+2026-12-16 10:55:10,642 Epoch 27 | loss 0.4373 | validation 0.4307 | balanced accuracy 0.786
+2026-12-16 10:55:11,392 Epoch 28 | loss 0.4415 | validation 0.4294 | balanced accuracy 0.785
+2026-12-16 10:55:12,131 Epoch 29 | loss 0.4409 | validation 0.4151 | balanced accuracy 0.793
+2026-12-16 10:55:12,853 Epoch 30 | loss 0.4336 | validation 0.4215 | balanced accuracy 0.793
+2026-12-16 10:55:13,603 Epoch 31 | loss 0.4391 | validation 0.4192 | balanced accuracy 0.797
+2026-12-16 10:55:14,381 Epoch 32 | loss 0.4367 | validation 0.4126 | balanced accuracy 0.799
+2026-12-16 10:55:15,061 Epoch 33 | loss 0.4343 | validation 0.4200 | balanced accuracy 0.790
+2026-12-16 10:55:15,872 Epoch 34 | loss 0.4372 | validation 0.4228 | balanced accuracy 0.797
+2026-12-16 10:55:16,594 Epoch 35 | loss 0.4340 | validation 0.4164 | balanced accuracy 0.800
+2026-12-16 10:55:17,427 Epoch 36 | loss 0.4369 | validation 0.4155 | balanced accuracy 0.799
+2026-12-16 10:55:18,351 Epoch 37 | loss 0.4329 | validation 0.4120 | balanced accuracy 0.804
+2026-12-16 10:55:19,346 Epoch 38 | loss 0.4321 | validation 0.4207 | balanced accuracy 0.795
+2026-12-16 10:55:20,210 Epoch 39 | loss 0.4325 | validation 0.4134 | balanced accuracy 0.802
+2026-12-16 10:55:20,981 Epoch 40 | loss 0.4326 | validation 0.4294 | balanced accuracy 0.786
+2026-12-16 10:55:21,735 Epoch 41 | loss 0.4336 | validation 0.4089 | balanced accuracy 0.800
+2026-12-16 10:55:22,522 Epoch 42 | loss 0.4320 | validation 0.4095 | balanced accuracy 0.803
+2026-12-16 10:55:23,220 Epoch 43 | loss 0.4305 | validation 0.4187 | balanced accuracy 0.794
+2026-12-16 10:55:23,831 Epoch 44 | loss 0.4284 | validation 0.4336 | balanced accuracy 0.785
+2026-12-16 10:55:24,620 Epoch 45 | loss 0.4288 | validation 0.4231 | balanced accuracy 0.787
+2026-12-16 10:55:25,329 Epoch 46 | loss 0.4301 | validation 0.4097 | balanced accuracy 0.802
+2026-12-16 10:55:26,020 Epoch 47 | loss 0.4317 | validation 0.4291 | balanced accuracy 0.789
+2026-12-16 10:55:26,657 Epoch 48 | loss 0.4296 | validation 0.4475 | balanced accuracy 0.784
+2026-12-16 10:55:27,279 Epoch 49 | loss 0.4288 | validation 0.4283 | balanced accuracy 0.788
+2026-12-16 10:55:27,927 Epoch 50 | loss 0.4293 | validation 0.4319 | balanced accuracy 0.783
+2026-12-16 10:55:27,955 Validation stream at clean
+2026-12-16 10:55:32,723 Validation stream at 20
+2026-12-16 10:55:37,780 Validation stream at 10
+2026-12-16 10:55:43,026 Validation stream at 0
+2026-12-16 10:55:47,700 Validation stream at -5
+2026-12-16 10:55:52,107 Frozen validation recall target 0.6699
+2026-12-16 10:55:58,127 Test condition clean | running
+2026-12-16 10:56:08,387 Test condition 20 | running
+2026-12-16 10:56:16,922 Test condition 10 | running
+2026-12-16 10:56:26,194 Test condition 0 | running
+2026-12-16 10:56:32,945 Test condition -5 | running
+2026-12-16 10:56:40,296 Test condition negative | running
+2026-12-16 10:59:02,689 Finished evaluation, key 6e8dfd26740fec65

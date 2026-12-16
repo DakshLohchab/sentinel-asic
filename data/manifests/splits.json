@@ -1,0 +1,53 @@
+{
+  "train": {
+    "speakers": 2112,
+    "GO": 3106,
+    "UNKNOWN": 81737,
+    "background_sources": {
+      "white_noise.wav": {
+        "seconds": 60.0,
+        "sha256": "aa97784fe735002c407aa66efd0e44d87d9d2da97e7a35fc6bac48632be11f2d",
+        "attribution": "Speech Commands V2"
+      },
+      "exercise_bike.wav": {
+        "seconds": 61.253875,
+        "sha256": "e453813ed45b2f9f81d5600ec3ac2a5e22d3f2c947fe6f0a3ff1f3d6018c014d",
+        "attribution": "Speech Commands V2"
+      },
+      "dude_miaowing.wav": {
+        "seconds": 61.8056875,
+        "sha256": "1acd62f115d4c3f9daca9c5ec0c2e0c3e174a2a08be30200003a51de52b288ff",
+        "attribution": "Speech Commands V2"
+      }
+    }
+  },
+  "validation": {
+    "speakers": 256,
+    "GO": 372,
+    "UNKNOWN": 9609,
+    "background_sources": {
+      "running_tap.wav": {
+        "seconds": 61.1555,
+        "sha256": "c199c5fd61f5bf9fd57f1c346c8a51c0c035d63d176348dd9f0f7d671d7eb8eb",
+        "attribution": "Speech Commands V2"
+      }
+    }
+  },
+  "test": {
+    "speakers": 250,
+    "GO": 402,
+    "UNKNOWN": 10603,
+    "background_sources": {
+      "pink_noise.wav": {
+        "seconds": 60.0,
+        "sha256": "b6e038c83fb342e39267d4fe69663f76ef0c1121ff60232e7b79171c00318cd6",
+        "attribution": "Speech Commands V2"
+      },
+      "doing_the_dishes.wav": {
+        "seconds": 95.183125,
+        "sha256": "099eafcd7c4c266612012b5622b97157042e5288acaf4cbf3dc475814bfcdaa8",
+        "attribution": "Speech Commands V2"
+      }
+    }
+  }
+}

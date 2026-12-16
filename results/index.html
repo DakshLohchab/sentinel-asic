@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTINEL · Phase 1 results</title>
+<style>
+:root{--ink:#172f45;--sea:#006e66;--border:#d3dee3;--bg:#f3f6f7;--muted:#566c7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{background:var(--ink);color:white}header>div,main{width:min(1170px,94%);margin:auto}
+header>div,.row,.controls,.brand,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header>div,.row{justify-content:space-between}header>div{padding:17px 0}.brand{letter-spacing:.15em;font-size:19px;font-weight:750}
+.tag,small,th,label span{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.tag{border:1px solid #507080;padding:4px 10px;border-radius:4px;color:#9bf0df}
+main{padding:26px 0 60px}h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,33px);letter-spacing:-.035em}h2{font-size:19px;letter-spacing:-.02em}
+p{color:var(--muted)}label span,small{display:block;color:var(--muted);margin-bottom:5px}
+select,button,a{font:inherit;color:var(--ink);background:white;border:1px solid #bfced6;border-radius:6px;padding:8px 12px;cursor:pointer;text-decoration:none}
+button:hover,a:hover,select:hover{border-color:var(--sea);color:var(--sea)}:focus-visible{outline:3px solid #af671e}
+section,article{background:white;border:1px solid var(--border);border-radius:10px;margin-top:19px;overflow:hidden}
+section{padding:18px 22px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:right;padding:11px 15px;font-variant-numeric:tabular-nums;border-bottom:1px solid #e1e8ec}
+th{color:var(--muted);background:#f9fbfc}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}
+tbody tr:last-child{background:#e6f6f2;color:#005b54}tbody tr:last-child td{border-bottom:none}
+b{display:inline-grid;place-items:center;background:var(--ink);color:white;width:26px;height:26px;border-radius:5px;margin-right:10px}
+tr:last-child b{background:var(--sea)}.bar{display:inline-block;width:74px;background:#dce6eb;margin-right:12px;vertical-align:middle;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:7px;background:#446ac0}tr:last-child .bar i{background:var(--sea)}
+#context{font-size:13px;border-top:1px solid var(--border);padding:11px 16px}.details{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#stack{display:flex;border-radius:5px;overflow:hidden;height:14px;margin:10px 0}.legend{display:flex;gap:16px;font-size:13px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#image{display:block;width:min(850px,100%);max-height:530px;object-fit:contain;margin:26px auto 8px}
+#chart{max-width:min(510px,82vw);text-overflow:ellipsis}#note{padding-top:10px;font-size:13px}nav{gap:8px}
+footer{font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:760px){.details{grid-template-columns:1fr}.controls{gap:10px}section{padding:14px}.bar{display:none}th,td{padding:10px}#chart{width:100%}nav{max-width:100%}}
+</style></head>
+<body><header><div><div class="brand"><svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true">
+<path d="M2 15v3m6-9v14M14 2v28m6-19v11m6-17v22m6-14v6" stroke="#62d5bb" stroke-width="3.5" stroke-linecap="round"/></svg>SENTINEL</div>
+<div class="tag">Phase 1 &nbsp; / &nbsp; FULL RUN</div></div></header>
+<main><div class="row"><div><h1>Acoustic wake-up results</h1><p>Keyword “go” · Floating-point CPU reference · Speech Commands V2</p></div>
+<div class="controls"><label><span>Stream</span><select id="condition">
+<option value="pooled">All speech conditions</option><option value="clean">Clean speech</option>
+<option value="20">20 dB</option><option value="10">10 dB</option><option value="0">0 dB</option><option value="-5">−5 dB</option><option value="negative">Negative only</option></select></label>
+<label><span>C and D mode</span><select id="mode"><option>ECO</option><option selected>BALANCED</option><option>PRECISION</option></select></label></div></div>
+<article><div class="scroll"><table><thead><tr><th>Architecture</th><th>Recall</th><th>F1</th><th>False / h</th>
+<th>Mean bins</th><th>Goertzel steps / s</th><th>Median latency</th></tr></thead><tbody id="body"></tbody></table></div><p id="context"></p></article>
+<section class="details">
+<div><small>NSSE · Exit distribution</small><div id="stack"></div><div id="legend" class="legend"></div></div>
+<div><small>NSSE compared with event-triggered full spectrum</small><h2 id="savings"></h2>
+<p id="detail"></p></div></section>
+<section><div class="row"><h2>Research figures</h2><nav><button id="prev" aria-label="Previous chart">←</button><select aria-label="Research figure" id="chart"></select>
+<button id="next" aria-label="Next chart">→</button><a id="open" target="_blank" rel="noopener">Open SVG</a></nav></div>
+<p id="note">Figures show their original experiment settings. The controls above change the comparison table and exit distribution.</p>
+<img id="image" alt=""></section>
+<footer>All time intervals refer to monitored audio. The same held-out recordings recur across conditions. Computation counts do not measure ASIC power.</footer>
+</main>
+<script>
+const records=[{"name":"A","condition":"pooled","recall":0.4995024876,"f1":0.533758639,"false_per_hour":218.0503731343,"mean_bins":16.0,"recurrence_rate":256000.0,"seconds":12349.44,"keywords":2010,"candidates":48225,"exit_4":0,"exit_8":0,"exit_16":0,"tp":1004,"fp":748,"median_ms":896.0},{"name":"B","condition":"pooled","recall":0.6179104478,"f1":0.6475495308,"false_per_hour":170.2425373134,"mean_bins":16.0,"recurrence_rate":88114.096185738,"seconds":12349.44,"keywords":2010,"candidates":4151,"exit_4":0,"exit_8":0,"exit_16":4151,"tp":1242,"fp":584,"median_ms":1184.0},{"name":"C_BALANCED","condition":"pooled","recall":0.6169154229,"f1":0.6456651914,"false_per_hour":172.2831156716,"mean_bins":15.059503734,"recurrence_rate":82934.6600331675,"seconds":12349.44,"keywords":2010,"candidates":4151,"exit_4":238,"exit_8":131,"exit_16":3782,"tp":1240,"fp":591,"median_ms":1184.0},{"name":"C_ECO","condition":"pooled","recall":0.6119402985,"f1":0.6378014001,"false_per_hour":179.8624067164,"mean_bins":12.5637195856,"recurrence_rate":69190.0497512438,"seconds":12349.44,"keywords":2010,"candidates":4151,"exit_4":872,"exit_8":475,"exit_16":2804,"tp":1230,"fp":617,"median_ms":1200.0},{"name":"C_PRECISION","condition":"pooled","recall":0.6179104478,"f1":0.6478873239,"false_per_hour":169.6595149254,"mean_bins":15.7157311491,"recurrence_rate":86548.5903814262,"seconds":12349.44,"keywords":2010,"candidates":4151,"exit_4":77,"exit_8":32,"exit_16":4042,"tp":1242,"fp":582,"median_ms":1184.0},{"name":"D_BALANCED","condition":"pooled","recall":0.6149253731,"f1":0.6439176869,"false_per_hour":172.8661380597,"mean_bins":15.106721272,"recurrence_rate":85514.552238806,"seconds":12349.44,"keywords":2010,"candidates":4151,"exit_4":191,"exit_8":177,"exit_16":3783,"tp":1236,"fp":593,"median_ms":1192.0},{"name":"D_ECO","condition":"pooled","recall":0.6184079602,"f1":0.6351558508,"false_per_hour":192.6888992537,"mean_bins":12.5540833534,"recurrence_rate":71456.8407960199,"seconds":12349.44,"keywords":2010,"candidates":4151,"exit_4":850,"exit_8":513,"exit_16":2788,"tp":1243,"fp":661,"median_ms":1184.0},{"name":"D_PRECISION","condition":"pooled","recall":0.6174129353,"f1":0.6471968709,"false_per_hour":170.2425373134,"mean_bins":15.7504215852,"recurrence_rate":89059.4941956882,"seconds":12349.44,"keywords":2010,"candidates":4151,"exit_4":57,"exit_8":44,"exit_16":4050,"tp":1241,"fp":584,"median_ms":1184.0},{"name":"D_SHARED","condition":"pooled","recall":0.6149253731,"f1":0.6439176869,"false_per_hour":172.8661380597,"mean_bins":15.106721272,"recurrence_rate":85514.552238806,"seconds":12349.44,"keywords":2010,"candidates":4151,"exit_4":191,"exit_8":177,"exit_16":3783,"tp":1236,"fp":593,"median_ms":1192.0},{"name":"A","condition":"clean","recall":0.8756218905,"f1":0.6470588235,"false_per_hour":486.8236940299,"mean_bins":16.0,"recurrence_rate":256000.0,"seconds":2469.888,"keywords":402,"candidates":9645,"exit_4":0,"exit_8":0,"exit_16":0,"tp":352,"fp":334,"median_ms":896.0},{"name":"B","condition":"clean","recall":0.9004975124,"f1":0.796479648,"false_per_hour":211.3456156716,"mean_bins":16.0,"recurrence_rate":110805.9701492537,"seconds":2469.888,"keywords":402,"candidates":1044,"exit_4":0,"exit_8":0,"exit_16":1044,"tp":362,"fp":145,"median_ms":1216.0},{"name":"C_BALANCED","condition":"clean","recall":0.9004975124,"f1":0.7895310796,"false_per_hour":223.0060634328,"mean_bins":14.601532567,"recurrence_rate":101121.0613598673,"seconds":2469.888,"keywords":402,"candidates":1044,"exit_4":89,"exit_8":49,"exit_16":906,"tp":362,"fp":153,"median_ms":1216.0},{"name":"C_ECO","condition":"clean","recall":0.9179104478,"f1":0.76875,"false_per_hour":275.4780783582,"mean_bins":11.1609195402,"recurrence_rate":77293.5323383085,"seconds":2469.888,"keywords":402,"candidates":1044,"exit_4":339,"exit_8":123,"exit_16":582,"tp":369,"fp":189,"median_ms":1216.0},{"name":"C_PRECISION","condition":"clean","recall":0.9004975124,"f1":0.796479648,"false_per_hour":211.3456156716,"mean_bins":15.7509578544,"recurrence_rate":109081.2603648425,"seconds":2469.888,"keywords":402,"candidates":1044,"exit_4":17,"exit_8":7,"exit_16":1020,"tp":362,"fp":145,"median_ms":1216.0},{"name":"D_BALANCED","condition":"clean","recall":0.8980099502,"f1":0.7856365615,"false_per_hour":227.3787313433,"mean_bins":14.5287356322,"recurrence_rate":102673.7147595357,"seconds":2469.888,"keywords":402,"candidates":1044,"exit_4":68,"exit_8":90,"exit_16":886,"tp":361,"fp":156,"median_ms":1216.0},{"name":"D_ECO","condition":"clean","recall":0.8880597015,"f1":0.7539598733,"false_per_hour":274.0205223881,"mean_bins":11.3103448276,"recurrence_rate":80385.1575456053,"seconds":2469.888,"keywords":402,"candidates":1044,"exit_4":276,"exit_8":198,"exit_16":570,"tp":357,"fp":188,"median_ms":1200.0},{"name":"D_PRECISION","condition":"clean","recall":0.9004975124,"f1":0.796479648,"false_per_hour":211.3456156716,"mean_bins":15.6283524904,"recurrence_rate":110288.9718076285,"seconds":2469.888,"keywords":402,"candidates":1044,"exit_4":19,"exit_8":20,"exit_16":1005,"tp":362,"fp":145,"median_ms":1216.0},{"name":"D_SHARED","condition":"clean","recall":0.8980099502,"f1":0.7856365615,"false_per_hour":227.3787313433,"mean_bins":14.5287356322,"recurrence_rate":102673.7147595357,"seconds":2469.888,"keywords":402,"candidates":1044,"exit_4":68,"exit_8":90,"exit_16":886,"tp":361,"fp":156,"median_ms":1216.0},{"name":"A","condition":"20","recall":0.8084577114,"f1":0.7692307692,"false_per_hour":171.9916044776,"mean_bins":16.0,"recurrence_rate":256000.0,"seconds":2469.888,"keywords":402,"candidates":9645,"exit_4":0,"exit_8":0,"exit_16":0,"tp":325,"fp":118,"median_ms":896.0},{"name":"B","condition":"20","recall":0.8656716418,"f1":0.7802690583,"false_per_hour":206.9729477612,"mean_bins":16.0,"recurrence_rate":106454.3946932007,"seconds":2469.888,"keywords":402,"candidates":1003,"exit_4":0,"exit_8":0,"exit_16":1003,"tp":348,"fp":142,"median_ms":1264.0},{"name":"C_BALANCED","condition":"20","recall":0.8656716418,"f1":0.7793952968,"false_per_hour":208.4305037313,"mean_bins":15.0827517448,"recurrence_rate":100351.5754560531,"seconds":2469.888,"keywords":402,"candidates":1003,"exit_4":64,"exit_8":19,"exit_16":920,"tp":348,"fp":143,"median_ms":1264.0},{"name":"C_ECO","condition":"20","recall":0.8606965174,"f1":0.7731843575,"false_per_hour":214.2607276119,"mean_bins":12.0079760718,"recurrence_rate":79893.864013267,"seconds":2469.888,"keywords":402,"candidates":1003,"exit_4":245,"exit_8":133,"exit_16":625,"tp":346,"fp":147,"median_ms":1264.0},{"name":"C_PRECISION","condition":"20","recall":0.8656716418,"f1":0.7802690583,"false_per_hour":206.9729477612,"mean_bins":15.5732801595,"recurrence_rate":103615.2570480929,"seconds":2469.888,"keywords":402,"candidates":1003,"exit_4":31,"exit_8":7,"exit_16":965,"tp":348,"fp":142,"median_ms":1264.0},{"name":"D_BALANCED","condition":"20","recall":0.8606965174,"f1":0.7784026997,"false_per_hour":205.515391791,"mean_bins":14.9830508475,"recurrence_rate":101743.3665008292,"seconds":2469.888,"keywords":402,"candidates":1003,"exit_4":55,"exit_8":45,"exit_16":903,"tp":346,"fp":141,"median_ms":1264.0},{"name":"D_ECO","condition":"20","recall":0.8656716418,"f1":0.7639956092,"false_per_hour":234.666511194,"mean_bins":12.1515453639,"recurrence_rate":82904.2288557214,"seconds":2469.888,"keywords":402,"candidates":1003,"exit_4":227,"exit_8":142,"exit_16":634,"tp":348,"fp":161,"median_ms":1264.0},{"name":"D_PRECISION","condition":"20","recall":0.8631840796,"f1":0.7789001122,"false_per_hour":206.9729477612,"mean_bins":15.6530408774,"recurrence_rate":106201.0779436153,"seconds":2469.888,"keywords":402,"candidates":1003,"exit_4":21,"exit_8":12,"exit_16":970,"tp":347,"fp":142,"median_ms":1264.0},{"name":"D_SHARED","condition":"20","recall":0.8606965174,"f1":0.7784026997,"false_per_hour":205.515391791,"mean_bins":14.9830508475,"recurrence_rate":101743.3665008292,"seconds":2469.888,"keywords":402,"candidates":1003,"exit_4":55,"exit_8":45,"exit_16":903,"tp":346,"fp":141,"median_ms":1264.0},{"name":"A","condition":"10","recall":0.5696517413,"f1":0.6468926554,"false_per_hour":112.2318097015,"mean_bins":16.0,"recurrence_rate":256000.0,"seconds":2469.888,"keywords":402,"candidates":9645,"exit_4":0,"exit_8":0,"exit_16":0,"tp":229,"fp":77,"median_ms":896.0},{"name":"B","condition":"10","recall":0.7487562189,"f1":0.721822542,"false_per_hour":190.9398320896,"mean_bins":16.0,"recurrence_rate":101041.4593698176,"seconds":2469.888,"keywords":402,"candidates":952,"exit_4":0,"exit_8":0,"exit_16":952,"tp":301,"fp":131,"median_ms":1248.0},{"name":"C_BALANCED","condition":"10","recall":0.7462686567,"f1":0.7202881152,"false_per_hour":190.9398320896,"mean_bins":15.3865546218,"recurrence_rate":97167.495854063,"seconds":2469.888,"keywords":402,"candidates":952,"exit_4":38,"exit_8":16,"exit_16":898,"tp":300,"fp":131,"median_ms":1248.0},{"name":"C_ECO","condition":"10","recall":0.7412935323,"f1":0.7180722892,"false_per_hour":189.4822761194,"mean_bins":13.2394957983,"recurrence_rate":83608.6235489221,"seconds":2469.888,"keywords":402,"candidates":952,"exit_4":155,"exit_8":96,"exit_16":701,"tp":298,"fp":130,"median_ms":1248.0},{"name":"C_PRECISION","condition":"10","recall":0.7487562189,"f1":0.721822542,"false_per_hour":190.9398320896,"mean_bins":15.7983193277,"recurrence_rate":99767.8275290216,"seconds":2469.888,"keywords":402,"candidates":952,"exit_4":14,"exit_8":3,"exit_16":935,"tp":301,"fp":131,"median_ms":1248.0},{"name":"D_BALANCED","condition":"10","recall":0.7487562189,"f1":0.7226890756,"false_per_hour":189.4822761194,"mean_bins":15.5756302521,"recurrence_rate":100469.4237147595,"seconds":2469.888,"keywords":402,"candidates":952,"exit_4":25,"exit_8":13,"exit_16":914,"tp":301,"fp":130,"median_ms":1248.0},{"name":"D_ECO","condition":"10","recall":0.7512437811,"f1":0.7147928994,"false_per_hour":205.515391791,"mean_bins":13.1092436975,"recurrence_rate":84893.9676616915,"seconds":2469.888,"keywords":402,"candidates":952,"exit_4":170,"exit_8":89,"exit_16":693,"tp":302,"fp":141,"median_ms":1248.0},{"name":"D_PRECISION","condition":"10","recall":0.7487562189,"f1":0.721822542,"false_per_hour":190.9398320896,"mean_bins":15.8571428571,"recurrence_rate":102247.2014925373,"seconds":2469.888,"keywords":402,"candidates":952,"exit_4":8,"exit_8":5,"exit_16":939,"tp":301,"fp":131,"median_ms":1248.0},{"name":"D_SHARED","condition":"10","recall":0.7487562189,"f1":0.7226890756,"false_per_hour":189.4822761194,"mean_bins":15.5756302521,"recurrence_rate":100469.4237147595,"seconds":2469.888,"keywords":402,"candidates":952,"exit_4":25,"exit_8":13,"exit_16":914,"tp":301,"fp":130,"median_ms":1248.0},{"name":"A","condition":"0","recall":0.1691542289,"f1":0.2411347518,"false_per_hour":137.010261194,"mean_bins":16.0,"recurrence_rate":256000.0,"seconds":2469.888,"keywords":402,"candidates":9645,"exit_4":0,"exit_8":0,"exit_16":0,"tp":68,"fp":94,"median_ms":1152.0},{"name":"B","condition":"0","recall":0.3756218905,"f1":0.4704049844,"false_per_hour":129.7224813433,"mean_bins":16.0,"recurrence_rate":69200.6633499171,"seconds":2469.888,"keywords":402,"candidates":652,"exit_4":0,"exit_8":0,"exit_16":652,"tp":151,"fp":89,"median_ms":624.0},{"name":"C_BALANCED","condition":"0","recall":0.3756218905,"f1":0.4711388456,"false_per_hour":128.2649253731,"mean_bins":15.3251533742,"recurrence_rate":66281.9237147595,"seconds":2469.888,"keywords":402,"candidates":652,"exit_4":24,"exit_8":19,"exit_16":609,"tp":151,"fp":88,"median_ms":624.0},{"name":"C_ECO","condition":"0","recall":0.3582089552,"f1":0.4585987261,"false_per_hour":119.5195895522,"mean_bins":13.8834355828,"recurrence_rate":60046.4344941957,"seconds":2469.888,"keywords":402,"candidates":652,"exit_4":73,"exit_8":63,"exit_16":516,"tp":144,"fp":82,"median_ms":624.0},{"name":"C_PRECISION","condition":"0","recall":0.3756218905,"f1":0.4711388456,"false_per_hour":128.2649253731,"mean_bins":15.7975460123,"recurrence_rate":68325.0414593698,"seconds":2469.888,"keywords":402,"candidates":652,"exit_4":7,"exit_8":6,"exit_16":639,"tp":151,"fp":88,"median_ms":624.0},{"name":"D_BALANCED","condition":"0","recall":0.3706467662,"f1":0.465625,"false_per_hour":129.7224813433,"mean_bins":15.4662576687,"recurrence_rate":69465.7960199005,"seconds":2469.888,"keywords":402,"candidates":652,"exit_4":23,"exit_8":9,"exit_16":620,"tp":149,"fp":89,"median_ms":624.0},{"name":"D_ECO","condition":"0","recall":0.3880597015,"f1":0.4814814815,"false_per_hour":131.1800373134,"mean_bins":13.6932515337,"recurrence_rate":61797.4709784411,"seconds":2469.888,"keywords":402,"candidates":652,"exit_4":98,"exit_8":41,"exit_16":513,"tp":156,"fp":90,"median_ms":624.0},{"name":"D_PRECISION","condition":"0","recall":0.3756218905,"f1":0.4704049844,"false_per_hour":129.7224813433,"mean_bins":15.8466257669,"recurrence_rate":71110.903814262,"seconds":2469.888,"keywords":402,"candidates":652,"exit_4":7,"exit_8":2,"exit_16":643,"tp":151,"fp":89,"median_ms":624.0},{"name":"D_SHARED","condition":"0","recall":0.3706467662,"f1":0.465625,"false_per_hour":129.7224813433,"mean_bins":15.4662576687,"recurrence_rate":69465.7960199005,"seconds":2469.888,"keywords":402,"candidates":652,"exit_4":23,"exit_8":9,"exit_16":620,"tp":149,"fp":89,"median_ms":624.0},{"name":"A","condition":"-5","recall":0.0746268657,"f1":0.1077199282,"false_per_hour":182.1944962687,"mean_bins":16.0,"recurrence_rate":256000.0,"seconds":2469.888,"keywords":402,"candidates":9645,"exit_4":0,"exit_8":0,"exit_16":0,"tp":30,"fp":125,"median_ms":768.0},{"name":"B","condition":"-5","recall":0.1990049751,"f1":0.2862254025,"false_per_hour":112.2318097015,"mean_bins":16.0,"recurrence_rate":53067.9933665008,"seconds":2469.888,"keywords":402,"candidates":500,"exit_4":0,"exit_8":0,"exit_16":500,"tp":80,"fp":77,"median_ms":608.0},{"name":"C_BALANCED","condition":"-5","recall":0.1965174129,"f1":0.2836624776,"false_per_hour":110.7742537313,"mean_bins":15.0,"recurrence_rate":49751.2437810945,"seconds":2469.888,"keywords":402,"candidates":500,"exit_4":23,"exit_8":28,"exit_16":449,"tp":79,"fp":76,"median_ms":608.0},{"name":"C_ECO","condition":"-5","recall":0.1815920398,"f1":0.2683823529,"false_per_hour":100.5713619403,"mean_bins":13.6,"recurrence_rate":45107.7943615257,"seconds":2469.888,"keywords":402,"candidates":500,"exit_4":60,"exit_8":60,"exit_16":380,"tp":73,"fp":69,"median_ms":608.0},{"name":"C_PRECISION","condition":"-5","recall":0.1990049751,"f1":0.2867383513,"false_per_hour":110.7742537313,"mean_bins":15.664,"recurrence_rate":51953.5655058043,"seconds":2469.888,"keywords":402,"candidates":500,"exit_4":8,"exit_8":9,"exit_16":483,"tp":80,"fp":76,"median_ms":608.0},{"name":"D_BALANCED","condition":"-5","recall":0.1965174129,"f1":0.2831541219,"false_per_hour":112.2318097015,"mean_bins":15.2,"recurrence_rate":53220.460199005,"seconds":2469.888,"keywords":402,"candidates":500,"exit_4":20,"exit_8":20,"exit_16":460,"tp":79,"fp":77,"median_ms":608.0},{"name":"D_ECO","condition":"-5","recall":0.1990049751,"f1":0.2841918295,"false_per_hour":118.0620335821,"mean_bins":13.416,"recurrence_rate":47303.3789386401,"seconds":2469.888,"keywords":402,"candidates":500,"exit_4":79,"exit_8":43,"exit_16":378,"tp":80,"fp":81,"median_ms":608.0},{"name":"D_PRECISION","condition":"-5","recall":0.1990049751,"f1":0.2862254025,"false_per_hour":112.2318097015,"mean_bins":15.872,"recurrence_rate":55449.315920398,"seconds":2469.888,"keywords":402,"candidates":500,"exit_4":2,"exit_8":5,"exit_16":493,"tp":80,"fp":77,"median_ms":608.0},{"name":"D_SHARED","condition":"-5","recall":0.1965174129,"f1":0.2831541219,"false_per_hour":112.2318097015,"mean_bins":15.2,"recurrence_rate":53220.460199005,"seconds":2469.888,"keywords":402,"candidates":500,"exit_4":20,"exit_8":20,"exit_16":460,"tp":79,"fp":77,"median_ms":608.0},{"name":"A","condition":"negative","recall":null,"f1":null,"false_per_hour":408.4796667899,"mean_bins":16.0,"recurrence_rate":256000.0,"seconds":36001.792,"keywords":0,"candidates":140629,"exit_4":0,"exit_8":0,"exit_16":0,"tp":0,"fp":4085,"median_ms":null},{"name":"B","condition":"negative","recall":null,"f1":null,"false_per_hour":346.582747881,"mean_bins":16.0,"recurrence_rate":90835.6561806701,"seconds":36001.792,"keywords":0,"candidates":12475,"exit_4":0,"exit_8":0,"exit_16":12475,"tp":0,"fp":3466,"median_ms":null},{"name":"C_BALANCED","condition":"negative","recall":null,"f1":null,"false_per_hour":347.8826831731,"mean_bins":15.1608817635,"recurrence_rate":86071.7902042209,"seconds":36001.792,"keywords":0,"candidates":12475,"exit_4":665,"exit_8":311,"exit_16":11499,"tp":0,"fp":3479,"median_ms":null},{"name":"C_ECO","condition":"negative","recall":null,"f1":null,"false_per_hour":362.5819514762,"mean_bins":13.3207214429,"recurrence_rate":75624.7795665282,"seconds":36001.792,"keywords":0,"candidates":12475,"exit_4":1852,"exit_8":1400,"exit_16":9223,"tp":0,"fp":3626,"median_ms":null},{"name":"C_PRECISION","condition":"negative","recall":null,"f1":null,"false_per_hour":346.4827528585,"mean_bins":15.6424849699,"recurrence_rate":88805.9616587974,"seconds":36001.792,"keywords":0,"candidates":12475,"exit_4":295,"exit_8":115,"exit_16":12065,"tp":0,"fp":3465,"median_ms":null},{"name":"D_BALANCED","condition":"negative","recall":null,"f1":null,"false_per_hour":348.8826333978,"mean_bins":15.2788777555,"recurrence_rate":88934.5383696456,"seconds":36001.792,"keywords":0,"candidates":12475,"exit_4":507,"exit_8":364,"exit_16":11604,"tp":0,"fp":3489,"median_ms":null},{"name":"D_ECO","condition":"negative","recall":null,"f1":null,"false_per_hour":390.4805627453,"mean_bins":12.9285771543,"recurrence_rate":75591.3447863929,"seconds":36001.792,"keywords":0,"candidates":12475,"exit_4":2205,"exit_8":1482,"exit_16":8788,"tp":0,"fp":3905,"median_ms":null},{"name":"D_PRECISION","condition":"negative","recall":null,"f1":null,"false_per_hour":347.2827130383,"mean_bins":15.781002004,"recurrence_rate":91785.2124694237,"seconds":36001.792,"keywords":0,"candidates":12475,"exit_4":167,"exit_8":91,"exit_16":12217,"tp":0,"fp":3473,"median_ms":null},{"name":"D_SHARED","condition":"negative","recall":null,"f1":null,"false_per_hour":348.8826333978,"mean_bins":15.2788777555,"recurrence_rate":88934.5383696456,"seconds":36001.792,"keywords":0,"candidates":12475,"exit_4":507,"exit_8":364,"exit_16":11604,"tp":0,"fp":3489,"median_ms":null}], charts=[
+  [
+    "01_waveform",
+    "Held-out GO recording"
+  ],
+  [
+    "02_frames",
+    "Six consecutive 256-sample analysis frames"
+  ],
+  [
+    "03_mixtures",
+    "Identical speech and background excerpt across SNRs"
+  ],
+  [
+    "04_threshold",
+    "Detector tracking during the 10 dB stream"
+  ],
+  [
+    "05_noise",
+    "Stored background spectrum with stale-bin fallback"
+  ],
+  [
+    "06_importance",
+    "Discriminative importance learned from training data"
+  ],
+  [
+    "07_ranking",
+    "Ranking implied by each stored noise snapshot"
+  ],
+  [
+    "08_escalation",
+    "One BALANCED candidate through successive exits"
+  ],
+  [
+    "09_loss",
+    "Cross-entropy loss"
+  ],
+  [
+    "10_performance",
+    "Class-balanced performance"
+  ],
+  [
+    "11_confusion",
+    "Clean clip counts \u00b7 shading shows fraction of each true class"
+  ],
+  [
+    "12_recall",
+    "End-to-end keyword recall"
+  ],
+  [
+    "13_f1",
+    "Event-level F1 score"
+  ],
+  [
+    "14_false_wakes",
+    "Negative stream \u00b7 nominal 95% Poisson intervals"
+  ],
+  [
+    "15_work",
+    "Spectral workload including background refreshes"
+  ],
+  [
+    "16_utilization",
+    "Where NSSE stops computing"
+  ],
+  [
+    "17_latency",
+    "Time to a matched software interrupt"
+  ],
+  [
+    "18_tradeoff",
+    "Test recall and workload at frozen validation settings"
+  ],
+  [
+    "19_selection",
+    "NSSE selection by frequency \u00b7 BALANCED"
+  ],
+  [
+    "20_ablation",
+    "Isolating noise-aware ordering \u00b7 identical exit thresholds"
+  ]
+];
+const get=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('en-US'), pct=n=>n==null?'—':(100*n).toFixed(1)+'%';
+function draw(){
+ const name=get('mode').value, c=get('condition').value;
+ const [a,b,f,d]=['A','B','C_'+name,'D_'+name].map(n=>records.find(r=>r.name===n && r.condition===c));
+ const labels=['Sliding full spectrum','Triggered full spectrum','Fixed order','NSSE'];
+ get('body').innerHTML=[a,b,f,d].map((r,i)=>'<tr><td><b>'+r.name[0]+'</b>'+labels[i]+'</td><td>'+pct(r.recall)+'</td><td>'+pct(r.f1)+'</td><td>'+r.false_per_hour.toFixed(1)+'</td><td>'+r.mean_bins.toFixed(2)+'</td><td><span class="bar"><i style="width:'+Math.min(100,r.recurrence_rate/a.recurrence_rate*100)+'%"></i></span>'+fmt(r.recurrence_rate)+'</td><td>'+(r.median_ms==null?'—':fmt(r.median_ms)+' ms')+'</td></tr>').join('');
+ get('context').textContent=(d.seconds/3600).toFixed(3)+' monitored hours  ·  '+fmt(d.keywords)+' GO annotations  ·  '+fmt(d.candidates)+' completed triggered windows  ·  '+fmt(d.fp)+' false NSSE wakes';
+ const weights=[d.exit_4,d.exit_8,d.exit_16].map(v=>v/Math.max(1,d.candidates)), colors=['#007f79','#4669be','#192f45'];
+ get('stack').innerHTML=weights.map((w,i)=>'<span style="width:'+100*w+'%;background:'+colors[i]+'"></span>').join('');
+ get('legend').innerHTML=weights.map((w,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+[4,8,16][i]+' bins · '+pct(w)+'</span>').join('');
+ const diff=1-d.recurrence_rate/b.recurrence_rate;
+ get('savings').textContent=pct(Math.abs(diff))+(diff>=0?' fewer':' more')+' Goertzel steps';
+ get('detail').textContent=c==='negative'?'No GO annotations in this stream. Recall is undefined.':'Recall difference '+((d.recall-b.recall)*100).toFixed(2)+' percentage points · '+fmt(d.tp)+' matched wakes';
+}
+get('mode').onchange=get('condition').onchange=draw;draw();
+charts.forEach(([id,title],i)=>get('chart').add(new Option(String(i+1).padStart(2,'0')+'  '+title,i)));
+function plot(i){
+ i=(Number(i)+charts.length)%charts.length;get('chart').value=i;
+ get('image').alt=charts[i][1];get('image').src=get('open').href='figures/'+charts[i][0]+'.svg';
+}
+get('chart').onchange=e=>plot(e.target.value);get('next').onclick=()=>plot(+get('chart').value+1);
+get('prev').onclick=()=>plot(+get('chart').value-1);plot(11);
+</script></body></html>

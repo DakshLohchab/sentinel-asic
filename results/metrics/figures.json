@@ -1,0 +1,82 @@
+[
+  [
+    "01_waveform",
+    "Held-out GO recording"
+  ],
+  [
+    "02_frames",
+    "Six consecutive 256-sample analysis frames"
+  ],
+  [
+    "03_mixtures",
+    "Identical speech and background excerpt across SNRs"
+  ],
+  [
+    "04_threshold",
+    "Detector tracking during the 10 dB stream"
+  ],
+  [
+    "05_noise",
+    "Stored background spectrum with stale-bin fallback"
+  ],
+  [
+    "06_importance",
+    "Discriminative importance learned from training data"
+  ],
+  [
+    "07_ranking",
+    "Ranking implied by each stored noise snapshot"
+  ],
+  [
+    "08_escalation",
+    "One BALANCED candidate through successive exits"
+  ],
+  [
+    "09_loss",
+    "Cross-entropy loss"
+  ],
+  [
+    "10_performance",
+    "Class-balanced performance"
+  ],
+  [
+    "11_confusion",
+    "Clean clip counts \u00b7 shading shows fraction of each true class"
+  ],
+  [
+    "12_recall",
+    "End-to-end keyword recall"
+  ],
+  [
+    "13_f1",
+    "Event-level F1 score"
+  ],
+  [
+    "14_false_wakes",
+    "Negative stream \u00b7 nominal 95% Poisson intervals"
+  ],
+  [
+    "15_work",
+    "Spectral workload including background refreshes"
+  ],
+  [
+    "16_utilization",
+    "Where NSSE stops computing"
+  ],
+  [
+    "17_latency",
+    "Time to a matched software interrupt"
+  ],
+  [
+    "18_tradeoff",
+    "Test recall and workload at frozen validation settings"
+  ],
+  [
+    "19_selection",
+    "NSSE selection by frequency \u00b7 BALANCED"
+  ],
+  [
+    "20_ablation",
+    "Isolating noise-aware ordering \u00b7 identical exit thresholds"
+  ]
+]

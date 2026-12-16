@@ -1,0 +1,17 @@
+{
+  "components": {
+    "model parameters": 9484,
+    "mean, std, importance": 1088,
+    "current frame": 1024,
+    "sample history": 4096,
+    "candidate": 65536,
+    "coefficients and Hann": 2176,
+    "recurrence state": 256,
+    "noise and freshness": 256,
+    "bin order and validity": 144,
+    "feature cache": 512,
+    "network input, hidden and logits": 652,
+    "full power scratch": 8192
+  },
+  "bytes": 93416
+}
