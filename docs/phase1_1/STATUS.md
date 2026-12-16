@@ -4,7 +4,7 @@ Started on codex/sentinel-phase-1-1 from 93258e41108c445f0a3bc51470c04174aa5315d
 
 | Complete | Running | Next | Blocked |
 |---|---|---|---|
-| M0–M1 | M2 | M3–M6 | No new external corpus available |
+| M0–M2 | M3 | M4–M6 | No new external corpus available |
 
 ## M0 · Independent audit
 
@@ -13,3 +13,9 @@ Hypothesis — the failure is reproducible from event clocks. Changed only the a
 ## M1 · Boundaries and reservation
 
 Hypothesis — a continuous bed removes the slot-start cue. Changed the stimulus schedule and kept source partition rules and paired gain fixed. Legacy 1,512/4,579 mixed-stream edges occurred 32 ms after a boundary. There are no periodic slot resets in the replacement. In the first 64 s development pair at 10 dB the maximum residual after subtracting inserted GO was 2.98e-8 FS. Two samples exceeded unit magnitude and stayed floating point. Reserved before fitting 131 development, 125 calibration and 205 confirmation speakers. No independent corpus is available. See full/partitions.json and docs/phase1_1/PROTOCOL.md. Next, measure aligned classifier quality. Resume with python scripts/run_phase1_1.py --stage reserve.
+
+## M2 · Aligned development windows
+
+Changed masking, width, frequency coverage and temporal modeling in separate comparisons. Same 7,640 development views, 32,524 training views and fixed updates for new models. GO average precision was .538 R0, .542 R1, .563 R2, .591 R3, .601 FINE and .770 R4. R0 is an archived reference with a different training recipe. R4 versus FINE uses identical fine input. The CNN was selected. See full/m2/{aligned.csv,classes_*.json,pr_*.csv.gz,words_*.csv,epochs.csv}.
+
+Changed only hard-negative inclusion at fixed training steps. Mined 1,500 of 6,445 training examples, including detector captures. AP rose from .770 to .777 but argmax recall fell .889 to .852. Retained the mined fit by the predeclared AP rule. Repeated initialization on identical training examples for two more seeds. These are development results only. See full/m2/{mining.csv,finalists.json}. Next, hold R4 fixed and change capture. Resume with python scripts/run_phase1_1.py --mode full --stage mine.

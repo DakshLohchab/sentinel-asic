@@ -29,6 +29,7 @@ training:
   others: 16500
   background: 3600
   epochs: 12
+  steps_per_epoch: 170
   batch: 192
   learning_rate: 0.003
   hard_count: 1500

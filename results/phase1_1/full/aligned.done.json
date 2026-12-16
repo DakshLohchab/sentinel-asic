@@ -1,0 +1,31 @@
+{
+  "key": "32fd5daaa6de9e16",
+  "launch": "function call in Python 3.11.18, see epoch log",
+  "artifacts": {
+    "m2/pr_R4.csv.gz": "5b999435c02781f50745d6f83b84acd03c58dbd6ed7b395fb75f1f90572262aa",
+    "m2/FINE.pt": "99ca8b0ec7407f47af609e5dc527adb7ccabfcf67d8cce29bc9ca5bc324ce6f3",
+    "m2/classes_R0.json": "3ccc8bc642fe75bc00d79e48cd706cd27f3498bbff6309e64ec28c5219c880fc",
+    "m2/R1.pt": "c1721e34776368eb30dcb4e5a3ada8ba370be3b74b6e32e1a63da76e460f8f49",
+    "m2/classes_R4.json": "161d2ec80e20bf7773d3febe86f905d1ded3cf12e12c3e688bb7eba11492f401",
+    "m2/words_R4.csv": "4f38623c0846648a0175a7387d042216570b1e6be3fdc925be8c205c86824444",
+    "m2/classes_FINE.json": "d2c04d205aacf86a826f41e706b93de63f4ca1e80764c0864e5fbefeef025ba0",
+    "m2/classes_R1.json": "870ab2e7a592618c6b1d4d6b690d984ee6ca9ff3b4b3f7c6c26704a9e4bee421",
+    "m2/R2.pt": "d392b427e2eb7d96acf7530bd54c4a536f40ae094ca3e5078c37dae097f044b3",
+    "m2/R4.pt": "012e6b98afd5a0f2960670a6d34c62b2dde19453de39d2320572333d6d25f1b3",
+    "m2/words_FINE.csv": "07cc43cfa71c06055f1dcc7164cbaa394356b106a19fdb3d03eaff6f9332d9f9",
+    "m2/aligned.csv": "0a8a1e68a6e26ed6a1b6cad3acbd48bb7fa657fe32fc59fb444a2635fd3cccfe",
+    "m2/selection.json": "49176f124f420c9868b48e8d79e9932aaf6b740c81b50005280c38431e3a5602",
+    "m2/pr_R1.csv.gz": "e5fa875695db7b2bc8c39f0bc2740617e9f6fd1a086b83b8b3d7ec4b5f338994",
+    "m2/classes_R3.json": "d1dc057c7d4b76df24eb5299fc150856a8d17ab0e230dbc1a954d44d42330985",
+    "m2/words_R2.csv": "06b1863264d61573911c989a59f73cd3246ecd0a294f8fa04a5eac8b01fb9651",
+    "m2/words_R1.csv": "25c04bb31ee14f02010ed9bcfd8f258173368b34300d1af0d168fc022b66d3ca",
+    "m2/pr_R2.csv.gz": "3993d1b774a83308e39828cebbb11b61e6e44e316599a3ac667951f5ea3fae01",
+    "m2/pr_R3.csv.gz": "fe5a3bcb31e7d122aff90db337afde5d2e72082ad3cf9016d2febc54ccd3d00f",
+    "m2/words_R3.csv": "6f7705b6c474136030ff3c56d47acf13b8d5502352e75c3b40cd5627860bc039",
+    "m2/words_R0.csv": "3eed9d8d1b0dfca40a78bf5fd7711c0aba29d4edaf67e59fde9aa6b7407d670b",
+    "m2/classes_R2.json": "1aac76a9e37b3114c27e90350b2c0ae58cb955b90a3db783034971d6d336c4dc",
+    "m2/pr_FINE.csv.gz": "c9e30df9506ccd9cec6e1478fdabdc8eb2eee155cc8e2970586ccdb1b8db7810",
+    "m2/R3.pt": "8ce92edafff0a04db11ab1b162b82fbdd7347d1c4704e33641a4b74bcf2990e6",
+    "m2/pr_R0.csv.gz": "e7bc5e447b1e9317625cb4a4703bc68a1d402908161d7433f69278ec1297a750"
+  }
+}
