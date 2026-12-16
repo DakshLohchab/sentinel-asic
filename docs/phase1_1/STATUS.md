@@ -4,7 +4,7 @@ Started on codex/sentinel-phase-1-1 from 93258e41108c445f0a3bc51470c04174aa5315d
 
 | Complete | Running | Next | Blocked |
 |---|---|---|---|
-| M0–M2 | M3 | M4–M6 | No new external corpus available |
+| M0–M3 | M4 | M5–M6 | No new external corpus available |
 
 ## M0 · Independent audit
 
@@ -19,3 +19,7 @@ Hypothesis — a continuous bed removes the slot-start cue. Changed the stimulus
 Changed masking, width, frequency coverage and temporal modeling in separate comparisons. Same 7,640 development views, 32,524 training views and fixed updates for new models. GO average precision was .538 R0, .542 R1, .563 R2, .591 R3, .601 FINE and .770 R4. R0 is an archived reference with a different training recipe. R4 versus FINE uses identical fine input. The CNN was selected. See full/m2/{aligned.csv,classes_*.json,pr_*.csv.gz,words_*.csv,epochs.csv}.
 
 Changed only hard-negative inclusion at fixed training steps. Mined 1,500 of 6,445 training examples, including detector captures. AP rose from .770 to .777 but argmax recall fell .889 to .852. Retained the mined fit by the predeclared AP rule. Repeated initialization on identical training examples for two more seeds. These are development results only. See full/m2/{mining.csv,finalists.json}. Next, hold R4 fixed and change capture. Resume with python scripts/run_phase1_1.py --mode full --stage mine.
+
+## M3 · Capture with one fixed model
+
+Changed only schedule and gate, using seed 7319 R4 and P(GO) ≥ .41 on identical development streams. Legacy, rolling and new 64/128/256 ms retry opportunity fractions were .717/1/.910/.909/.903. At 128 ms a retry improved mean coverage .791 to .845. Selected 64 ms by opportunity. It reaches .891 with one-to-one assignment. The 98% target was missed. Busy time rose from .295 to .408. See full/m3/{paths.csv,means.csv,gate.json}. Next, calibrate under a negative-hour constraint. Resume with python scripts/run_phase1_1.py --mode full --stage capture.

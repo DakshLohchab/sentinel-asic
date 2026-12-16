@@ -1,0 +1,9 @@
+{
+  "key": "bae3e17993c39b90",
+  "elapsed_s": 22.368311302998336,
+  "artifacts": {
+    "m3/gate.json": "c7ddce9d88c370c7a2c8e78e1d59c8037c94eeebf583309011b376e2b881cb3c",
+    "m3/means.csv": "29c00947bbda75433a9a500c677d6141d0f9b014462a904999c06b8cedcf45a4",
+    "m3/paths.csv": "4f49b28a6faede4df20f7072cccd9b87c59b59d057b7b6db52abbe06abbeaa9d"
+  }
+}
