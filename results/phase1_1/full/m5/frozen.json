@@ -1,0 +1,144 @@
+{
+  "config": {
+    "seed": 7319,
+    "fit_seeds": [
+      7319,
+      7320,
+      7321
+    ],
+    "snrs": [
+      "clean",
+      20,
+      10,
+      0,
+      -5
+    ],
+    "sample_rate": 16000,
+    "frame": 256,
+    "frames": 64,
+    "matching": [
+      0.2,
+      1.95
+    ],
+    "cooldown_frames": 80,
+    "confirm_frames": 24,
+    "false_limit": 1.0,
+    "recall_goal": 0.95,
+    "comparable_pp": 1.0,
+    "early_loss_pp": 0.5,
+    "early_times": [
+      8,
+      16,
+      32
+    ],
+    "history_frames": [
+      4,
+      8,
+      16
+    ],
+    "retry_frames": 16,
+    "guard_frames": 8,
+    "budgets": [
+      1,
+      4
+    ],
+    "gate": {
+      "fast": 0.65,
+      "slow": 0.035,
+      "ratio": 1.55,
+      "delta": 0.0012,
+      "release": 5,
+      "timeout": 76,
+      "recovery": 12
+    },
+    "training": {
+      "go_views": 4,
+      "others": 16500,
+      "background": 3600,
+      "epochs": 12,
+      "steps_per_epoch": 170,
+      "batch": 192,
+      "learning_rate": 0.003,
+      "hard_count": 1500,
+      "mining_minutes": 22
+    },
+    "benchmark": {
+      "chunk_seconds": 64,
+      "dev_words": 140,
+      "cal_words": 160,
+      "test_words": 402,
+      "calibration_hours": 2,
+      "final_hours": 10
+    }
+  },
+  "gate": {
+    "kind": "new",
+    "history": 4,
+    "retry": true
+  },
+  "operating": {
+    "7319": {
+      "rule": "odds",
+      "margin": 0.75,
+      "confirmation": true,
+      "cooldown": true,
+      "threshold": 2.7827959060668945
+    },
+    "7320": {
+      "rule": "odds",
+      "margin": 0.75,
+      "confirmation": false,
+      "cooldown": true,
+      "threshold": 4.443296432495117
+    },
+    "7321": {
+      "rule": "odds",
+      "margin": 0.75,
+      "confirmation": false,
+      "cooldown": true,
+      "threshold": 6.331922437746943
+    }
+  },
+  "goertzel": {
+    "B": 0.41,
+    "C": 0.41,
+    "C_matched": 0.42000000000000004,
+    "D": 0.41,
+    "D_matched": 0.4,
+    "E1": 0.41,
+    "E1_matched": 0.41,
+    "E4": 0.41,
+    "E4_matched": 0.42000000000000004
+  },
+  "early": -1.8593801047527918,
+  "prefix_counts": [
+    688,
+    1021
+  ],
+  "prefix_sha": "435432c2b09d6e5263073250657f3aa30b88aef51e7dd1c782868153cc22a359",
+  "r0_sha": "23645a81a83f4f5353e70721b6ccff9a7adbf78069ef3e3a9df927c8c3e0cd5e",
+  "finalists": {
+    "name": "R4",
+    "models": {
+      "7319": {
+        "path": "R4_mined.pt",
+        "sha256": "fc7a8503728cb4cbbdfd16fb82cf17500d14422356e84177b782f601a939d253",
+        "ap": 0.777346044947396
+      },
+      "7320": {
+        "path": "R4_7320.pt",
+        "sha256": "c2e48420396f1d87006f96b40ddb5c50bfc0f6bbde4635ede63dcc1c90434d7d",
+        "ap": 0.7808873649053305
+      },
+      "7321": {
+        "path": "R4_7321.pt",
+        "sha256": "3a139bb1ca96e60fb2259c5a45f38405f0c1741bac4505d1cdcb43b2b018e508",
+        "ap": 0.8041061594954309
+      }
+    },
+    "mining": true,
+    "original_ap": 0.7695184225238685,
+    "mined_ap": 0.777346044947396
+  },
+  "partitions_sha": "53f19b762ce2fd84eba66c2d08a153bf82a8dc2b90dacc549a36a145428b6231"
+}

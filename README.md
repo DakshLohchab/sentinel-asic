@@ -1,5 +1,9 @@
 # SENTINEL ASIC · Phase 1
 
+**Phase 1.1 research branch** · [Results and decision](results/phase1_1/REPORT.md) · [Plain-language summary](docs/phase1_1/OVERVIEW.md) · [Run or resume](docs/phase1_1/REPRODUCE.md) · [Lab log](docs/phase1_1/STATUS.md)
+
+Use `python scripts/run_phase1_1.py --stage audit` for the offline check or `python scripts/run_phase1_1.py --mode smoke` for the synthetic pipeline. The original Phase 1 project follows.
+
 A CPU reference for the spoken keyword **go**. Noise-Aware Selective Spectral Escalation (NSSE) uses an adaptive activity detector and a small masked classifier to decide when to evaluate more frequencies. This repository tests a floating-point algorithm. It contains no hardware implementation or power measurements.
 
 **Start with the [Phase 1 report](results/PHASE_1_REPORT.md)**. To explore the measurements, open [results/index.html](results/index.html) locally after cloning. It works offline with its adjacent figures directory. The selectors change the stream and operating mode. Arrow buttons step through all 20 research figures.

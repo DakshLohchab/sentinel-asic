@@ -1,0 +1,12 @@
+{
+  "key": "43f4376fbe9379f4",
+  "elapsed_s": 21.06578387000627,
+  "artifacts": {
+    "m4/comparisons.csv": "4ce93d0426c09473988f9648eda86b0e4e50ab6068f56276e8aa0468ade7cde7",
+    "m4/curve_7319.csv.gz": "8b3b8e1b6ce8d57896f3d72dd5519b3e3a5f6b4ad119fe3439035e93249e7915",
+    "m4/curve_7320.csv.gz": "22b925dbae81fc0b95c5ad0da352897f0756f3315cd20574ba7d94eb731986d9",
+    "m4/curve_7321.csv.gz": "bc673dc588542059d08991a5c67d824bc8ba6796be3dca458b1523d833a52e88",
+    "m4/monitoring.csv": "a9c0062f35f506a9bb45a8b348187eea6cbe6044e9d8eec686774e23e232d6f5",
+    "m4/operating.json": "b1211b16e8801cb5db4b7541b63883b0f1e36e1783f71b4100d28b253cb6151f"
+  }
+}

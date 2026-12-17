@@ -12,3 +12,7 @@ results/smoke/
 *.part
 .vscode/
 models/smoke/
+
+# Phase 1.1 generated work
+results/phase1_1/smoke/
+results/phase1_1/**/.cache/

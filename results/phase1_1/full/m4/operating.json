@@ -1,0 +1,23 @@
+{
+  "7319": {
+    "rule": "odds",
+    "margin": 0.75,
+    "confirmation": true,
+    "cooldown": true,
+    "threshold": 2.7827959060668945
+  },
+  "7320": {
+    "rule": "odds",
+    "margin": 0.75,
+    "confirmation": false,
+    "cooldown": true,
+    "threshold": 4.443296432495117
+  },
+  "7321": {
+    "rule": "odds",
+    "margin": 0.75,
+    "confirmation": false,
+    "cooldown": true,
+    "threshold": 6.331922437746943
+  }
+}

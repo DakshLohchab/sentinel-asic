@@ -1,0 +1,29 @@
+aligned restored 32fd5daaa6de9e16
+mine restored 53e4f85e2fbe9953
+capture restored bae3e17993c39b90
+calibrate restored 43f4376fbe9379f4
+policies restored 170c2ce66d734ea5
+Starting confirm 93bd2c78594b4498
+Checkpoint verifier clean | 960.0 monitored s | 5.9 wall s
+Checkpoint spectral clean | 960.0 monitored s | 8.3 wall s
+Checkpoint verifier removed_clean | 960.0 monitored s | 4.2 wall s
+Checkpoint spectral removed_clean | 960.0 monitored s | 6.8 wall s
+Checkpoint verifier 20 | 960.0 monitored s | 6.7 wall s
+Checkpoint spectral 20 | 960.0 monitored s | 9.6 wall s
+Checkpoint spectral removed_20 | 960.0 monitored s | 8.2 wall s
+Checkpoint verifier removed_20 | 960.0 monitored s | 6.4 wall s
+Checkpoint verifier 10 | 960.0 monitored s | 3.9 wall s
+Checkpoint spectral 10 | 960.0 monitored s | 6.1 wall s
+Checkpoint spectral removed_10 | 960.0 monitored s | 3.9 wall s
+Checkpoint verifier removed_10 | 960.0 monitored s | 3.5 wall s
+Checkpoint spectral 0 | 960.0 monitored s | 4.2 wall s
+Checkpoint verifier 0 | 960.0 monitored s | 3.7 wall s
+Checkpoint spectral removed_0 | 960.0 monitored s | 3.0 wall s
+Checkpoint verifier removed_0 | 960.0 monitored s | 3.0 wall s
+Checkpoint spectral -5 | 960.0 monitored s | 2.5 wall s
+Checkpoint verifier -5 | 960.0 monitored s | 3.4 wall s
+Checkpoint spectral removed_-5 | 960.0 monitored s | 2.8 wall s
+Checkpoint verifier removed_-5 | 960.0 monitored s | 3.1 wall s
+Checkpoint verifier negative | 36000.0 monitored s | 181.7 wall s
+Checkpoint spectral negative | 36000.0 monitored s | 214.2 wall s
+Completed confirm in 270.2s

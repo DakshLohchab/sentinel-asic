@@ -1,0 +1,43 @@
+seed: 7319
+fit_seeds: [7319, 7320, 7321]
+snrs: [clean, 20, 10, 0, -5]
+sample_rate: 16000
+frame: 256
+frames: 64
+matching: [0.2, 1.95]
+cooldown_frames: 80
+confirm_frames: 24
+false_limit: 1.0
+recall_goal: 0.95
+comparable_pp: 1.0
+early_loss_pp: 0.5
+early_times: [8, 16, 32]
+history_frames: [4, 8, 16]
+retry_frames: 16
+guard_frames: 8
+budgets: [1, 4]
+gate:
+  fast: 0.65
+  slow: 0.035
+  ratio: 1.55
+  delta: 0.0012
+  release: 5
+  timeout: 76
+  recovery: 12
+training:
+  go_views: 4
+  others: 16500
+  background: 3600
+  epochs: 12
+  steps_per_epoch: 170
+  batch: 192
+  learning_rate: 0.003
+  hard_count: 1500
+  mining_minutes: 22
+benchmark:
+  chunk_seconds: 64
+  dev_words: 140
+  cal_words: 160
+  test_words: 402
+  calibration_hours: 2
+  final_hours: 10
