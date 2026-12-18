@@ -4,3 +4,15 @@
 4b9d053d826d8db1fe63567be8f455da365420dd7898bdd1b79c78a84cf6d4f2  configs/phase1_2.yaml
 3e3b5fe12c9b95048dc4195559936709fd9b033bf244aa8e9b19f606146eb63a  docs/phase1_2/PROTOCOL.md
 07:22 A replay matched all timestamps and four expected totals. B protocol frozen. Official downloader failed after retries (403), alternate official host also 403. Proceed with deterministic fixtures.
+
+07:24:48 C–E global clock, causal network and four executions. First selective warm comparison failed (0.4464 maximum error). Compacted convolution must align its last output to the endpoint. Corrected initial offset modulo stride. Independent operand oracle and all 33 steps now agree within 3e-8 on random FP inputs after five optimizer updates. Synthetic PTQ cache also ran. No speech inference inferred from these checks.
+
+07:26:46 D/F added scene planning, train-only rolling crops, broad sampling, checkpointing, continuous calibration and gated closed-loop evaluation. No real fit started. Next exercise these together on procedural audio with a separate output tree.
+
+07:30:29 First end-to-end synthetic smoke completed in 11.37 s, reject-all. Initial pytest failures were a missing seed in a lock fixture and an off-by-one expected tick in a two-frame edge test. Added tests on both sides of that edge. 67 passed, 1 skipped. Tightening the timing model to respect actual layer readiness on each incoming frame.
+
+07:31:43 Synthetic smoke 12.05 s with development R4, PTQ, end-clock preflight and paired uncertainty. Reuse 0.02 s. Initial W0 fixture held active all 461 ticks. Protocol revision 1.1, SHA-256 f67e26b660a8b71657a7ba8d86ef3a193b560c2c1082ee82f52e01ea06fbee07. Changed only gate floor logic for a stationary broadband run. Preserved initial synthetic gate diagnostic. No real model or held-out run.
+
+07:32:27 New smoke 8.30 s, reuse 0.022 s, synthetic lock 20a028ea5624e59cbaf321409ee30d80ca1dcef5e825735bdacdaf7721a2cbe1. W0 three ticks. W3 35 starts with 4877 transforms, worse than continuous. At −5 dB only three ticks, strong risk of gate loss. Reset test based on stationary noise now correctly slept before first tick. Preserved this behavior as a test and added a tonal component to exercise both resets. Real resume refused absent data.
+
+07:32:59 Audit replay 0.54 s identical compressed artifacts. Profile 2.79 s, plot 0.40 s. 07:33:46 final recovery and old/new tests 70 passed in 7.06 s, one missing official manifest skip. See REPRODUCE.md for environment. Resume from repository root with .venv/bin/python -m sentinel.download && .venv/bin/python scripts/run_phase1_2.py --stage resume --output data/p12 after official access is restored.

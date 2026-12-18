@@ -1,0 +1,2011 @@
+{
+  "arms": {
+    "fp": {
+      "best": {
+        "policy": {
+          "high": 1000000000.0
+        },
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "totals": [
+          8,
+          8,
+          8
+        ],
+        "rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": [
+          true,
+          0.0,
+          0.0,
+          -0.0,
+          true
+        ]
+      },
+      "shared": {
+        "clean": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "20": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "10": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "0": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "-5": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "silence": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": null,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 0,
+          "unique": 0,
+          "samples": {
+            "clipped": 0,
+            "occupied": 0,
+            "overlap": 0
+          }
+        },
+        "W0": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": null,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 0,
+          "unique": 0,
+          "samples": {
+            "clipped": 0,
+            "occupied": 0,
+            "overlap": 0
+          }
+        },
+        "W1": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 6,
+          "unique": 6,
+          "samples": {
+            "clipped": 0,
+            "occupied": 44160,
+            "overlap": 0
+          }
+        },
+        "W2": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 20,
+          "unique": 20,
+          "samples": {
+            "clipped": 0,
+            "occupied": 147200,
+            "overlap": 0
+          }
+        },
+        "W3": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 37,
+          "unique": 37,
+          "samples": {
+            "clipped": 0,
+            "occupied": 272320,
+            "overlap": 0
+          }
+        }
+      },
+      "rho": 1.0,
+      "parity": {
+        "errors": [
+          0.0,
+          0.0,
+          1.862645149230957e-08,
+          2.9802322387695312e-08,
+          1.4901161193847656e-08,
+          1.4901161193847656e-08,
+          7.450580596923828e-09
+        ],
+        "cold": [
+          [
+            61,
+            29,
+            13,
+            9,
+            5,
+            1
+          ],
+          526368
+        ],
+        "warm": [
+          [
+            8,
+            4,
+            2,
+            2,
+            2,
+            1
+          ],
+          97440
+        ],
+        "ring": 3264,
+        "reads": 3264,
+        "writes": 6528,
+        "peak_boundary": 22272,
+        "steps": 2
+      }
+    },
+    "folded": {
+      "best": {
+        "policy": {
+          "high": 1000000000.0
+        },
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "totals": [
+          8,
+          8,
+          8
+        ],
+        "rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": [
+          true,
+          0.0,
+          0.0,
+          -0.0,
+          true
+        ]
+      },
+      "shared": {
+        "clean": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "20": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "10": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "0": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "-5": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "silence": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": null,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 0,
+          "unique": 0,
+          "samples": {
+            "clipped": 0,
+            "occupied": 0,
+            "overlap": 0
+          }
+        },
+        "W0": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": null,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 0,
+          "unique": 0,
+          "samples": {
+            "clipped": 0,
+            "occupied": 0,
+            "overlap": 0
+          }
+        },
+        "W1": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 6,
+          "unique": 6,
+          "samples": {
+            "clipped": 0,
+            "occupied": 44160,
+            "overlap": 0
+          }
+        },
+        "W2": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 20,
+          "unique": 20,
+          "samples": {
+            "clipped": 0,
+            "occupied": 147200,
+            "overlap": 0
+          }
+        },
+        "W3": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 37,
+          "unique": 37,
+          "samples": {
+            "clipped": 0,
+            "occupied": 272320,
+            "overlap": 0
+          }
+        }
+      },
+      "rho": 0.99999968903837,
+      "parity": {
+        "errors": [
+          0.0,
+          0.0,
+          2.9802322387695312e-08,
+          4.470348358154297e-08,
+          7.450580596923828e-08,
+          5.960464477539063e-08,
+          1.862645149230957e-08
+        ],
+        "cold": [
+          [
+            61,
+            29,
+            13,
+            9,
+            5,
+            1
+          ],
+          526368
+        ],
+        "warm": [
+          [
+            8,
+            4,
+            2,
+            2,
+            2,
+            1
+          ],
+          97440
+        ],
+        "ring": 3264,
+        "reads": 3264,
+        "writes": 6528,
+        "peak_boundary": 22272,
+        "steps": 2
+      }
+    },
+    "fake": {
+      "best": {
+        "policy": {
+          "high": 1000000000.0
+        },
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "totals": [
+          8,
+          8,
+          8
+        ],
+        "rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rank": [
+          true,
+          0.0,
+          0.0,
+          -0.0,
+          true
+        ]
+      },
+      "shared": {
+        "clean": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "20": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "10": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "0": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "-5": {
+          "hits": 0,
+          "total": 8,
+          "ids": [],
+          "extras": 0,
+          "misses": 8,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 12,
+          "unique": 12,
+          "samples": {
+            "clipped": 0,
+            "occupied": 78400,
+            "overlap": 4800
+          }
+        },
+        "silence": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": null,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 0,
+          "unique": 0,
+          "samples": {
+            "clipped": 0,
+            "occupied": 0,
+            "overlap": 0
+          }
+        },
+        "W0": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": null,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 0,
+          "unique": 0,
+          "samples": {
+            "clipped": 0,
+            "occupied": 0,
+            "overlap": 0
+          }
+        },
+        "W1": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 6,
+          "unique": 6,
+          "samples": {
+            "clipped": 0,
+            "occupied": 44160,
+            "overlap": 0
+          }
+        },
+        "W2": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 20,
+          "unique": 20,
+          "samples": {
+            "clipped": 0,
+            "occupied": 147200,
+            "overlap": 0
+          }
+        },
+        "W3": {
+          "hits": 0,
+          "total": 0,
+          "ids": [],
+          "extras": 0,
+          "misses": 0,
+          "events": [],
+          "exposure_h": 0.016666666666666666,
+          "per_1000": 0.0,
+          "rate": 0.0,
+          "upper95": 179.74393641323937,
+          "clusters": 0,
+          "delay_ms": [],
+          "onset_ms": [],
+          "shifted": [
+            0,
+            0
+          ],
+          "first": 16384,
+          "ticks": 461,
+          "counters": {},
+          "episodes": 1,
+          "placements": 37,
+          "unique": 37,
+          "samples": {
+            "clipped": 0,
+            "occupied": 272320,
+            "overlap": 0
+          }
+        }
+      },
+      "rho": 0.420334288601674,
+      "parity": {
+        "errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cold": [
+          [
+            61,
+            29,
+            13,
+            9,
+            5,
+            1
+          ],
+          526368
+        ],
+        "warm": [
+          [
+            8,
+            4,
+            2,
+            2,
+            2,
+            1
+          ],
+          97440
+        ],
+        "ring": 3264,
+        "reads": 3264,
+        "writes": 6528,
+        "peak_boundary": 22272,
+        "steps": 2
+      }
+    },
+    "archived_rolling_single": {
+      "clean": {
+        "hits": 1,
+        "total": 8,
+        "ids": [
+          6
+        ],
+        "extras": 5,
+        "misses": 7,
+        "events": [
+          24576,
+          118784,
+          339968,
+          405504,
+          512000,
+          602112
+        ],
+        "exposure_h": 0.016666666666666666,
+        "per_1000": 1250.0,
+        "rate": 300.0,
+        "upper95": 630.7820945244921,
+        "clusters": 6,
+        "delay_ms": [
+          340.0,
+          340.0
+        ],
+        "onset_ms": [
+          800.0,
+          800.0
+        ],
+        "shifted": [
+          2,
+          1
+        ],
+        "first": 16384,
+        "ticks": 461,
+        "counters": {
+          "disarmed": 57,
+          "suppressed": 32
+        },
+        "episodes": 1,
+        "placements": 12,
+        "unique": 12,
+        "samples": {
+          "clipped": 0,
+          "occupied": 78400,
+          "overlap": 4800
+        }
+      },
+      "20": {
+        "hits": 0,
+        "total": 8,
+        "ids": [],
+        "extras": 1,
+        "misses": 8,
+        "events": [
+          409600
+        ],
+        "exposure_h": 0.016666666666666666,
+        "per_1000": 250.0,
+        "rate": 60.0,
+        "upper95": 284.6318711034346,
+        "clusters": 1,
+        "delay_ms": [],
+        "onset_ms": [],
+        "shifted": [
+          1,
+          0
+        ],
+        "first": 16384,
+        "ticks": 461,
+        "counters": {
+          "disarmed": 8,
+          "suppressed": 6
+        },
+        "episodes": 1,
+        "placements": 12,
+        "unique": 12,
+        "samples": {
+          "clipped": 0,
+          "occupied": 78400,
+          "overlap": 4800
+        }
+      },
+      "10": {
+        "hits": 1,
+        "total": 8,
+        "ids": [
+          5
+        ],
+        "extras": 0,
+        "misses": 7,
+        "events": [
+          415744
+        ],
+        "exposure_h": 0.016666666666666666,
+        "per_1000": 0.0,
+        "rate": 0.0,
+        "upper95": 179.74393641323937,
+        "clusters": 1,
+        "delay_ms": [
+          324.0,
+          324.0
+        ],
+        "onset_ms": [
+          784.0,
+          784.0
+        ],
+        "shifted": [
+          1,
+          1
+        ],
+        "first": 16384,
+        "ticks": 461,
+        "counters": {
+          "disarmed": 5,
+          "suppressed": 3
+        },
+        "episodes": 1,
+        "placements": 12,
+        "unique": 12,
+        "samples": {
+          "clipped": 0,
+          "occupied": 78400,
+          "overlap": 4800
+        }
+      },
+      "0": {
+        "hits": 0,
+        "total": 8,
+        "ids": [],
+        "extras": 0,
+        "misses": 8,
+        "events": [],
+        "exposure_h": 0.016666666666666666,
+        "per_1000": 0.0,
+        "rate": 0.0,
+        "upper95": 179.74393641323937,
+        "clusters": 0,
+        "delay_ms": [],
+        "onset_ms": [],
+        "shifted": [
+          0,
+          0
+        ],
+        "first": 16384,
+        "ticks": 461,
+        "counters": {},
+        "episodes": 1,
+        "placements": 12,
+        "unique": 12,
+        "samples": {
+          "clipped": 0,
+          "occupied": 78400,
+          "overlap": 4800
+        }
+      },
+      "-5": {
+        "hits": 0,
+        "total": 8,
+        "ids": [],
+        "extras": 0,
+        "misses": 8,
+        "events": [],
+        "exposure_h": 0.016666666666666666,
+        "per_1000": 0.0,
+        "rate": 0.0,
+        "upper95": 179.74393641323937,
+        "clusters": 0,
+        "delay_ms": [],
+        "onset_ms": [],
+        "shifted": [
+          0,
+          0
+        ],
+        "first": 16384,
+        "ticks": 461,
+        "counters": {},
+        "episodes": 1,
+        "placements": 12,
+        "unique": 12,
+        "samples": {
+          "clipped": 0,
+          "occupied": 78400,
+          "overlap": 4800
+        }
+      },
+      "silence": {
+        "hits": 0,
+        "total": 0,
+        "ids": [],
+        "extras": 0,
+        "misses": 0,
+        "events": [],
+        "exposure_h": 0.016666666666666666,
+        "per_1000": null,
+        "rate": 0.0,
+        "upper95": 179.74393641323937,
+        "clusters": 0,
+        "delay_ms": [],
+        "onset_ms": [],
+        "shifted": [
+          0,
+          0
+        ],
+        "first": 16384,
+        "ticks": 461,
+        "counters": {},
+        "episodes": 1,
+        "placements": 0,
+        "unique": 0,
+        "samples": {
+          "clipped": 0,
+          "occupied": 0,
+          "overlap": 0
+        }
+      },
+      "W0": {
+        "hits": 0,
+        "total": 0,
+        "ids": [],
+        "extras": 0,
+        "misses": 0,
+        "events": [],
+        "exposure_h": 0.016666666666666666,
+        "per_1000": null,
+        "rate": 0.0,
+        "upper95": 179.74393641323937,
+        "clusters": 0,
+        "delay_ms": [],
+        "onset_ms": [],
+        "shifted": [
+          0,
+          0
+        ],
+        "first": 16384,
+        "ticks": 461,
+        "counters": {},
+        "episodes": 1,
+        "placements": 0,
+        "unique": 0,
+        "samples": {
+          "clipped": 0,
+          "occupied": 0,
+          "overlap": 0
+        }
+      },
+      "W1": {
+        "hits": 0,
+        "total": 0,
+        "ids": [],
+        "extras": 0,
+        "misses": 0,
+        "events": [],
+        "exposure_h": 0.016666666666666666,
+        "per_1000": 0.0,
+        "rate": 0.0,
+        "upper95": 179.74393641323937,
+        "clusters": 0,
+        "delay_ms": [],
+        "onset_ms": [],
+        "shifted": [
+          0,
+          0
+        ],
+        "first": 16384,
+        "ticks": 461,
+        "counters": {},
+        "episodes": 1,
+        "placements": 6,
+        "unique": 6,
+        "samples": {
+          "clipped": 0,
+          "occupied": 44160,
+          "overlap": 0
+        }
+      },
+      "W2": {
+        "hits": 0,
+        "total": 0,
+        "ids": [],
+        "extras": 0,
+        "misses": 0,
+        "events": [],
+        "exposure_h": 0.016666666666666666,
+        "per_1000": 0.0,
+        "rate": 0.0,
+        "upper95": 179.74393641323937,
+        "clusters": 0,
+        "delay_ms": [],
+        "onset_ms": [],
+        "shifted": [
+          0,
+          0
+        ],
+        "first": 16384,
+        "ticks": 461,
+        "counters": {},
+        "episodes": 1,
+        "placements": 20,
+        "unique": 20,
+        "samples": {
+          "clipped": 0,
+          "occupied": 147200,
+          "overlap": 0
+        }
+      },
+      "W3": {
+        "hits": 0,
+        "total": 0,
+        "ids": [],
+        "extras": 0,
+        "misses": 0,
+        "events": [],
+        "exposure_h": 0.016666666666666666,
+        "per_1000": 0.0,
+        "rate": 0.0,
+        "upper95": 179.74393641323937,
+        "clusters": 0,
+        "delay_ms": [],
+        "onset_ms": [],
+        "shifted": [
+          0,
+          0
+        ],
+        "first": 16384,
+        "ticks": 461,
+        "counters": {},
+        "episodes": 1,
+        "placements": 37,
+        "unique": 37,
+        "samples": {
+          "clipped": 0,
+          "occupied": 272320,
+          "overlap": 0
+        }
+      }
+    }
+  },
+  "policy": {
+    "high": 1000000000.0
+  },
+  "weight_scales": {
+    "blocks.0.conv": [
+      0.0023460586089640856,
+      0.0026803244836628437,
+      0.00243013771250844,
+      0.0024299132637679577,
+      0.002220875583589077,
+      0.002301138127222657,
+      0.0026352957356721163,
+      0.002709402469918132,
+      0.0024170626420527697,
+      0.0027715875767171383,
+      0.0023375260643661022,
+      0.002494982909411192,
+      0.0024931346997618675,
+      0.0025596506893634796,
+      0.0020583367440849543,
+      0.0025652432814240456
+    ],
+    "blocks.1.conv": [
+      0.0027087717317044735,
+      0.0027372941840440035,
+      0.0025356076657772064,
+      0.002417161827906966,
+      0.0024174489080905914,
+      0.00194753787945956,
+      0.0024221057537943125,
+      0.0026839671190828085,
+      0.0025348819326609373,
+      0.0025344742462038994,
+      0.0025262378621846437,
+      0.0023005257826298475,
+      0.0025800089351832867,
+      0.002741007599979639,
+      0.002737301168963313,
+      0.002662115264683962
+    ],
+    "blocks.1.project.0": [
+      0.002237532753497362,
+      0.0023932273034006357,
+      0.002585554262623191,
+      0.002538000699132681,
+      0.00266229803673923,
+      0.0022482522763311863,
+      0.0024403224233537912,
+      0.002492982428520918,
+      0.0025362323503941298,
+      0.002056421712040901,
+      0.002419249154627323,
+      0.002523111877962947,
+      0.0024877411779016256,
+      0.0024861216079443693,
+      0.002475620713084936,
+      0.0023808893747627735,
+      0.0023216246627271175,
+      0.002570421900600195,
+      0.002438971307128668,
+      0.0025672658812254667,
+      0.0025320881977677345,
+      0.002426168415695429,
+      0.002376891439780593,
+      0.00241061020642519
+    ],
+    "blocks.2.conv": [
+      0.0026483964174985886,
+      0.002624739892780781,
+      0.0020807350520044565,
+      0.0025596758350729942,
+      0.00254637049511075,
+      0.002204710617661476,
+      0.002362185623496771,
+      0.002411880763247609,
+      0.0027342739049345255,
+      0.0026354386936873198,
+      0.00256577180698514,
+      0.0026794844307005405,
+      0.0024481520522385836,
+      0.0025436989963054657,
+      0.002484102500602603,
+      0.0025660130195319653,
+      0.0021081988234072924,
+      0.0027039183769375086,
+      0.0026006081607192755,
+      0.002541372086852789,
+      0.002382888225838542,
+      0.0024898406118154526,
+      0.0026028838474303484,
+      0.002539893612265587
+    ],
+    "blocks.2.project.0": [
+      0.0018355118809267879,
+      0.0021278669591993093,
+      0.0020135703962296247,
+      0.0018805254949256778,
+      0.0020806535612791777,
+      0.001974965212866664,
+      0.0020593423396348953,
+      0.001969287870451808,
+      0.0020837958436459303,
+      0.0020828377455472946,
+      0.0020479229278862476,
+      0.0019918857142329216,
+      0.001957150176167488,
+      0.0020030837040394545,
+      0.002091594273224473,
+      0.0020925451535731554,
+      0.001994255930185318,
+      0.0020556338131427765,
+      0.0020666189957410097,
+      0.0021422626450657845,
+      0.0018545696511864662,
+      0.0019615404307842255,
+      0.001969611505046487,
+      0.0020361088681966066,
+      0.0020239967852830887,
+      0.0019012447446584702,
+      0.0018503782339394093,
+      0.002015025122091174,
+      0.002055973745882511,
+      0.00209108111448586,
+      0.0020642562303692102,
+      0.0019306086469441652
+    ],
+    "blocks.3.conv": [
+      0.0025991308502852917,
+      0.00234600598923862,
+      0.002082885941490531,
+      0.002297107595950365,
+      0.0026169405318796635,
+      0.0024441885761916637,
+      0.002607784466817975,
+      0.0026126287411898375,
+      0.0026223845779895782,
+      0.0025497633032500744,
+      0.002646837616339326,
+      0.0025166464038193226,
+      0.0024110267404466867,
+      0.0025751416105777025,
+      0.002479814225807786,
+      0.002479637274518609,
+      0.002566772513091564,
+      0.0027060622815042734,
+      0.002413104521110654,
+      0.0025841451715677977,
+      0.0026064827106893063,
+      0.002187917707487941,
+      0.0027496875263750553,
+      0.002400460420176387,
+      0.0023257278371602297,
+      0.002622158033773303,
+      0.0028011701069772243,
+      0.002653391333296895,
+      0.002166634425520897,
+      0.0026432538870722055,
+      0.0023502495605498552,
+      0.0026264856569468975
+    ],
+    "blocks.3.project.0": [
+      0.0018199238693341613,
+      0.0017169968923553824,
+      0.0015718684298917651,
+      0.0018349462188780308,
+      0.001729751704260707,
+      0.0018347450532019138,
+      0.0017748279497027397,
+      0.001800696481950581,
+      0.0017615796532481909,
+      0.0015992482658475637,
+      0.001806395361199975,
+      0.001736444653943181,
+      0.0017668473301455379,
+      0.001828184351325035,
+      0.0017714451532810926,
+      0.0015660632634535432,
+      0.001713079633191228,
+      0.0017665489576756954,
+      0.0017916273791342974,
+      0.0017463506665080786,
+      0.0017785618547350168,
+      0.001712413621135056,
+      0.0018343200208619237,
+      0.0016156977508217096,
+      0.0017269509844481945,
+      0.0018164458451792598,
+      0.0016132235759869218,
+      0.0017909372691065073,
+      0.001782173290848732,
+      0.001761597115546465,
+      0.0017431260785087943,
+      0.0018482457380741835,
+      0.0017551328055560589,
+      0.0017432989552617073,
+      0.0016850809333845973,
+      0.0018317927606403828,
+      0.001700956141576171,
+      0.0018061164300888777,
+      0.0018015527166426182,
+      0.0017844807589426637,
+      0.0018219179473817348,
+      0.0017825240502133965,
+      0.0018015134846791625,
+      0.0018196741584688425,
+      0.001841768273152411,
+      0.0018085065530613065,
+      0.0017975629307329655,
+      0.0017573251388967037
+    ],
+    "blocks.4.conv": [
+      0.002507405588403344,
+      0.002386566950008273,
+      0.002531686332076788,
+      0.0024274452589452267,
+      0.0026242760941386223,
+      0.0026593778748065233,
+      0.0024184181820601225,
+      0.0025658111553639174,
+      0.002657343167811632,
+      0.002663036808371544,
+      0.0026974619831889868,
+      0.002734348876401782,
+      0.002422991208732128,
+      0.002572601428255439,
+      0.002605116693302989,
+      0.0026537636294960976,
+      0.002381908241659403,
+      0.0026654861867427826,
+      0.002517578424885869,
+      0.0025142028462141752,
+      0.0026035048067569733,
+      0.0026018701028078794,
+      0.002607553731650114,
+      0.0027544370386749506,
+      0.0025846685748547316,
+      0.002165901241824031,
+      0.0026614649686962366,
+      0.0025878523010760546,
+      0.002647213637828827,
+      0.002617843681946397,
+      0.002148580504581332,
+      0.0025201609823852777,
+      0.0026634957175701857,
+      0.0026736557483673096,
+      0.0025622749235481024,
+      0.0024715475738048553,
+      0.0026459074579179287,
+      0.0026166443713009357,
+      0.002712076064199209,
+      0.0024640269111841917,
+      0.0025163309182971716,
+      0.0026301827747374773,
+      0.0024824924767017365,
+      0.0022310030180960894,
+      0.002331383293494582,
+      0.0025158382486552,
+      0.0024900767020881176,
+      0.002655868651345372
+    ],
+    "blocks.4.project.0": [
+      0.0014832222368568182,
+      0.0014811971923336387,
+      0.001372331753373146,
+      0.0014469241723418236,
+      0.0014157393015921116,
+      0.0015021791914477944,
+      0.001448226161301136,
+      0.0015388521132990718,
+      0.0014228903455659747,
+      0.0015060771256685257,
+      0.0014831166481599212,
+      0.0014449936570599675,
+      0.0014295177534222603,
+      0.0014239329611882567,
+      0.0014540894189849496,
+      0.0014450798043981194,
+      0.0015043031889945269,
+      0.0014822708908468485,
+      0.0014542253920808434,
+      0.0014756089076399803,
+      0.0014933113707229495,
+      0.001509136869572103,
+      0.0014626330230385065,
+      0.001454774639569223,
+      0.0014919494278728962,
+      0.0014414775650948286,
+      0.001501809572800994,
+      0.0015175383305177093,
+      0.0014555180678144097,
+      0.001462806249037385,
+      0.0014811819419264793,
+      0.0014721694169566035,
+      0.0015241826185956597,
+      0.0014689795207232237,
+      0.001413300633430481,
+      0.0015242468798533082,
+      0.0014091954799368978,
+      0.001415782724507153,
+      0.001449580886401236,
+      0.0014135235687717795,
+      0.0014357580803334713,
+      0.0013855607248842716,
+      0.0014360527275130153,
+      0.0014573237858712673,
+      0.0014544642763212323,
+      0.0014565116725862026,
+      0.0014645867049694061,
+      0.0014518279349431396,
+      0.0014121870044618845,
+      0.001423018635250628,
+      0.0014426885172724724,
+      0.0015096068382263184,
+      0.0013917156029492617,
+      0.0014721525367349386,
+      0.0014814877649769187,
+      0.0014673486584797502,
+      0.0014704120112583041,
+      0.0014708534581586719,
+      0.0014450019225478172,
+      0.0014289809623733163,
+      0.0014335386222228408,
+      0.0014668271178379655,
+      0.001506748259998858,
+      0.0014576083049178123
+    ],
+    "blocks.5.conv": [
+      0.0024778738152235746,
+      0.0022932966239750385,
+      0.0026034642942249775,
+      0.0025660682003945112,
+      0.0025585386902093887,
+      0.002694419352337718,
+      0.0025460461620241404,
+      0.0025852425023913383,
+      0.002595774829387665,
+      0.0026626146864145994,
+      0.002389144152402878,
+      0.002684812992811203,
+      0.0025989271234720945,
+      0.0024365349672734737,
+      0.0023288291413336992,
+      0.0026798774488270283,
+      0.002390326000750065,
+      0.002459801035001874,
+      0.002293418161571026,
+      0.0025237177032977343,
+      0.002535794861614704,
+      0.0025976900942623615,
+      0.0027220635674893856,
+      0.002595997881144285,
+      0.0026918810326606035,
+      0.002517296699807048,
+      0.002594561083242297,
+      0.00249131815508008,
+      0.002415343653410673,
+      0.002472410909831524,
+      0.0026484655681997538,
+      0.002544303657487035,
+      0.002607101108878851,
+      0.0026129900943487883,
+      0.0022338400594890118,
+      0.0024982551112771034,
+      0.0027014026418328285,
+      0.0026414121966809034,
+      0.0024182049091905355,
+      0.0025738151744008064,
+      0.002569477539509535,
+      0.0026032382156699896,
+      0.002364425454288721,
+      0.0024663028307259083,
+      0.002659132471308112,
+      0.0025984307285398245,
+      0.002252044389024377,
+      0.002609621500596404,
+      0.002519795438274741,
+      0.0024917693808674812,
+      0.0026958321686834097,
+      0.00262703699991107,
+      0.002667937194928527,
+      0.002714148024097085,
+      0.002353798598051071,
+      0.0024840368423610926,
+      0.002476096386089921,
+      0.0026410589925944805,
+      0.0025895724538713694,
+      0.002632776740938425,
+      0.0025072575081139803,
+      0.0025078977923840284,
+      0.002567098243162036,
+      0.0027061423752456903
+    ],
+    "blocks.5.project.0": [
+      0.001267623738385737,
+      0.001328268088400364,
+      0.0013220608234405518,
+      0.001286641345359385,
+      0.0012429514899849892,
+      0.0013121359515935183,
+      0.0012676459737122059,
+      0.0013127855490893126,
+      0.001249409280717373,
+      0.0013094471069052815,
+      0.0012923046015203,
+      0.0012759530218318105,
+      0.0012997641460970044,
+      0.0012984465574845672,
+      0.0013127669226378202,
+      0.0013505693059414625,
+      0.001266741193830967,
+      0.0013117854250594974,
+      0.0012812596978619695,
+      0.0011680901516228914,
+      0.0013358979485929012,
+      0.0012612998252734542,
+      0.0012971757678315043,
+      0.0013075536116957664,
+      0.0012971850810572505,
+      0.0013291402719914913,
+      0.0013091705041006207,
+      0.0013074732851237059,
+      0.001271710149012506,
+      0.0012710989685729146,
+      0.0012737831566482782,
+      0.001295418944209814,
+      0.0013143799733370543,
+      0.0012452076189219952,
+      0.0013230778276920319,
+      0.0013162591494619846,
+      0.0012628695694729686,
+      0.0013336708070710301,
+      0.0012794832000508904,
+      0.0012377308448776603,
+      0.0013026436790823936,
+      0.0013384571066126227,
+      0.0013063187943771482,
+      0.0012257550843060017,
+      0.001245093997567892,
+      0.0013015302829444408,
+      0.0013180315727367997,
+      0.0013155668275430799,
+      0.0013305406318977475,
+      0.0012230887077748775,
+      0.001236584736034274,
+      0.0012292005121707916,
+      0.0013345582410693169,
+      0.0012966267531737685,
+      0.0012708456488326192,
+      0.001327655976638198,
+      0.0012879169080406427,
+      0.0012985022040084004,
+      0.0013236590893939137,
+      0.0013023338979110122,
+      0.0013393291737884283,
+      0.0013327287742868066,
+      0.0012830316554754972,
+      0.0013068043626844883,
+      0.0013195086503401399,
+      0.0013029795372858644,
+      0.0012464190367609262,
+      0.0012606322998180985,
+      0.00137328973505646,
+      0.0012896973639726639,
+      0.0012992138508707285,
+      0.0013416785513982177,
+      0.001304471050389111,
+      0.001346565200947225,
+      0.0012446099426597357,
+      0.0012926688650622964,
+      0.0012976478319615126,
+      0.0012306628050282598,
+      0.0013159184018149972,
+      0.0012967153452336788,
+      0.0012656452599912882,
+      0.0013191400794312358,
+      0.0012712746392935514,
+      0.0012606574455276132,
+      0.0012875348329544067,
+      0.0012782455887645483,
+      0.001318371039815247,
+      0.0012305565178394318,
+      0.0013062923680990934,
+      0.0012745974818244576,
+      0.001208975911140442,
+      0.0012729545123875141,
+      0.0012991164112463593,
+      0.001281012431718409,
+      0.0013245834270492196,
+      0.0012485183542594314
+    ],
+    "head": [
+      0.0007662085117772222,
+      0.0008381526567973197,
+      0.000847954535856843
+    ]
+  },
+  "activation_stats": [
+    {
+      "scale": 0.021697947359460547,
+      "clipped": 0,
+      "total": 10088192
+    },
+    {
+      "scale": 0.011330829830620233,
+      "clipped": 7136,
+      "total": 5035392
+    },
+    {
+      "scale": 0.0045261336123849465,
+      "clipped": 0,
+      "total": 7553088
+    },
+    {
+      "scale": 0.002392379083032683,
+      "clipped": 0,
+      "total": 3773280
+    },
+    {
+      "scale": 0.001917387322178037,
+      "clipped": 0,
+      "total": 5031040
+    },
+    {
+      "scale": 0.001923373834354671,
+      "clipped": 0,
+      "total": 2515008
+    },
+    {
+      "scale": 0.0024597757444606992,
+      "clipped": 0,
+      "total": 3772512
+    },
+    {
+      "scale": 0.0011033632858531682,
+      "clipped": 0,
+      "total": 3771744
+    },
+    {
+      "scale": 0.0021809076699684923,
+      "clipped": 105,
+      "total": 5028992
+    },
+    {
+      "scale": 0.0017793910709891733,
+      "clipped": 20,
+      "total": 5027840
+    },
+    {
+      "scale": 0.0020297054700025422,
+      "clipped": 4,
+      "total": 7541760
+    }
+  ]
+}

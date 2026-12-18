@@ -79,6 +79,19 @@
     "unique_noise_s": 155.183125,
     "repeats": 13562
   },
+  "unmined_reconstruction": {
+    "draws": [
+      130284,
+      130710,
+      130686
+    ],
+    "views": [
+      12423,
+      16498,
+      3600
+    ],
+    "go_paths": 3106
+  },
   "clean": {
     "calls": 705,
     "dropped": 166,
@@ -96,6 +109,14 @@
       330,
       301
     ],
+    "waterfall": {
+      "score": 132,
+      "confirmation": 111,
+      "wake": 57,
+      "assignment": 25,
+      "no_overlap": 4,
+      "no_tick": 1
+    },
     "different_visible_words": 0,
     "retry_hits": 57,
     "retry_only": 57,
@@ -188,6 +209,14 @@
       330,
       301
     ],
+    "waterfall": {
+      "score": 142,
+      "confirmation": 114,
+      "wake": 43,
+      "assignment": 12,
+      "no_overlap": 7,
+      "no_tick": 12
+    },
     "different_visible_words": 0,
     "retry_hits": 43,
     "retry_only": 43,
@@ -280,6 +309,14 @@
       330,
       301
     ],
+    "waterfall": {
+      "score": 178,
+      "confirmation": 98,
+      "wake": 19,
+      "no_overlap": 7,
+      "no_tick": 23,
+      "assignment": 5
+    },
     "different_visible_words": 0,
     "retry_hits": 19,
     "retry_only": 19,
@@ -372,6 +409,12 @@
       330,
       301
     ],
+    "waterfall": {
+      "score": 253,
+      "confirmation": 31,
+      "no_tick": 36,
+      "no_overlap": 10
+    },
     "different_visible_words": 0,
     "retry_hits": 0,
     "retry_only": 0,
@@ -464,6 +507,13 @@
       330,
       301
     ],
+    "waterfall": {
+      "score": 227,
+      "no_tick": 83,
+      "no_overlap": 10,
+      "confirmation": 9,
+      "wake": 1
+    },
     "different_visible_words": 0,
     "retry_hits": 1,
     "retry_only": 1,
@@ -592,6 +642,7 @@
       0,
       0
     ],
+    "waterfall": {},
     "different_visible_words": 0,
     "retry_hits": 0,
     "retry_only": 0,
@@ -625,7 +676,10 @@
       "upper95_h": 658.9739038227815
     }
   },
-  "paired_counts": "{(False, False): 1530, (True, False): 120}",
+  "paired_counts": {
+    "(False, False)": 1530,
+    "(True, False)": 120
+  },
   "bounds": [
     1487,
     912,

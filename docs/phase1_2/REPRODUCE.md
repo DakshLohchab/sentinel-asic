@@ -1,0 +1,54 @@
+# Reproduce Phase 1.2
+
+Run at repository root. Only the existing CPU requirements are needed. Use an isolated output folder under ignored data. Never point the runner at the archive or any tracked results. No web service or GPU required. No audio is bundled. No new research result can be inferred from smoke.
+
+## Linux
+
+Tested with the project .venv, Python 3.11.18, torch 2.8.0+cpu, NumPy 2.2.6, scipy 1.15.3. Four CPU quota, 32 GiB, 60 GiB free. Torch used two threads and OpenBLAS one. The runner sets thread limits. If rebuilding the environment, use the existing README uv instructions and requirements.txt.
+
+```bash
+source .venv/bin/activate
+export XDG_CACHE_HOME="$PWD/.cache" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -m pytest -q -rs
+sha256sum -c results/phase1_2/base.sha256 --quiet
+python scripts/run_phase1_2.py --stage audit --output data/offline
+python scripts/run_phase1_2.py --stage replay --output data/offline
+python scripts/run_phase1_2.py --stage profile --output data/offline
+python scripts/run_phase1_2.py --stage report --output data/offline
+python scripts/run_phase1_2.py --stage smoke --output data/p12
+```
+
+These stages ran on Linux. Replay repeats the historical audit. Report and plot both regenerate the episode plot and work table from profile. REPORT.md is the reviewed narrative. Smoke runs the reduced train through confirm workflow on generated tones in a separate synthetic subdirectory. Repeating it verifies the lock and reuses the completed result. The tracked smoke/model.pt is the synthetic checkpoint only. The recovery test loads weights and normalization with torch weights_only. Seeds and file digests are recorded in smoke/lock.json.
+
+## Speech Commands workflow
+
+The downloader failed at the network proxy. The real runner stopped at the missing-data check. The following is the intended primary workflow once that blocker clears. Budget at least 9 GB for V2 and tooling plus space for run products. This code path still needs validation on real data, including duplicate review and annotation checks. It does not execute the full secondary research matrix.
+
+```bash
+python -m sentinel.download
+python scripts/run_phase1_2.py --stage resume --output data/p12
+```
+
+Resume performs remaining stages through the single confirmation attempt. For individual stages replace resume in order with train, evaluate, calibrate, lock, confirm. To inspect calibration before confirmation run only the first three. A fresh training run verifies archive SHA-256, hashes paths and sources, compares split metadata to p11, checks noise segments and runs a development timing preflight. Every epoch atomically saves optimizer, torch and sampler RNG state, pool, cursor, best weights and history. The scheduler derives its position from the completed epoch count. An interrupted epoch starts again from the last boundary. Only load trusted, locally generated resume.pt files. A changed code or data fingerprint needs a separate directory and disclosure. The lock binds the settings, code and data key, training history, development selection, model and calibration curve. attempt.json is exclusive. A failed confirmation requires investigating and documenting invalidation, never deleting the marker to retry. No V2 lock exists here.
+
+## Windows PowerShell
+
+Untested. From the checkout with Python 3.11 installed, use the pinned CPU packages.
+
+```powershell
+py -3.11 -m venv .venv
+$python = ".\.venv\Scripts\python.exe"
+& $python -m pip install -r requirements.txt
+$env:OMP_NUM_THREADS = "2"
+$env:OPENBLAS_NUM_THREADS = "1"
+& $python -m pytest -q -rs
+& $python scripts\run_phase1_2.py --stage audit --output data\offline
+& $python scripts\run_phase1_2.py --stage replay --output data\offline
+& $python scripts\run_phase1_2.py --stage profile --output data\offline
+& $python scripts\run_phase1_2.py --stage report --output data\offline
+& $python scripts\run_phase1_2.py --stage smoke --output data\p12
+& $python -m sentinel.download
+if ($LASTEXITCODE -eq 0) { & $python scripts\run_phase1_2.py --stage resume --output data\p12 }
+```
+
+Historical SHA checks require byte-preserving checkout including line endings. The two network destinations needed here are storage.googleapis.com for the verified archive and smacd-conference.org for the optional schedule check. No music or external recordings were supplied.
