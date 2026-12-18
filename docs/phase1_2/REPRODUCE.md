@@ -86,3 +86,23 @@ Keep the folder and rerun the same stage to resume. Each seed has its own model.
 ### V2 source audit
 
 After archive verification, run `.venv/bin/python scripts/audit_v2_sources.py > data/v2-audit.json` on Linux or `& .\.venv\Scripts\python.exe scripts/audit_v2_sources.py | Set-Content -Encoding utf8 data/v2-audit.json` in PowerShell. Compare parsed JSON to results/phase1_2/v2/sources.json. Unique seconds count each distinct WAV digest once per class and role. Durations exclude zero padding. The sample checks use five files per binary speech class in each used split. No changes to scoring. For the official integration test, generate an absent local manifest with `.venv/bin/python -c 'from sentinel.data import partition, Path; partition(Path("data/v2")).to_csv("data/manifests/speech.csv",index=False,mode="x")'` before pytest. On Windows use the venv Scripts executable and escape internal quotes as needed.
+
+### V2 development diagnostics
+
+From the repository root after primary dev.json, the extra scripts use the same checked data and no confirmation results. Keep the trusted primary resume.pt locally for the single conditional training continuation. Use a fresh folder when changing code. Linux commands follow.
+
+```bash
+.venv/bin/python scripts/diagnose_v2.py data/p12-v12 > data/diagnose.json
+.venv/bin/python scripts/recover_v2.py data/p12-v12 > data/qat.json
+.venv/bin/python scripts/screen_v2.py data/p12-v12 > data/screen.json
+```
+
+PowerShell equivalents are untested.
+
+```powershell
+& .\.venv\Scripts\python.exe scripts/diagnose_v2.py data/p12-v12 | Set-Content -Encoding utf8 data/diagnose.json
+& .\.venv\Scripts\python.exe scripts/recover_v2.py data/p12-v12 | Set-Content -Encoding utf8 data/qat.json
+& .\.venv\Scripts\python.exe scripts/screen_v2.py data/p12-v12 | Set-Content -Encoding utf8 data/screen.json
+```
+
+Development-only diagnostics leave the primary fingerprint, operating point and lock untouched. Recovery continues the selected last epoch on the same sampler with fresh AdamW at 0.00003, four epochs, same frozen fake-quantization ranges and folded biases. The straight-through gradient is zero outside the clipping range. The two extra screens use the same 1,200 updates and fresh views as cnn_base. Inverse sampling draws with replacement within each freshly generated batch, giving the three classes equal expected weight. It does not recreate the historical capped dataset. The 35-way head is training-only, using the final embedding, excluding clipped-span, background and distractor rows. No word labels reach inference.
