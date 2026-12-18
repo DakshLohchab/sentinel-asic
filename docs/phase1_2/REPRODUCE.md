@@ -82,3 +82,7 @@ The single real-data entry point for Linux is below. It prepares the official ar
 ```
 
 Keep the folder and rerun the same stage to resume. Each seed has its own model.pt and resume.pt. Full campaign checkpoints stay in ignored data. Recreate generated checkpoints with campaign-smoke in a fresh output tree. The compressed evidence stores byte-preserved JSON and hashes for each seed. Hash the decompressed bytes when verifying.
+
+### V2 source audit
+
+After archive verification, run `.venv/bin/python scripts/audit_v2_sources.py > data/v2-audit.json` on Linux or `& .\.venv\Scripts\python.exe scripts/audit_v2_sources.py | Set-Content -Encoding utf8 data/v2-audit.json` in PowerShell. Compare parsed JSON to results/phase1_2/v2/sources.json. Unique seconds count each distinct WAV digest once per class and role. Durations exclude zero padding. The sample checks use five files per binary speech class in each used split. No changes to scoring. For the official integration test, generate an absent local manifest with `.venv/bin/python -c 'from sentinel.data import partition, Path; partition(Path("data/v2")).to_csv("data/manifests/speech.csv",index=False,mode="x")'` before pytest. On Windows use the venv Scripts executable and escape internal quotes as needed.
