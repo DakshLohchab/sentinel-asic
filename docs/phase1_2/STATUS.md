@@ -45,3 +45,5 @@
 18:33:51 four-epoch QAT development result 69/59/43, same threshold after retuning, versus PTQ 72/58/48. QAT loses five hits at 10 dB versus PTQ, select PTQ as the sensitivity reference. No integer deployment claim. FP32 calibration ongoing.
 
 18:53:49 primary FP32 calibration locked (916be97d142d02be8d05520f8e628cb6fa543139c52ccbbfc0262da3311603b9). 77 policies. Single high 6, low −2, 256 ms. Calibration 43/32/23 of 181, 0/0/0/2/1 emitted wakes in 10 h each silence/W0/W1/W2/W3. Highest minimum recall without FA constraint was 135/181 with up to 355.2 FA/h. Confirmation attempt started once. Do not recalibrate from its outputs.
+
+19:35:52 all eight V2 controls complete in 7,844.87 s. Two supplemental 12-epoch screens finished earlier. No masks led this short development comparison at 25/191 minimum primary, mined 15/191, baseline 5/191. Inverse and auxiliary 7/191 each. No change to the frozen 50-epoch candidate. Full-resolution outcomes in v2/controls.json.gz and v2/screen.json.
