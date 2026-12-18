@@ -16,3 +16,5 @@
 07:32:27 New smoke 8.30 s, reuse 0.022 s, synthetic lock 20a028ea5624e59cbaf321409ee30d80ca1dcef5e825735bdacdaf7721a2cbe1. W0 three ticks. W3 35 starts with 4877 transforms, worse than continuous. At −5 dB only three ticks, strong risk of gate loss. Reset test based on stationary noise now correctly slept before first tick. Preserved this behavior as a test and added a tonal component to exercise both resets. Real resume refused absent data.
 
 07:32:59 Audit replay 0.54 s identical compressed artifacts. Profile 2.79 s, plot 0.40 s. 07:33:46 final recovery and old/new tests 70 passed in 7.06 s, one missing official manifest skip. See REPRODUCE.md for environment. Resume from repository root with .venv/bin/python -m sentinel.download && .venv/bin/python scripts/run_phase1_2.py --stage resume --output data/p12 after official access is restored.
+
+07:38:26 UTC end of study, elapsed 18 min 42 s including implementation, troubleshooting and report. All 269 historical hashes unchanged. No live run. Real confirmation remains blocked on archive access. See results/phase1_2/REPORT.md for separate verdicts.
