@@ -149,13 +149,12 @@ def atomic(payload, path):
     tmp.replace(path)
 
 
-def fit(data, cfg, out, key, validate, stop=None):
+def fit(data, cfg, out, key, validate, stop=None, factory=None):
     path = out / "resume.pt"
     seed = cfg["seeds"][0]
     torch.manual_seed(seed)
     torch.use_deterministic_algorithms(True)
-    net = CNN()
-    front = Front()
+    net, front = factory() if factory else (CNN(), Front())
     opt = torch.optim.AdamW(net.parameters(), weight_decay=cfg["decay"])
     draw = Draw(data, seed)
     history = []
@@ -180,7 +179,14 @@ def fit(data, cfg, out, key, validate, stop=None):
             else cfg["floor"]
             + (cfg["lr"] - cfg["floor"])
             * 0.5
-            * (1 + math.cos(math.pi * (epoch - warm) / (cfg["epochs"] - warm)))
+            * (
+                1
+                + math.cos(
+                    math.pi
+                    * (epoch - warm)
+                    / (cfg.get("decay_epochs", cfg["epochs"]) - warm)
+                )
+            )
         )
         opt.param_groups[0]["lr"] = lr
         loss = 0.0
@@ -188,9 +194,12 @@ def fit(data, cfg, out, key, validate, stop=None):
         for _ in range(cfg["updates"]):
             audio, y = draw.batch(data, cfg["batch"])
             opt.zero_grad(set_to_none=True)
-            error = torch.nn.functional.cross_entropy(
-                net(draw.mask(front(audio))[:, None]), y
-            )
+            features = front(audio)
+            if cfg.get("mask", True):
+                draw.mask(features)
+            else:
+                draw.mask(features.clone())
+            error = torch.nn.functional.cross_entropy(net(features[:, None]), y)
             error.backward()
             opt.step()
             loss += float(error.detach())
@@ -227,7 +236,7 @@ def fit(data, cfg, out, key, validate, stop=None):
             path,
         )
     if len(history) == cfg["epochs"]:
-        if len(draw.draws) != len(data.words[1]):
+        if not cfg.get("screen") and len(draw.draws) != len(data.words[1]):
             raise ValueError("training coverage incomplete")
         net.load_state_dict(best[2])
         atomic(

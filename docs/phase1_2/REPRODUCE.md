@@ -52,3 +52,33 @@ if ($LASTEXITCODE -eq 0) { & $python scripts\run_phase1_2.py --stage resume --ou
 ```
 
 Historical SHA checks require byte-preserving checkout including line endings. The two network destinations needed here are storage.googleapis.com for the verified archive and smacd-conference.org for the optional schedule check. No music or external recordings were supplied.
+
+## Continued work and automation
+
+Use a fresh directory for revision 1.2. The original quick smoke evidence remains archived. Linux checks using the revised runner are below.
+
+```bash
+python scripts/run_phase1_2.py --stage controls-smoke --output data/run2
+python scripts/run_phase1_2.py --stage campaign-smoke --output data/run2
+```
+
+The first runs eight synthetic development comparisons. The second runs separate fit, development, calibration, lock and evaluation for 7319 then 7320 and 7321. A second invocation reuses completed locks. The corresponding Windows commands are untested.
+
+```powershell
+& .\.venv\Scripts\python.exe scripts\run_phase1_2.py --stage controls-smoke --output data\run2
+& .\.venv\Scripts\python.exe scripts\run_phase1_2.py --stage campaign-smoke --output data\run2
+```
+
+The single real-data entry point for Linux is below. It prepares the official archive, executes primary then both replications, and keeps the original primary in the output root. The secondary controls are a separate development-only command. No model selection depends on test results. Real execution remains blocked by network access and unverified. These commands are recorded for resumption by the agent.
+
+```bash
+.venv/bin/python scripts/run_phase1_2.py --stage campaign --output data/p12-v12
+.venv/bin/python scripts/run_phase1_2.py --stage controls --output data/p12-v12
+```
+
+```powershell
+& .\.venv\Scripts\python.exe scripts\run_phase1_2.py --stage campaign --output data\p12-v12
+& .\.venv\Scripts\python.exe scripts\run_phase1_2.py --stage controls --output data\p12-v12
+```
+
+Keep the folder and rerun the same stage to resume. Each seed has its own model.pt and resume.pt. Full campaign checkpoints stay in ignored data. Recreate generated checkpoints with campaign-smoke in a fresh output tree. The compressed evidence stores byte-preserved JSON and hashes for each seed. Hash the decompressed bytes when verifying.

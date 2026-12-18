@@ -1,0 +1,57 @@
+{
+  "primary": 7319,
+  "synthetic": true,
+  "seeds": {
+    "7319": {
+      "lock": "b1de41f2e49aadc24f6da8df3ff941cd44d45b533f7887afa8ab7ccdb34300bc",
+      "verdict": {
+        "continuous": {
+          "original": "INCOMPLETE",
+          "proposed": "INCOMPLETE",
+          "negative_upper_bound_met": null
+        },
+        "gated": {
+          "original": "INCOMPLETE",
+          "proposed": "INCOMPLETE",
+          "negative_upper_bound_met": null
+        },
+        "quality_for_gate_savings": false
+      },
+      "digest": "5191a982d5aac91ceaac2ab1c401f0b16e16a2176a2ba1d82ffbeb7e6bde3e4b"
+    },
+    "7320": {
+      "lock": "c2fe1fed93c9825b718b3d045f9440e90d5f42074612139f7ba5b29c3e1cf83d",
+      "verdict": {
+        "continuous": {
+          "original": "INCOMPLETE",
+          "proposed": "INCOMPLETE",
+          "negative_upper_bound_met": null
+        },
+        "gated": {
+          "original": "INCOMPLETE",
+          "proposed": "INCOMPLETE",
+          "negative_upper_bound_met": null
+        },
+        "quality_for_gate_savings": false
+      },
+      "digest": "5e50a6f440c2e525495668a9095d8b8fe3f8bc3eee864a5869c9e4623c46bb21"
+    },
+    "7321": {
+      "lock": "6c278f1c0b21e7d85cfcd6994885b013f09afda315a819ee098ee9d44f2fa6cc",
+      "verdict": {
+        "continuous": {
+          "original": "INCOMPLETE",
+          "proposed": "INCOMPLETE",
+          "negative_upper_bound_met": null
+        },
+        "gated": {
+          "original": "INCOMPLETE",
+          "proposed": "INCOMPLETE",
+          "negative_upper_bound_met": null
+        },
+        "quality_for_gate_savings": false
+      },
+      "digest": "b8fa101ec4c235b4315edefb232aabe6cde53bc51132313176ab0418a7fc8252"
+    }
+  }
+}

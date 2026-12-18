@@ -69,8 +69,12 @@ def lock_info(out, key, cfg):
     )
 
 
-def run(stage, out, smoke=False):
+def run(stage, out, smoke=False, seed=None, rehearsal=False):
     cfg = yaml.safe_load(Path("configs/phase1_2.yaml").read_text())
+    if seed is not None:
+        if seed not in cfg["seeds"]:
+            raise ValueError("unregistered seed")
+        cfg["seeds"] = [seed] + [v for v in cfg["seeds"] if v != seed]
     out.mkdir(parents=True, exist_ok=True)
     if stage in ("audit", "replay"):
         return audit(out)
@@ -114,10 +118,12 @@ def run(stage, out, smoke=False):
             low=[-2],
             refractory_ticks=[2],
         )
+        if rehearsal:
+            cfg.update(epochs=12, decay_epochs=50, mining=[5])
         identity = "synthetic only"
     else:
         parts, identity = sources(out, cfg)
-    key = fingerprint(identity)
+    key = fingerprint(identity + json.dumps(cfg, sort_keys=True))
     state = out / "run.json"
     if state.exists() and json.loads(state.read_text())["key"] != key:
         raise ValueError("use a fresh output directory")
@@ -126,6 +132,10 @@ def run(stage, out, smoke=False):
     if lock.exists() and stage not in ("confirm", "resume"):
         raise ValueError("locked")
 
+    if stage == "controls":
+        from sentinel.p12.controls import compare
+
+        return compare(parts, cfg, out, key, smoke, save)
     if not lock.exists() and stage in ("train", "resume"):
         clocks = preflight(parts["dev"], "dev", cfg)
         save(out / "opportunity.json", clocks)
@@ -163,7 +173,9 @@ def run(stage, out, smoke=False):
     if stage in ("evaluate", "resume") and not (out / "dev.json").exists():
         from scipy.stats import spearmanr
 
-        x = front(Draw(parts["train"], 7319).batch(parts["train"], 100)[0])[:, None]
+        x = front(Draw(parts["train"], cfg["seeds"][0]).batch(parts["train"], 100)[0])[
+            :, None
+        ]
         q, scales = simulate(net, x)
         streams = dict(observe(parts["dev"], "dev", cfg, front, net, 1 if smoke else 4))
         choice, _ = sweep(streams, cfg, "dev")
@@ -257,7 +269,7 @@ def run(stage, out, smoke=False):
                 clip,
             )
         )
-        result[name] = summarize(trial, policy)
+        result[name] = summarize(trial, policy, primary=True)
         if name == "continuous":
             source_words = {
                 k: [w["path"] for w in trial[k]["words"] if w["go"]]
@@ -271,20 +283,48 @@ def run(stage, out, smoke=False):
             result[name + "_legacy"] = dict(
                 legacy(parts["test"], front, net, policy, gate)
             )
+    from sentinel.p12.diagnostics import verdict
+
+    result["verdict"] = verdict(result, cfg, smoke)
     save(out / "confirmed.json", result, True)
+
+
+def campaign(out, synthetic=False):
+    """Primary first, then both replications. Never promote a replication."""
+    if not synthetic:
+        from sentinel.download import prepare
+
+        prepare(Path("data"))
+    seeds = yaml.safe_load(Path("configs/phase1_2.yaml").read_text())["seeds"]
+    summary = {"primary": seeds[0], "synthetic": synthetic, "seeds": {}}
+    for seed in seeds:
+        folder = out if seed == seeds[0] else out / f"seed_{seed}"
+        run("resume", folder, synthetic, seed, synthetic)
+        record = json.loads((folder / "confirmed.json").read_text())
+        summary["seeds"][seed] = dict(
+            lock=record["lock"],
+            verdict=record["verdict"],
+            digest=digest(folder / "confirmed.json"),
+        )
+        save(out / "campaign.json", summary)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--stage",
-        choices="audit smoke train evaluate calibrate lock confirm replay profile plot report resume".split(),
+        choices="audit smoke campaign campaign-smoke controls controls-smoke train evaluate calibrate lock confirm replay profile plot report resume".split(),
         default="audit",
     )
     p.add_argument("--output", type=Path, default=Path("data/p12"))
     args = p.parse_args()
     start = time.monotonic()
-    if args.stage == "smoke":
+    if args.stage in ("campaign", "campaign-smoke"):
+        synthetic = args.stage == "campaign-smoke"
+        campaign(args.output / "rehearsal" if synthetic else args.output, synthetic)
+    elif args.stage in ("controls", "controls-smoke"):
+        run("controls", args.output / args.stage, args.stage == "controls-smoke")
+    elif args.stage == "smoke":
         run("resume", args.output / "synthetic", True)
     else:
         run(args.stage, args.output)

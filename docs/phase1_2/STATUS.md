@@ -18,3 +18,9 @@
 07:32:59 Audit replay 0.54 s identical compressed artifacts. Profile 2.79 s, plot 0.40 s. 07:33:46 final recovery and old/new tests 70 passed in 7.06 s, one missing official manifest skip. See REPRODUCE.md for environment. Resume from repository root with .venv/bin/python -m sentinel.download && .venv/bin/python scripts/run_phase1_2.py --stage resume --output data/p12 after official access is restored.
 
 07:38:26 UTC end of study, elapsed 18 min 42 s including implementation, troubleshooting and report. All 269 historical hashes unchanged. No live run. Real confirmation remains blocked on archive access. See results/phase1_2/REPORT.md for separate verdicts.
+
+## Continuation 2026-12-18 UTC
+
+17:08:12 resumed from 4d2171b. The live restricted network rejected HEAD and a range GET for the official archive, plus the conference page. No completed ranges in the preallocated partial file. The configuration tool refused a restricted two-host addition because the setup draft was already published. No network policy changed. Preserved the proposed custom domains in sentinel-network.json outside Git. Continue the independent matched controls on generated inputs.
+
+17:11:10 matched control trial completed in 70.36 s. The final version reran the eight generated controls in 88.31 s and restored them in 2.21 s. The summaries match byte for byte. 17:13:04 synthetic campaign completed in 86.54 s with independent seed locks, confirmed reuse in 0.12 s. 17:14:14 all 80 tests passed in 22.42 s with one additional skipped official-manifest test. All 269 historical SHA-256 values still agree. No real training or confirmation. Resume after enabling the official host with .venv/bin/python scripts/run_phase1_2.py --stage campaign --output data/p12-v12 from repository root. Continuation validation elapsed 6 min 2 s.

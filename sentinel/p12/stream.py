@@ -57,6 +57,7 @@ class Decoder:
         self.released = True
         self.stats = Counter()
         self.wakes = []
+        self.suppressed = set()
         self.sleep()
 
     def sleep(self):
@@ -79,9 +80,9 @@ class Decoder:
             age = t - self.last
             if age < self.ref or (not self.released and age < 20 * TICK):
                 self.stats["disarmed"] += 1
-                self.stats["suppressed"] += int(
-                    z >= self.high or (self.medium is not None and z >= self.medium)
-                )
+                if z >= self.high or (self.medium is not None and z >= self.medium):
+                    self.stats["suppressed"] += 1
+                    self.suppressed.add(t)
                 return False
             if not self.released:
                 self.stats["timeout"] += 1

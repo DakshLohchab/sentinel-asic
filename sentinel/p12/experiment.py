@@ -33,9 +33,18 @@ def continuous(chunks, front, model):
                         np.stack([frames[i * 8 : i * 8 + 64] for i in range(count)])
                     )
                 )
+            elif not hasattr(model, "sequence"):
+                windows = torch.from_numpy(a).unfold(0, 16384, 2048)
+                logits = model(front(windows)[:, None])
             else:
                 features = front(torch.from_numpy(a))[None, None]
-                hidden = model.sequence(features)[-1][0, :, 62::8].mean(-1).T
+                hidden = (
+                    model.sequence(features)[-1][
+                        0, :, model.frames - 1 :: 2048 // front.hop
+                    ]
+                    .mean(-1)
+                    .T
+                )
                 logits = model.head(hidden)
             values = score(logits).tolist()
             assert len(values) == count
@@ -77,7 +86,11 @@ def observe(
                 trace, counts = listen(chunks(), front, model, d, gate)
                 scores = [(t, z) for t, _, _, _, _, z, _ in trace]
                 extra = dict(
-                    work=counts, episodes=sum(r[2] for r in trace), wakes=d.wakes
+                    work=counts,
+                    episodes=sum(r[2] for r in trace),
+                    wakes=d.wakes,
+                    cold=[r[0] for r in trace if r[2]],
+                    suppressed=d.suppressed,
                 )
             else:
                 scores = continuous(chunks(), front, model)
@@ -136,7 +149,7 @@ def sweep(streams, cfg, role):
     return max(curve, key=lambda r: r["rank"]), curve
 
 
-def summarize(trials, policy):
+def summarize(trials, policy, primary=False):
     results = {}
     for name, v in trials.items():
         d = rollout(v["scores"], policy) if "wakes" not in v else None
@@ -175,6 +188,25 @@ def summarize(trials, policy):
             unique=len({w["path"] for w in v["words"]}),
             samples={k: sum(row[k] for row in v["ledger"]) for k in v["ledger"][0]},
         )
+        if primary:
+            from .diagnostics import causes, listener_cost
+
+            starts = v.get("cold", [16384] if v["scores"] else [])
+            results[name]["cost"] = listener_cost(
+                v["scores"], starts, wakes, [] if removed else v["ends"], v.get("work")
+            )
+            if target and not removed:
+                results[name]["waterfall"] = causes(
+                    target,
+                    v["scores"],
+                    wakes,
+                    hits,
+                    policy,
+                    d.suppressed if d else v["suppressed"],
+                )
+        if removed:
+            results[name]["counterfactual_ids"] = results[name].pop("ids")
+            results[name]["ids"] = []
     return results
 
 
