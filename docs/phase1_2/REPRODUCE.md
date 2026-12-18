@@ -4,7 +4,7 @@ Run at repository root. Only the existing CPU requirements are needed. Use an is
 
 ## Linux
 
-Tested with the project .venv, Python 3.11.18, torch 2.8.0+cpu, NumPy 2.2.6, scipy 1.15.3. Four CPU quota, 32 GiB, 60 GiB free. Torch used two threads and OpenBLAS one. The runner sets thread limits. If rebuilding the environment, use the existing README uv instructions and requirements.txt.
+Tested with the project .venv, Python 3.11.18, torch 2.8.0+cpu, NumPy 2.2.6, scipy 1.15.3. The offline environment had four CPUs, 32 GiB and 60 GiB free. The V2 continuation used two CPUs, 8 GiB and 7.5 GiB free initially. Torch used two threads and OpenBLAS one. The runner sets thread limits. If rebuilding the environment, use the existing README uv instructions and requirements.txt.
 
 ```bash
 source .venv/bin/activate
@@ -22,14 +22,14 @@ These stages ran on Linux. Replay repeats the historical audit. Report and plot 
 
 ## Speech Commands workflow
 
-The downloader failed at the network proxy. The real runner stopped at the missing-data check. The following is the intended primary workflow once that blocker clears. Budget at least 9 GB for V2 and tooling plus space for run products. This code path still needs validation on real data, including duplicate review and annotation checks. It does not execute the full secondary research matrix.
+The network-enabled continuation verified and extracted the official archive. Prefer the campaign command below to reproduce all seeds. For a separate primary-only run use the following commands. Budget at least 9 GB for V2 and tooling plus space for run products. Run the secondary controls separately.
 
 ```bash
 python -m sentinel.download
 python scripts/run_phase1_2.py --stage resume --output data/p12
 ```
 
-Resume performs remaining stages through the single confirmation attempt. For individual stages replace resume in order with train, evaluate, calibrate, lock, confirm. To inspect calibration before confirmation run only the first three. A fresh training run verifies archive SHA-256, hashes paths and sources, compares split metadata to p11, checks noise segments and runs a development timing preflight. Every epoch atomically saves optimizer, torch and sampler RNG state, pool, cursor, best weights and history. The scheduler derives its position from the completed epoch count. An interrupted epoch starts again from the last boundary. Only load trusted, locally generated resume.pt files. A changed code or data fingerprint needs a separate directory and disclosure. The lock binds the settings, code and data key, training history, development selection, model and calibration curve. attempt.json is exclusive. A failed confirmation requires investigating and documenting invalidation, never deleting the marker to retry. No V2 lock exists here.
+Resume performs remaining stages through the single confirmation attempt. For individual stages replace resume in order with train, evaluate, calibrate, lock, confirm. To inspect calibration before confirmation run only the first three. A fresh training run verifies archive SHA-256, hashes paths and sources, compares split metadata to p11, checks noise segments and runs a development timing preflight. Every epoch atomically saves optimizer, torch and sampler RNG state, pool, cursor, best weights and history. The scheduler derives its position from the completed epoch count. An interrupted epoch starts again from the last boundary. Only load trusted, locally generated resume.pt files. A changed code or data fingerprint needs a separate directory and disclosure. The lock binds the settings, code and data key, training history, development selection, model and calibration curve. attempt.json is exclusive. A failed confirmation requires investigating and documenting invalidation, never deleting the marker to retry.
 
 ## Windows PowerShell
 
@@ -69,7 +69,7 @@ The first runs eight synthetic development comparisons. The second runs separate
 & .\.venv\Scripts\python.exe scripts\run_phase1_2.py --stage campaign-smoke --output data\run2
 ```
 
-The single real-data entry point for Linux is below. It prepares the official archive, executes primary then both replications, and keeps the original primary in the output root. The secondary controls are a separate development-only command. No model selection depends on test results. Real execution remains blocked by network access and unverified. These commands are recorded for resumption by the agent.
+The single real-data entry point for Linux is below. It prepares the official archive, executes primary then both replications, and keeps the original primary in the output root. The secondary controls are a separate development-only command. No model selection depends on test results. Linux was tested with real data. PowerShell remains untested.
 
 ```bash
 .venv/bin/python scripts/run_phase1_2.py --stage campaign --output data/p12-v12
@@ -106,3 +106,7 @@ PowerShell equivalents are untested.
 ```
 
 Development-only diagnostics leave the primary fingerprint, operating point and lock untouched. Recovery continues the selected last epoch on the same sampler with fresh AdamW at 0.00003, four epochs, same frozen fake-quantization ranges and folded biases. The straight-through gradient is zero outside the clipping range. The two extra screens use the same 1,200 updates and fresh views as cnn_base. Inverse sampling draws with replacement within each freshly generated batch, giving the three classes equal expected weight. It does not recreate the historical capped dataset. The 35-way head is training-only, using the final embedding, excluding clipped-span, background and distractor rows. No word labels reach inference.
+
+### Verify the archived V2 evidence
+
+Run `.venv/bin/python scripts/verify_v2.py data/v2-tables` from the repository root. This checks file digests and recorded locks, rechecks verdicts and event totals, then writes profiles.csv and performance.png without opening raw audio or repeating inference. It needs the pinned Python packages. Use `& .\.venv\Scripts\python.exe scripts/verify_v2.py data/v2-tables` on Windows. For the primary negative context after a local campaign run, use `.venv/bin/python scripts/trace_v2.py data/p12-v12 > data/trace.json` or `& .\.venv\Scripts\python.exe scripts/trace_v2.py data/p12-v12 | Set-Content -Encoding utf8 data/trace.json`. This re-creates placements around saved timestamps with no classifier calls. Compressed confirmed.json.gz files retain exact JSON bytes. Load trusted model.pt with torch.load(path, weights_only=True, map_location="cpu"), then restore CNN and Front state dictionaries from net and front respectively and set both to eval mode.

@@ -47,3 +47,7 @@
 18:53:49 primary FP32 calibration locked (916be97d142d02be8d05520f8e628cb6fa543139c52ccbbfc0262da3311603b9). 77 policies. Single high 6, low −2, 256 ms. Calibration 43/32/23 of 181, 0/0/0/2/1 emitted wakes in 10 h each silence/W0/W1/W2/W3. Highest minimum recall without FA constraint was 135/181 with up to 355.2 FA/h. Confirmation attempt started once. Do not recalibrate from its outputs.
 
 19:35:52 all eight V2 controls complete in 7,844.87 s. Two supplemental 12-epoch screens finished earlier. No masks led this short development comparison at 25/191 minimum primary, mined 15/191, baseline 5/191. Inverse and auxiliary 7/191 each. No change to the frozen 50-epoch candidate. Full-resolution outcomes in v2/controls.json.gz and v2/screen.json.
+
+20:31:52 primary locked evaluation still running. All control jobs completed. No dropped process or memory limit event. Confirmation has a single exclusive attempt marker. Wait for confirmed.json before interpreting results.
+
+20:50:27 primary confirmation completed once, SHA-256 0f7e9dd7ec9620e1a0192719eb07ed2b6c8e21ba5a30ec4635257289bf1d3fa0. Both arms 71/36/17/1/0 hits of 330 each. Silence/W0/W1/W2/W3 emitted 0/0/1/1/1 per 10 h each. Gate active 2,249,999/2,250,000 frames on W0, W1 and W3. Both recognition contracts fail, no qualified savings. Seed 7320 began with unchanged protocol.

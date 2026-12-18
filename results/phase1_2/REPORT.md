@@ -2,26 +2,66 @@
 
 ## Decision in one page
 
-**Keep the continuous reference and the selective cache for further software evaluation. Do not advance the listener.** We still do not know whether the proposed network hears standalone GO reliably on unseen speakers, or how many commands it loses when asleep. The official 2.43 GB Speech Commands V2 archive was absent. Both official download routes returned HTTP 403 through the cloud proxy. There was no substitute speech corpus. No real 1.2 fit, numeric operating point, confirmation or generalization result exists.
+**Stop at Phase 1.2. The listener stays quiet by missing most commands.** At a fixed setting selected on calibration audio, the primary CNN detected **71 of 330 clean GO commands (21.5%)** and **17 of 330 at 10 dB (5.2%)**. Each primary condition required at least 314 hits. Continuous and gated FP32 emitted identical wake timestamps on every new profile, including the GO-removed twins. The gate stayed awake through nearly all noisy input.
 
-The previous listener failed for two reasons. Even perfect scores on the old paired schedule could have reached only 910 of 1,650 commands with cooldown. Actual scores admitted 120, with 29 false wakes in ten hours. Removing confirmation recovered 316 hits at the price of 242 more false wakes. A new tick every 128 ms offers all 330 archived end times in each condition an opportunity with 256 or 384 ms refractory. A clock opportunity says nothing about the word the network heard.
+**Keep the continuous clock and the verified cache as software references. Retire this recognizer and gate combination as a deployment candidate.** No evidence supports spending a hardware budget on this operating point. The next decision is whether to authorize another software study of low-rate word discrimination with fresh speakers and real room recordings. Any redesign informed by these results needs a new independent holdout.
 
-**Caching helps the arithmetic, but waking is expensive.** In software tests the selective CNN produced the same answers within tolerance using 526,368 multiply-accumulates (MACs) on startup and 97,440 per subsequent decision. It needs 28 consecutive decisions to beat calling R4 each time. In a generated minute of dense activity, sleeping and reopening took **4,877 FFTs and 50.97 million MACs**, versus 3,743 and 45.35 million continuously. At −5 dB the synthetic gate barely opened. Neither case supports a quality claim.
-
-|Question|Verdict|Evidence boundary|
+|Primary seed 7319|Verdict|Evidence|
 |---|---|---|
-|Original contract|FAIL archived R4, INCOMPLETE 1.2|7.27% pooled and 2.9 false wakes/h at the frozen point. Required ≥95% and ≤1/h together.|
-|Proposed range|INCOMPLETE|Need ≥95% separately at clean, 20 and 10 dB and ≤1/h separately for each negative workload, including noisy W0. Need 0 and −5 dB stress results.|
-|Clock opportunity|PASS on archived end labels only|330/330 per condition at 256 ms.|
-|Timing|FAIL serialized estimate, INCOMPLETE physical timing|Selective cold 144.49 ms versus 128 ms. Parallel estimate 68.79 ms.|
-|Confidence and independence|INCOMPLETE|No independent held-out recordings or new exposure.|
-|INT8 sensitivity|INCOMPLETE|Floating simulation only. No qualifying checkpoint for QAT.|
-|Gating and ≤1 pp loss|INCOMPLETE|Both listeners must pass. No real paired differences.|
-|CNN work and exact reuse|PASS synthetic arithmetic and parity only|Real trained parity and matched quality remain INCOMPLETE.|
-|≥30% incremental spectral reduction|FAIL structurally for identical cached frames, INCOMPLETE matched quality|Both paths request every required frame. Zero incremental saving.|
-|SG13G2 fit|INCOMPLETE|No verified memory, timing, 5 mm² padframe, power or physical design.|
+|Proposed recognition range|FAIL both arms|21.5%, 10.9%, 5.2% recall. Worst negative profile 0.1/h.|
+|Original contract|FAIL both arms|222/1,650 (13.45%) on the legacy timelines and 4 wakes in 10 h of legacy dense input.|
+|Negative point estimate and Poisson upper bound|PASS on new benchmark only|Each ten-hour profile has 0 or 1 wake. Upper rates 0.300 or 0.474/h under the Poisson assumption.|
+|Independent confidence|INCOMPLETE|Speaker-clustered intervals below. Previously viewed sources, repeated clips and few noise recordings limit generalization.|
+|Gating loss|0 percentage points observed, FAIL quality condition|No lost or gained IDs. Both arms fail recall.|
+|Timing|FAIL serialized estimate|144.49 ms cold versus 128 ms available. Physical timing unknown.|
+|CNN reuse|PASS parity checks, FAIL quality-qualified saving|526,368 MACs cold and 97,440 warm, including the head.|
+|≥30% matched spectral reduction|FAIL|Zero incremental FFT saving over computing each required frame once on the identical active schedule.|
+|INT8 sensitivity|FAIL recovery at 20 dB on development|Simulated PTQ lost 3/191 there. One recovery trial still lost 2/191 and degraded 10 dB. No integer implementation tested.|
+|SG13G2 hardware plausibility|INCOMPLETE|RAM, power, timing and fit including the 5 mm² die and padframe remain unverified.|
 
-The next decision is whether to restore official dataset access for a primary seed run. Keep NSSE and mean/std early rejection retired. The supplied 19 February 2027 deadline could not be rechecked at the [SMACD challenge](https://smacd-conference.org/authors/open-source-design-challenge) because the proxy returned 403. Treat the schedule as high risk. Python cannot satisfy physical implementation or clean DRC/LVS requirements. No later phase was started.
+The branch preserves the [training history](v2/7319/history.json), [checkpoint](v2/7319/model.pt), [calibration curve](v2/7319/curve.json), [lock](v2/7319/lock.json), [event and workload evidence](v2/7319/confirmed.json.gz), [profile table](v2/profiles.csv) and [development comparisons](v2/DEVELOPMENT.md). Only 7319 is primary. Synthetic work below documents prior engineering checks.
+
+![Calibration tradeoff and locked recall](v2/performance.png)
+
+## Speech Commands V2 results
+
+Training used all 81,737 broad negative paths. Selection on development retained epoch 50. Calibration then tried 77 policies with ten hours each of silence, noise, sparse, burst and dense negatives. The feasible leader used **single log odds ≥6**, release below −2 and 256 ms refractory. Calibration hits were 43/181, 32/181 and 23/181 with at most 0.2 wakes/h. Even the most permissive result by minimum primary recall gave only 135/181 in its weakest condition and up to 355.2 wakes/h. No final labels were used to make that choice.
+
+### Locked commands
+
+The timestamp window runs from estimated word end through +512 ms. The arms agree event by event. Intervals resample 124 GO speakers 2,000 times, keeping each speaker’s repeated conditions together. The paired differences and their resampled intervals are zero on this set. Zero observed hits cannot rule out rare successes.
+
+|Condition|Hits / 330|95% recall interval|Misses|Extras|Median / p95 after end, ms|Hits shifting end −80 / +80 ms|Hits at estimated interrupt|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Clean|71|16.3–27.0%|259|7|124 / 237|75 / 53|74|
+|20 dB|36|6.8–15.8%|294|3|122 / 264|39 / 28|37|
+|10 dB|17|2.5–8.3%|313|1|133 / 226|18 / 14|18|
+|0 dB|1|0–0.96%|329|1|75 / 75|2 / 0|1|
+|−5 dB|0|0–0%|330|0|—|0 / 0|0|
+
+Onset-relative medians were 444, 433, 428 and 895 ms for the four conditions with hits. The serialized model can move early extras into the valid window. It never backdates a decision. Saturating PCM continuous hits were 71/37/16/1/0. Full-scale excursions rose from 15,337 of 26,880,000 clean samples to 476,430 at −5 dB. Per-event local SNR can depart from the minute-level target. All GO-removed twins gave zero wakes. The untouched legacy benchmark scored 91/82/46/3/0 at the same cutoff with its original insertion rule. These benchmarks measure different events.
+
+**Where recognition failed.** Of 1,650 new condition placements, 125 matched, 1,512 never reached the cutoff in the allowed interval and 13 were suppressed during disarm. All had a scheduled view. In clean audio, ID 0 ended at 1.700 s. Its first eligible score was at 1.792 s and the best score in time was 3.82, below 6. ID 2 ended at 8.4005 s and woke at 8.448 s, 47.5 ms later. Best score 8.07. These are estimated acoustic ends. The endpoint audit and the ±80 ms shifts illustrate uncertainty, far too small to explain the shortfall.
+
+### Negative exposure and cost
+
+Each row below has its own ten hours. W0 excludes silence. FFT and MAC columns count the gated selective schedule, including replay. MACs exclude the level detector, FFT, Mel bank, normalization, decoding and memory. Continuous on each row uses 281,243 ticks, 2,249,999 FFTs and 27.405 billion CNN MACs on this schedule.
+
+|Profile|Placements / distinct paths|Wakes|Wakes / 1,000 placements|Active ticks|Cold starts|FFTs|Billion MACs|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Absolute silence|0|0|—|0|0|0|0|
+|W0 background|0|0|—|281,243|1|2,249,999|27.405|
+|W1 sparse|3,600 / 3,600|1|0.278|281,243|1|2,249,999|27.405|
+|W2 bursts|12,000 / 8,638|1|0.083|273,148|687|2,222,969|26.910|
+|W3 dense|22,200 / 8,638|1|0.045|281,243|1|2,249,999|27.405|
+
+[Reconstructed context](v2/7319/negative_context.json) places the W3 false wake at 23,868.288 s. TWO ended at 23,868.086 s, about 202 ms earlier. W1 also contained TWO at its wake and W2 contained DOWN. These are temporal associations. No one word is proven causal. Resampling ten one-hour blocks gave a descriptive 95% range of 0–0.3/h on each speech profile. A zero-event bootstrap is degenerate. Block resampling cannot create new recordings or justify a room-level guarantee.
+
+The silence stream wrote 576 million samples to the raw ring without invoking the spectral path. On W0, W1 and W3 one edge held the listener active for 2,249,999 of 2,250,000 frames. W2 saved only 1.2% of FFTs and 1.8% of CNN MACs. Active speech occupied about 4.1%, 13.4% and 25.9% of W1–W3. Quiet gaps in speech were rarely quiet enough for the gate. On clean commands the gate used 46,417 versus 104,999 FFTs, with 279 starts. This schedule difference cannot count toward the matched spectral target.
+
+On W3 the same number of full R4 calls costs 31.76 billion MACs. Each selective cold start missed its first serialized deadline. There were no modeled drops, peak FIFO depth two. Continuous CNN costs in these tables are schedule estimates applied to actual ticks. The gated path counted live cache updates. No power measurement was made. Keep NSSE and mean/std rejection disabled.
+
+The supplied 19 February 2027 deadline could not be rechecked at the [SMACD challenge](https://smacd-conference.org/authors/open-source-design-challenge) because the proxy returned 403. Treat the schedule as high risk. Python alone cannot satisfy physical implementation or clean DRC/LVS requirements. No later phase was started.
 
 ## Historical reconstruction
 
@@ -77,7 +117,7 @@ The dense archive contains 22,200 placements from 8,638 clips, 8,484 unique spee
 |2. More spectral detail|512/256 primary. All three frame counts tested. Resolution benefit unknown.|
 |3. Rolling detector|Test both sleep settings. Broadband floor reduces synthetic latch, may hide speech.|
 |4. Exact selective reuse|Keep as an alternative to padded and valid execution. Scheduling overhead still uncertain.|
-|5. INT8 screening|Keep isolated floating simulation. Defer QAT until a qualifying real checkpoint.|
+|5. INT8 screening|Keep isolated floating simulation. The one triggered QAT trial failed to restore the primary counts.|
 
 ```mermaid
 stateDiagram-v2
@@ -170,19 +210,19 @@ The estimate gives 160,000 cycles per frame, 1,280,000 per tick. A two-entry FIF
 |Valid|200.83|123.36|2|
 |Selective|144.49|68.79|2|
 
-Selective serialized missed 3/35 burst and 1/71 steady deadlines. Parallel selective missed none in these fixtures. Rescoring two injected endpoint probes at completion kept both with selective execution and one with serialized padded. These probes are not keyword detections. True delayed wake rescoring remains open.
+Selective serialized missed 3/35 burst and 1/71 steady deadlines. Parallel selective missed none in these fixtures. Rescoring two injected endpoint probes at completion kept both with selective execution and one with serialized padded. These probes are not keyword detections. See the V2 table for delayed wake rescoring.
 
-PyTorch 2.8.0+cpu fake quantization rounds folded kernels per output channel and post-ReLU activations per layer to symmetric ±127. Floats carry dequantized cache values, network inputs, biases, sums, head output, DSP and decoder. No native integer backend was validated. Random-feature max folding drift was 2.24e−8 and fake score drift .0006075. Fake cached and recomputed outputs matched on these checks. The tiny tone run had Spearman correlation only .4203 after rounding versus .9999997 folded. This is a warning to inspect ranges, not a speech result. [Scales, saturation and development diagnostics](smoke/dev.json) and [calibration grid](smoke/curve.json) are synthetic. No promising real checkpoint or measured QAT trigger exists.
+PyTorch 2.8.0+cpu fake quantization rounds folded kernels per output channel and post-ReLU activations per layer to symmetric ±127. Floats carry dequantized cache values, network inputs, biases, sums, head output, DSP and decoder. No native integer backend was validated. Random-feature max folding drift was 2.24e−8 and fake score drift .0006075. Fake cached and recomputed outputs matched on these checks. The tiny tone run had Spearman correlation only .4203 after rounding versus .9999997 folded. This is a warning to inspect ranges, not a speech result. [Scales, saturation and development diagnostics](smoke/dev.json) and [calibration grid](smoke/curve.json) are synthetic. See V2 development evidence for the later real trigger.
 
-## Remaining evidence
+## Prior offline results before V2 access
 
 The [reproduction guide](../../docs/phase1_2/REPRODUCE.md) describes what ran. The original offline run passed 70 tests with one official manifest skip. No failed tests remain. The synthetic sampler covered all 60 broad sources, with exact epoch-boundary resume. [Lab log](../../docs/phase1_2/STATUS.md) records failures and protocol changes.
 
-All three real seeds 7319/7320/7321 remain INCOMPLETE. No new official waveform duplicate or boundary audit, real matched training comparisons, mining review, ten-hour calibration or locked result was possible. The continuation below adds replication and matched controls. Inverse sampling, auxiliary correction and conditional QAT remain open. Training uses randomized endpoint crops and separated context plus rolling negative mining. Full ambiguous repeated-command training, mask damage audit, real speaker and word tails, recording-aware negative intervals, calibrated gated retuning, real timing waterfall and deployment memory peaks remain open. No independent real-world evidence or silicon claim. Stop at Phase 1.2.
+At the end of the offline study all three real seeds were incomplete. No new official waveform duplicate or boundary audit, real matched training comparisons, mining review, ten-hour calibration or locked result was possible. The continuation below adds replication and matched controls. Inverse sampling, auxiliary correction and conditional QAT remain open. Training uses randomized endpoint crops and separated context plus rolling negative mining. Full ambiguous repeated-command training, mask damage audit, real speaker and word tails, recording-aware negative intervals, calibrated gated retuning, real timing waterfall and deployment memory peaks remain open. No independent real-world evidence or silicon claim. Stop at Phase 1.2.
 
 ## Continuation · offline execution check
 
-**The real-data verdict remains INCOMPLETE.** The two-epoch smoke selected reject-all, leaving actual emissions and suppression largely untested in that integrated run. A separate 12-epoch rehearsal used generated tones, three batches of 50 per epoch and one minute per negative profile. Its only purpose is to check execution and accounting. No synthetic cutoff or model transfers to V2.
+**This historical rehearsal preceded the real-data verdict.** The two-epoch smoke selected reject-all, leaving actual emissions and suppression largely untested in that integrated run. A separate 12-epoch rehearsal used generated tones, three batches of 50 per epoch and one minute per negative profile. Its only purpose is to check execution and accounting. No synthetic cutoff or model transfers to V2.
 
 [Eight matched controls](rehearsal/controls.json.gz) used 36 updates apiece with the same seed. The seven unmined arms each made 1,080 broad draws covering all 60 fixture clips. The eighth used 933 broad and 147 mined draws. It kept all 60 clips in broad coverage. Compare R4 cell versus band normalization, R4 versus CNN on a common native bank, native versus new 256/256, 256/128 versus 512/256 with different receptive fields, masking and mining. Short schedules do not establish full V2 coverage. These are implementation checks only.
 
@@ -190,4 +230,4 @@ The [three-seed run](rehearsal/campaign.json) exercised a single cutoff on 7319 
 
 The campaign now checks each required negative exposure, both recognition contracts separately, absolute per-condition gating loss and the one-sided upper bounds. Synthetic records cannot qualify. No thresholds were selected from a real confirmation stream.
 
-The updated suite passed 80 tests. The one skipped integration test requires the official corpus manifest.
+The offline suite passed 80 tests with one skipped manifest test. With the real manifest, all 81 passed.

@@ -1,0 +1,23 @@
+{
+  "primary": 7319,
+  "synthetic": false,
+  "seeds": {
+    "7319": {
+      "lock": "916be97d142d02be8d05520f8e628cb6fa543139c52ccbbfc0262da3311603b9",
+      "verdict": {
+        "continuous": {
+          "original": "FAIL",
+          "proposed": "FAIL",
+          "negative_upper_bound_met": true
+        },
+        "gated": {
+          "original": "FAIL",
+          "proposed": "FAIL",
+          "negative_upper_bound_met": true
+        },
+        "quality_for_gate_savings": false
+      },
+      "digest": "0f7e9dd7ec9620e1a0192719eb07ed2b6c8e21ba5a30ec4635257289bf1d3fa0"
+    }
+  }
+}

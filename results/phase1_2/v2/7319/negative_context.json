@@ -1,0 +1,151 @@
+{
+  "silence": {
+    "hourly": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hour_resample95": [
+      0.0,
+      0.0
+    ],
+    "contexts": []
+  },
+  "W0": {
+    "hourly": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hour_resample95": [
+      0.0,
+      0.0
+    ],
+    "contexts": []
+  },
+  "W1": {
+    "hourly": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hour_resample95": [
+      0.0,
+      0.3
+    ],
+    "contexts": [
+      {
+        "t": 124057600,
+        "visible": [
+          {
+            "path": "two/9a7c1f83_nohash_2.wav",
+            "go": false,
+            "scene": "sparse",
+            "start": 124047186,
+            "onset": 124050546,
+            "end": 124054386,
+            "censored": false,
+            "level": 0.23790624226531865,
+            "overlap": false,
+            "snr_db": 18.355694127841996
+          }
+        ]
+      }
+    ]
+  },
+  "W2": {
+    "hourly": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hour_resample95": [
+      0.0,
+      0.3
+    ],
+    "contexts": [
+      {
+        "t": 205234176,
+        "visible": [
+          {
+            "path": "down/c7dc7278_nohash_0.wav",
+            "go": false,
+            "scene": "burst",
+            "start": 205216000,
+            "onset": 205225760,
+            "end": 205230880,
+            "censored": false,
+            "level": 0.27355487877337764,
+            "overlap": false,
+            "snr_db": 19.835708246331095
+          }
+        ]
+      }
+    ]
+  },
+  "W3": {
+    "hourly": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "hour_resample95": [
+      0.0,
+      0.3
+    ],
+    "contexts": [
+      {
+        "t": 381892608,
+        "visible": [
+          {
+            "path": "two/964e8cfd_nohash_4.wav",
+            "go": false,
+            "scene": "dense",
+            "start": 381879294,
+            "onset": 381885854,
+            "end": 381889374,
+            "censored": false,
+            "level": 0.30107891281525206,
+            "overlap": false,
+            "snr_db": 16.740082989184547
+          }
+        ]
+      }
+    ]
+  }
+}
