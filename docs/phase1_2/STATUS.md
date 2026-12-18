@@ -57,3 +57,5 @@
 21:40:06 seed 7320 locked single 6, low −4, 256 ms. Calibration hits 42/17/18 of 181. Worst FA/h 0.2. One attempt started.
 
 23:03:46 seed 7320 completed once. Continuous and gated 71/47/11/1/0, new W3 two wakes and other profiles zero. Original benchmark 215/1,650 and three wakes in ten hours. Both fail. Seed 7321 started.
+
+23:35:00 seed 7321 epoch 28. Separate calibration-only simulated PTQ completed using the fixed primary model, training scales and no confirmation observations. Primary PTQ 40/30/21 at the shared and retuned cutoffs. Max FA/h 0.2. No second QAT. Five new offline checks passed with the first two archives.
