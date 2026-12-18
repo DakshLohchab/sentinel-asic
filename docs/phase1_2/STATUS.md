@@ -51,3 +51,9 @@
 20:31:52 primary locked evaluation still running. All control jobs completed. No dropped process or memory limit event. Confirmation has a single exclusive attempt marker. Wait for confirmed.json before interpreting results.
 
 20:50:27 primary confirmation completed once, SHA-256 0f7e9dd7ec9620e1a0192719eb07ed2b6c8e21ba5a30ec4635257289bf1d3fa0. Both arms 71/36/17/1/0 hits of 330 each. Silence/W0/W1/W2/W3 emitted 0/0/1/1/1 per 10 h each. Gate active 2,249,999/2,250,000 frames on W0, W1 and W3. Both recognition contracts fail, no qualified savings. Seed 7320 began with unchanged protocol.
+
+21:23:46 seed 7320 finished 50 epochs and dev checks. Selected FP32 69/57/46 and simulated PTQ 76/54/49 of 191. Same frozen grid and splits. Primary alone used the authorized QAT trial.
+
+21:40:06 seed 7320 locked single 6, low −4, 256 ms. Calibration hits 42/17/18 of 181. Worst FA/h 0.2. One attempt started.
+
+23:03:46 seed 7320 completed once. Continuous and gated 71/47/11/1/0, new W3 two wakes and other profiles zero. Original benchmark 215/1,650 and three wakes in ten hours. Both fail. Seed 7321 started.
