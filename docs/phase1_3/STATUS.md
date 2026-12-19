@@ -23,3 +23,7 @@
 17:54:12 UTC epoch 24 finished. Loss 0.83758, training accuracy 76.70% on non-ignored labels. 4,800 updates, 230,400 broad views, 38,400 partial and 38,400 bed. Pre-headroom 50,382 affected views across all paths, zero after scaling. Started .venv/bin/python -u scripts/run_phase1_3.py resume.
 
 17:56:24 UTC GO continuous development FAIL at 65/56/30 of 191 versus 95% required. Max rate 1/h, with one hour per profile. G4b fixed preserved primary counts. At −64 ms, GO already top-ranked for 99/191 clips and MARVIN for 79/103. Run the one prespecified completion correction if MARVIN also fails.
+
+17:56:55 UTC MARVIN minimum primary 57/103 with zero emitted wakes per one-hour development profile. Clean 15 early wakes. Both reference screens failed. Completion correction triggered by partial speech and early alarms. Separate archived 16,123-parameter GO control selected for diagnostic PTQ and QAT only. No candidate or compact student has been promoted.
+
+17:59:37 UTC diagnostic QAT completed two epochs × 100 updates on the archived GO control. Gradient maximum 0.539 in the final update, master weight change 0.00332. PTQ128/256 max score errors 1.278/0.600, QAT256 2.969 relative to FP32. QAT lost 11/191 development hits at 10 dB. Short separate calibration-only retuning did not rescue this control. Integer products and sums used int32 with an explicitly floating rescale. The reference correction runs independently.
