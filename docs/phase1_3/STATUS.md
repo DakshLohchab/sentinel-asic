@@ -5,3 +5,9 @@
 17:22. 88 original tests passed. All three V2 locks verified and full dataset manifest and official archive matched. No cross-role waveform or word-label conflicts. Reproduced 71/36/17/1/0. Median 8.125 dB, 60 below zero and 16/137 hits at ≥10 dB. Repeated mining used 74 paths, 67,500 draws. See audit.json.
 
 17:23:17. Step 0 passed four scoring/PCM checks and preflight on controlled GO and MARVIN development timelines. Sampler 512 views, 384 distinct broad sources, 84 views over unity before headroom, zero afterward. Config, protocol and input digests frozen. Start primary fit and gate track.
+
+17:25:17 UTC epoch one took 64.39 s, loss 3.113, 9,600 distinct broad paths. Reference has 62,420 parameters. Single-thread host inference took 67.55 ms for 64 examples. First five training batches took 1.57 s. Restarted from the atomic epoch checkpoint with optimizer, sampler, NumPy and torch RNG. In parallel run 600 continuous minutes per gate exposure.
+
+17:27:47. G0/G3/G4 reproduced historical W0 ticks 281243/135929/80867 and starts 1/8764/5063. G4b float 80471 ticks and 5036 starts, fixed 80476 and 5037. No decoder extensions in this pilot. Three additional gate tests passed, including exact chunked signed shift and prefix tests. Fixed silence after a negative impulse ended at +63 Q21 units. Training resumed at epoch two, reached epoch three, loss 1.993.
+
+17:30 UTC three streaming and cycle tests passed. Continuous chunks and future perturbation preserve the reference endpoint scores. Serialized / parallel cold estimates 2,550,390 / 1,747,557 cycles exceed 1,280,000 on the larger reference. P12 comparison 1,463,686 / 696,703 includes continuous gate overhead. Keep physical timing unverified.
