@@ -66,3 +66,42 @@ def test_emission_replay(name, word):
             "placements"
         ]
     )
+
+
+def test_sensitivity_and_mixed_work():
+    diagnostic = read(OUT / "sensitivity.json")
+    for model in ("reference", "corrected"):
+        mixed = read(OUT / (model + "_mixed.json"))
+        for word in CFG["words"]:
+            r = diagnostic[model + "_" + word]
+            assert {t["policy"].get("refractory", 2) for t in r["old_grid"]} == {
+                2,
+                3,
+                10,
+            }
+            assert all(d["post_outside"] == 0 for d in r["detail"].values())
+            for gate in ("G4", "G4b", "G4b_fixed"):
+                expected = read(OUT / "gate.json")["W0"][gate]
+                observed = mixed[gate][word]["work"]
+                assert observed["forced_frames"] == 0
+                for field in ("ticks", "cold", "fft", "duty"):
+                    assert observed[field] == expected[field]
+
+
+@pytest.mark.parametrize("word", CFG["words"])
+def test_interrupts(word):
+    records = read(OUT / ("interrupts_" + word + ".json"))
+    for model in ("reference", "corrected"):
+        ideal = read(OUT / (model + "_" + word) / "events.json")
+        for c, arms in records[model].items():
+            for gate, estimates in arms.items():
+                for r in estimates.values():
+                    assert r["drops"] == 0 and r["max"] >= r["p95"]
+                    assert all(
+                        t > e
+                        for t, e in zip(
+                            r["interrupts"], ideal[c][gate]["wakes"], strict=True
+                        )
+                    )
+                    if ideal[c][gate]["work"]["cold"]:
+                        assert r["late"] > 0

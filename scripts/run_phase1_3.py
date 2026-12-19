@@ -16,7 +16,13 @@ os.environ.update(
     OMP_NUM_THREADS="1",
     MPLCONFIGDIR=str(ROOT / ".cache/matplotlib"),
 )
-from sentinel.p13.data import CFG, OUT, WORK, save, digest, BASE
+if __name__ == "__main__" and sys.argv[1:] == ["offline-audit"]:
+    # Populate the corpus before importing the directory-derived vocabulary.
+    from sentinel.download import prepare
+
+    prepare(Path("data"))
+
+from sentinel.p13.data import CFG, OUT, WORK, digest
 from sentinel.p13.model import key
 
 
@@ -66,11 +72,22 @@ def closure():
     record = decision()
     if record["eligible"] is not None:
         raise RuntimeError("requires student qualification before integration")
+    # Verify the frozen code and inherited evidence as well as the new records.
+    baseline = OUT / "baseline.sha256"
+    for line in baseline.read_text().splitlines():
+        expected, path = line.split("  ", 1)
+        if digest(Path(path)) != expected:
+            raise ValueError(f"baseline mismatch: {path}")
+    if digest(OUT / "partitions.json") != CFG["splits"]:
+        raise ValueError("unexpected partitions")
     inputs = [
+        baseline,
+        OUT / "golden.csv",
         Path(__file__).relative_to(ROOT),
         Path("docs/phase1_3/PROTOCOL.md"),
         Path("configs/phase1_3.yaml"),
         *sorted(Path("sentinel/p13").glob("*.py")),
+        *sorted(Path("tests/phase1_3").glob("*.py")),
     ]
     for p in sorted(OUT.rglob("*")):
         if (
@@ -81,7 +98,7 @@ def closure():
             inputs.append(p)
     return dict(
         **record,
-        reason="No continuous development pass. No test access.",
+        reason="No continuous development pass. No candidate confirmation. Legacy sources used for regression only.",
         key=key(),
         sha256={str(f): digest(f) for f in inputs},
     )
@@ -91,16 +108,24 @@ def main(stage):
     WORK.mkdir(exist_ok=True, parents=True)
     OUT.mkdir(exist_ok=True, parents=True)
     if stage == "offline-audit":
-        from sentinel.download import prepare
         from sentinel.p13.data import audit
 
-        prepare(Path("data"))
-        return audit()
+        result = audit()
+        (OUT / "partitions.json").write_bytes((WORK / "partitions.json").read_bytes())
+        return result
     if stage == "smoke":
         from sentinel.p13.check import check
 
         subprocess.run(
-            [sys.executable, "-m", "pytest", "-q", "tests/phase1_3"], check=True
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "-q",
+                "tests/phase1_3",
+                "--ignore=tests/phase1_3/test_evidence.py",
+            ],
+            check=True,
         )
         return check()
     if stage == "gate-only":
@@ -126,6 +151,24 @@ def main(stage):
         from sentinel.p13.control import evaluate
 
         return evaluate()
+    if stage == "sensitivity":
+        from sentinel.p13.sensitivity import run
+
+        decision()
+        return run()
+    if stage == "interrupts":
+        from sentinel.p13.interrupts import run
+
+        decision()
+        return run()
+    if stage == "mixed":
+        from sentinel.p13.mixed import run
+
+        decision()
+        for name in ("reference", "corrected"):
+            if not (OUT / (name + "_mixed.json")).exists():
+                run(name)
+        return
     if stage == "legacy":
         from sentinel.p13.legacy import regression
 
@@ -183,7 +226,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "stage",
-        choices="offline-audit smoke coverage gate-only train evaluate resume control precision legacy timing replay lock confirmation regenerate".split(),
+        choices="offline-audit smoke coverage gate-only train evaluate resume control precision legacy mixed sensitivity interrupts timing replay lock confirmation regenerate".split(),
     )
     args = parser.parse_args()
     start = time.monotonic()
