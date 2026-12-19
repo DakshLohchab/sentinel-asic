@@ -1,0 +1,462 @@
+{
+  "go": {
+    "endpoints": {
+      "-4096": {
+        "n": 191,
+        "cropped_start": 0,
+        "positive": 13,
+        "top1": 16,
+        "median": -4.04638671875
+      },
+      "-1024": {
+        "n": 191,
+        "cropped_start": 0,
+        "positive": 85,
+        "top1": 105,
+        "median": -0.44336462020874023
+      },
+      "0": {
+        "n": 191,
+        "cropped_start": 0,
+        "positive": 113,
+        "top1": 124,
+        "median": 0.527895450592041
+      },
+      "128": {
+        "n": 191,
+        "cropped_start": 0,
+        "positive": 113,
+        "top1": 130,
+        "median": 0.6712954640388489
+      },
+      "2048": {
+        "n": 191,
+        "cropped_start": 12,
+        "positive": 128,
+        "top1": 139,
+        "median": 1.1100621223449707
+      },
+      "4096": {
+        "n": 191,
+        "cropped_start": 21,
+        "positive": 118,
+        "top1": 134,
+        "median": 0.9928708076477051
+      }
+    },
+    "negative": {
+      "backward": {
+        "n": 98,
+        "positive": 0,
+        "max": -2.6763830184936523
+      },
+      "bed": {
+        "n": 110,
+        "positive": 0,
+        "max": -2.4032301902770996
+      },
+      "bird": {
+        "n": 94,
+        "positive": 0,
+        "max": -0.2554478645324707
+      },
+      "cat": {
+        "n": 97,
+        "positive": 0,
+        "max": -1.5445483922958374
+      },
+      "dog": {
+        "n": 102,
+        "positive": 7,
+        "max": 1.3880887031555176
+      },
+      "down": {
+        "n": 206,
+        "positive": 5,
+        "max": 1.0987286567687988
+      },
+      "eight": {
+        "n": 180,
+        "positive": 0,
+        "max": -2.0173325538635254
+      },
+      "five": {
+        "n": 190,
+        "positive": 0,
+        "max": -1.135277509689331
+      },
+      "follow": {
+        "n": 80,
+        "positive": 0,
+        "max": -0.30761146545410156
+      },
+      "forward": {
+        "n": 88,
+        "positive": 0,
+        "max": -2.137596607208252
+      },
+      "four": {
+        "n": 193,
+        "positive": 0,
+        "max": -0.02228832244873047
+      },
+      "happy": {
+        "n": 106,
+        "positive": 0,
+        "max": -2.8234307765960693
+      },
+      "house": {
+        "n": 103,
+        "positive": 1,
+        "max": 1.0666303634643555
+      },
+      "learn": {
+        "n": 75,
+        "positive": 0,
+        "max": -1.8257125616073608
+      },
+      "left": {
+        "n": 188,
+        "positive": 0,
+        "max": -1.9686496257781982
+      },
+      "marvin": {
+        "n": 103,
+        "positive": 0,
+        "max": -2.1189897060394287
+      },
+      "nine": {
+        "n": 193,
+        "positive": 0,
+        "max": -1.7750449180603027
+      },
+      "no": {
+        "n": 214,
+        "positive": 1,
+        "max": 1.4526801109313965
+      },
+      "off": {
+        "n": 213,
+        "positive": 0,
+        "max": -1.3576384782791138
+      },
+      "on": {
+        "n": 197,
+        "positive": 0,
+        "max": -0.9418253898620605
+      },
+      "one": {
+        "n": 207,
+        "positive": 0,
+        "max": -1.3268842697143555
+      },
+      "right": {
+        "n": 206,
+        "positive": 0,
+        "max": -2.7697818279266357
+      },
+      "seven": {
+        "n": 215,
+        "positive": 0,
+        "max": -0.8844389915466309
+      },
+      "sheila": {
+        "n": 113,
+        "positive": 0,
+        "max": -2.657498359680176
+      },
+      "six": {
+        "n": 199,
+        "positive": 0,
+        "max": -2.044065237045288
+      },
+      "stop": {
+        "n": 191,
+        "positive": 0,
+        "max": -2.068140745162964
+      },
+      "three": {
+        "n": 202,
+        "positive": 0,
+        "max": -1.6562241315841675
+      },
+      "tree": {
+        "n": 82,
+        "positive": 0,
+        "max": -2.92177152633667
+      },
+      "two": {
+        "n": 180,
+        "positive": 2,
+        "max": 0.9910770058631897
+      },
+      "up": {
+        "n": 187,
+        "positive": 1,
+        "max": 0.48392248153686523
+      },
+      "visual": {
+        "n": 88,
+        "positive": 0,
+        "max": -1.719323992729187
+      },
+      "wow": {
+        "n": 101,
+        "positive": 1,
+        "max": 0.3975398540496826
+      },
+      "yes": {
+        "n": 201,
+        "positive": 0,
+        "max": -1.362761378288269
+      },
+      "zero": {
+        "n": 205,
+        "positive": 0,
+        "max": -1.7408225536346436
+      }
+    },
+    "ledger": {
+      "clip_views": 1146,
+      "clip_pre_samples": 0,
+      "clip_pre_views": 0,
+      "clip_post_samples": 0,
+      "clip_post_views": 0,
+      "negative_views": 5207,
+      "negative_pre_samples": 0,
+      "negative_pre_views": 0,
+      "negative_post_samples": 0,
+      "negative_post_views": 0
+    }
+  },
+  "marvin": {
+    "endpoints": {
+      "-4096": {
+        "n": 103,
+        "cropped_start": 0,
+        "positive": 17,
+        "top1": 24,
+        "median": -2.5511865615844727
+      },
+      "-1024": {
+        "n": 103,
+        "cropped_start": 0,
+        "positive": 75,
+        "top1": 80,
+        "median": 1.3139759302139282
+      },
+      "0": {
+        "n": 103,
+        "cropped_start": 0,
+        "positive": 84,
+        "top1": 89,
+        "median": 1.4754353761672974
+      },
+      "128": {
+        "n": 103,
+        "cropped_start": 0,
+        "positive": 87,
+        "top1": 88,
+        "median": 1.4754745960235596
+      },
+      "2048": {
+        "n": 103,
+        "cropped_start": 10,
+        "positive": 87,
+        "top1": 90,
+        "median": 1.241507649421692
+      },
+      "4096": {
+        "n": 103,
+        "cropped_start": 13,
+        "positive": 68,
+        "top1": 79,
+        "median": 0.7230758666992188
+      }
+    },
+    "negative": {
+      "go": {
+        "n": 191,
+        "positive": 0,
+        "max": -2.300431251525879
+      },
+      "backward": {
+        "n": 98,
+        "positive": 1,
+        "max": 0.43158507347106934
+      },
+      "bed": {
+        "n": 110,
+        "positive": 0,
+        "max": -1.8934849500656128
+      },
+      "bird": {
+        "n": 94,
+        "positive": 2,
+        "max": 1.2356364727020264
+      },
+      "cat": {
+        "n": 97,
+        "positive": 0,
+        "max": -3.551571846008301
+      },
+      "dog": {
+        "n": 102,
+        "positive": 0,
+        "max": -3.214280605316162
+      },
+      "down": {
+        "n": 206,
+        "positive": 0,
+        "max": -1.7175824642181396
+      },
+      "eight": {
+        "n": 180,
+        "positive": 0,
+        "max": -3.0367431640625
+      },
+      "five": {
+        "n": 190,
+        "positive": 1,
+        "max": 0.4407798647880554
+      },
+      "follow": {
+        "n": 80,
+        "positive": 0,
+        "max": -2.5945022106170654
+      },
+      "forward": {
+        "n": 88,
+        "positive": 0,
+        "max": -3.6827728748321533
+      },
+      "four": {
+        "n": 193,
+        "positive": 0,
+        "max": -3.8014628887176514
+      },
+      "happy": {
+        "n": 106,
+        "positive": 0,
+        "max": -3.2325661182403564
+      },
+      "house": {
+        "n": 103,
+        "positive": 0,
+        "max": -3.489530086517334
+      },
+      "learn": {
+        "n": 75,
+        "positive": 0,
+        "max": -1.7835826873779297
+      },
+      "left": {
+        "n": 188,
+        "positive": 0,
+        "max": -0.8180789947509766
+      },
+      "nine": {
+        "n": 193,
+        "positive": 0,
+        "max": -0.91465163230896
+      },
+      "no": {
+        "n": 214,
+        "positive": 1,
+        "max": 0.06405377388000488
+      },
+      "off": {
+        "n": 213,
+        "positive": 0,
+        "max": -0.3512580394744873
+      },
+      "on": {
+        "n": 197,
+        "positive": 0,
+        "max": -2.5140933990478516
+      },
+      "one": {
+        "n": 207,
+        "positive": 0,
+        "max": -0.19194841384887695
+      },
+      "right": {
+        "n": 206,
+        "positive": 0,
+        "max": -2.485413074493408
+      },
+      "seven": {
+        "n": 215,
+        "positive": 1,
+        "max": 0.20702242851257324
+      },
+      "sheila": {
+        "n": 113,
+        "positive": 0,
+        "max": -3.1684858798980713
+      },
+      "six": {
+        "n": 199,
+        "positive": 0,
+        "max": -3.761632204055786
+      },
+      "stop": {
+        "n": 191,
+        "positive": 0,
+        "max": -2.4250967502593994
+      },
+      "three": {
+        "n": 202,
+        "positive": 0,
+        "max": -3.5829849243164062
+      },
+      "tree": {
+        "n": 82,
+        "positive": 0,
+        "max": -3.880910873413086
+      },
+      "two": {
+        "n": 180,
+        "positive": 0,
+        "max": -2.305941343307495
+      },
+      "up": {
+        "n": 187,
+        "positive": 1,
+        "max": 0.03743338584899902
+      },
+      "visual": {
+        "n": 88,
+        "positive": 0,
+        "max": -2.1678500175476074
+      },
+      "wow": {
+        "n": 101,
+        "positive": 0,
+        "max": -1.1123759746551514
+      },
+      "yes": {
+        "n": 201,
+        "positive": 0,
+        "max": -1.8702566623687744
+      },
+      "zero": {
+        "n": 205,
+        "positive": 0,
+        "max": -3.3037805557250977
+      }
+    },
+    "ledger": {
+      "clip_views": 618,
+      "clip_pre_samples": 0,
+      "clip_pre_views": 0,
+      "clip_post_samples": 0,
+      "clip_post_views": 0,
+      "negative_views": 5295,
+      "negative_pre_samples": 0,
+      "negative_pre_views": 0,
+      "negative_post_samples": 0,
+      "negative_post_views": 0
+    }
+  }
+}

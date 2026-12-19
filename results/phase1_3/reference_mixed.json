@@ -1,0 +1,81 @@
+{
+  "ledger": {
+    "W0_views": 600,
+    "W0_pre_samples": 0,
+    "W0_pre_views": 0,
+    "W0_post_samples": 0,
+    "W0_post_views": 0
+  },
+  "G4": {
+    "go": {
+      "work": {
+        "cold": 5063,
+        "ticks": 80867,
+        "forced_frames": 0,
+        "duty": 0.28757955555555553,
+        "fft": 925401
+      },
+      "wakes": [],
+      "stats": {}
+    },
+    "marvin": {
+      "work": {
+        "cold": 5063,
+        "ticks": 80867,
+        "forced_frames": 0,
+        "duty": 0.28757955555555553,
+        "fft": 925401
+      },
+      "wakes": [],
+      "stats": {}
+    }
+  },
+  "G4b": {
+    "go": {
+      "work": {
+        "cold": 5036,
+        "ticks": 80471,
+        "forced_frames": 0,
+        "duty": 0.28618,
+        "fft": 920748
+      },
+      "wakes": [],
+      "stats": {}
+    },
+    "marvin": {
+      "work": {
+        "cold": 5036,
+        "ticks": 80471,
+        "forced_frames": 0,
+        "duty": 0.28618,
+        "fft": 920748
+      },
+      "wakes": [],
+      "stats": {}
+    }
+  },
+  "G4b_fixed": {
+    "go": {
+      "work": {
+        "cold": 5037,
+        "ticks": 80476,
+        "forced_frames": 0,
+        "duty": 0.28619555555555554,
+        "fft": 920843
+      },
+      "wakes": [],
+      "stats": {}
+    },
+    "marvin": {
+      "work": {
+        "cold": 5037,
+        "ticks": 80476,
+        "forced_frames": 0,
+        "duty": 0.28619555555555554,
+        "fft": 920843
+      },
+      "wakes": [],
+      "stats": {}
+    }
+  }
+}
