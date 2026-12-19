@@ -99,3 +99,34 @@ def coverage():
             )
         result[role] = report
     save(OUT / "coverage.json", result)
+
+
+@torch.no_grad()
+def fragments(name, word):
+    """Truncate each word 128 ms before its endpoint. No positive annotation."""
+    from .score import decode
+    import json
+
+    folder = OUT / (name + "_" + word)
+    policy = json.loads((folder / "choice.json").read_text())["policy"]
+    net, front = load(name)
+    part = corpus(WORK)["dev"]
+    paths = sources(part, word)[0]
+    ledger = Counter()
+    ends = []
+
+    def chunks():
+        for i, path in enumerate(paths):
+            x = part.read(path, 16000)
+            start, end = bounds(x)
+            cut = max(start, end - 2048)
+            ends.append(48000 * i + 16000 + cut)
+            x[cut:] = 0
+            yield encode(np.pad(x, (16000, 16000)), ledger, "clipped_end")
+
+    z = scores(chunks(), net, front, VOCAB.index(word))
+    d = decode(z, policy)
+    save(
+        folder / "fragments.json",
+        dict(n=len(paths), wakes=d.wakes, ends=ends, stats=ledger),
+    )

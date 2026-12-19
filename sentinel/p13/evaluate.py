@@ -259,65 +259,89 @@ def evaluate(name, word, role="dev", minutes=None):
 
 
 @torch.no_grad()
-def replay(name,word):
+def replay(name, word):
     """Run the raw ring and selective cache, checking decision parity on development."""
     from sentinel.p12.network import Cache
-    from .timing import costs,latency,service
-    folder=OUT/(name+'_'+word)
-    p=json.loads((folder/'choice.json').read_text())['policy']
-    net,front=load(name)
+    from .timing import costs, latency, service
+
+    folder = OUT / (name + "_" + word)
+    p = json.loads((folder / "choice.json").read_text())["policy"]
+    net, front = load(name)
     torch.set_num_threads(1)
-    dev=corpus(WORK)['dev']
-    result={}
-    idx=VOCAB.index(word)
-    jobs=costs(net)
-    for c in ['clean','10','silence','W0','W3']:
-        x,_,events,_=next(scene(dev,word,'dev',c,1 if c in CFG['profiles'] else None))
-        f=features([x])
-        z=scores([x],net,front,idx)
-        result[c]={}
-        for gate in ['G4','G4b_fixed']:
-            live=arm(f,gate)[0]
-            expect,work=closed(z,live,p)
-            ring=np.empty((64,256),'f')
-            decoder=Decoder(**p)
-            cache=None
-            times=[]
-            starts=[]
-            drifts=[]
-            fft=mac=0
-            for k,frame in enumerate(x.reshape(-1,256),1):
-                ring[(k-1)%64]=frame
-                t=k*256
-                natural=bool(live[k-1])
-                if not natural and t>decoder.until:
+    dev = corpus(WORK)["dev"]
+    result = {}
+    idx = VOCAB.index(word)
+    jobs = costs(net)
+    for c in ["clean", "10", "silence", "W0", "W3"]:
+        x, _, events, _ = next(
+            scene(dev, word, "dev", c, 1 if c in CFG["profiles"] else None)
+        )
+        f = features([x])
+        z = scores([x], net, front, idx)
+        result[c] = {}
+        for gate in ["G4", "G4b_fixed"]:
+            live = arm(f, gate)[0]
+            expect, work = closed(z, live, p)
+            ring = np.empty((64, 256), "f")
+            decoder = Decoder(**p)
+            cache = None
+            times = []
+            starts = []
+            drifts = []
+            fft = mac = 0
+            for k, frame in enumerate(x.reshape(-1, 256), 1):
+                ring[(k - 1) % 64] = frame
+                t = k * 256
+                natural = bool(live[k - 1])
+                if not natural and t > decoder.until:
                     decoder.sleep()
-                    cache=None
+                    cache = None
                     continue
-                if k<64 or k%8:continue
-                cold=cache is None
-                if cold:cache=Cache(net)
-                count=64 if cold else 9
-                raw=ring[np.arange(k-count,k)%64].reshape(-1)
-                spec=front(torch.from_numpy(raw))[None,None]
-                fft+=spec.size(2)
-                before=cache.mac
-                _,layers=cache.update(spec,k-2)
-                mac+=cache.mac-before
-                value=odds(net,layers[-1][:,:,-1].mean(-1),idx).item()
-                drifts.append(abs(value-z[(t-16384)//2048]))
-                decoder.step(t,value,natural)
+                if k < 64 or k % 8:
+                    continue
+                cold = cache is None
+                if cold:
+                    cache = Cache(net)
+                count = 64 if cold else 9
+                raw = ring[np.arange(k - count, k) % 64].reshape(-1)
+                spec = front(torch.from_numpy(raw))[None, None]
+                fft += spec.size(2)
+                before = cache.mac
+                _, layers = cache.update(spec, k - 2)
+                mac += cache.mac - before
+                value = odds(net, layers[-1][:, :, -1].mean(-1), idx).item()
+                drifts.append(abs(value - z[(t - 16384) // 2048]))
+                decoder.step(t, value, natural)
                 starts.append(cold)
                 times.append(t)
-            assert decoder.wakes==expect.wakes and fft==work['fft']
-            assert sum(starts)==work['cold'] and decoder.suppressed==expect.suppressed
-            row=dict(work=work,mac=mac,peak_error=max(drifts,default=0),wakes=decoder.wakes)
-            for parallel in [True,False]:
-                trace=service(times,starts,[latency(job,parallel) for job in jobs])
-                delays=[v['cycles'] for v in trace if 'cycles' in v]
-                delayed=[v['interrupt'] for v in trace if v['t'] in decoder.wakes and 'interrupt' in v]
-                dropped=len(times)-len(delays)
-                ends=[e['end'] for e in events if e['target']]
-                row['parallel' if parallel else 'serial']=dict(interrupts=delayed,drops=dropped,late=sum(v.get('late',False) for v in trace),max=max(delays,default=0),p95=float(np.percentile(delays,95)) if delays else 0,hits=len(match(ends,delayed)) if not dropped else None,ideal_hits=len(match(ends,decoder.wakes)))
-            result[c][gate]=row
-    save(folder/'replay.json',result)
+            assert decoder.wakes == expect.wakes and fft == work["fft"]
+            assert (
+                sum(starts) == work["cold"] and decoder.suppressed == expect.suppressed
+            )
+            row = dict(
+                work=work,
+                mac=mac,
+                peak_error=max(drifts, default=0),
+                wakes=decoder.wakes,
+            )
+            for parallel in [True, False]:
+                trace = service(times, starts, [latency(job, parallel) for job in jobs])
+                delays = [v["cycles"] for v in trace if "cycles" in v]
+                delayed = [
+                    v["interrupt"]
+                    for v in trace
+                    if v["t"] in decoder.wakes and "interrupt" in v
+                ]
+                dropped = len(times) - len(delays)
+                ends = [e["end"] for e in events if e["target"]]
+                row["parallel" if parallel else "serial"] = dict(
+                    interrupts=delayed,
+                    drops=dropped,
+                    late=sum(v.get("late", False) for v in trace),
+                    max=max(delays, default=0),
+                    p95=float(np.percentile(delays, 95)) if delays else 0,
+                    hits=len(match(ends, delayed)) if not dropped else None,
+                    ideal_hits=len(match(ends, decoder.wakes)),
+                )
+            result[c][gate] = row
+    save(folder / "replay.json", result)
