@@ -19,3 +19,7 @@
 17:39 UTC separate frozen p12 7319 FP32 check on controlled development yielded 35/35/18 of 191, at its original cutoff 6. Ten-minute diagnostic calibration profiles alone cannot qualify a model. These use the old control only and do not set a 1.3 decision threshold. The 1.3 controlled calibration and final recognition decision remains gated by development. Added a diagnostic 128 ms clipped-end negative stress stream and post-decision historical legacy replay.
 
 17:45:10 UTC epoch 16 loss 0.9255 and 74.34% training-view accuracy, full broad coverage intact. Continue to epoch 24 without selecting on these diagnostics.
+
+17:54:12 UTC epoch 24 finished. Loss 0.83758, training accuracy 76.70% on non-ignored labels. 4,800 updates, 230,400 broad views, 38,400 partial and 38,400 bed. Pre-headroom 50,382 affected views across all paths, zero after scaling. Started .venv/bin/python -u scripts/run_phase1_3.py resume.
+
+17:56:24 UTC GO continuous development FAIL at 65/56/30 of 191 versus 95% required. Max rate 1/h, with one hour per profile. G4b fixed preserved primary counts. At −64 ms, GO already top-ranked for 99/191 clips and MARVIN for 79/103. Run the one prespecified completion correction if MARVIN also fails.

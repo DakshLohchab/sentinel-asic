@@ -1,0 +1,372 @@
+{
+  "clean": {
+    "G4": {
+      "work": {
+        "cold": 11,
+        "ticks": 142,
+        "forced_frames": 0,
+        "duty": 0.30106666666666665,
+        "fft": 1741
+      },
+      "mac": 55279872,
+      "peak_error": 8.58306884765625e-06,
+      "wakes": [
+        26624,
+        124928,
+        141312,
+        221184,
+        346112,
+        892928
+      ],
+      "parallel": {
+        "interrupts": [
+          27199,
+          125503,
+          141887,
+          221759,
+          346687,
+          893503
+        ],
+        "drops": 0,
+        "late": 11,
+        "max": 1747557,
+        "p95": 1747557.0,
+        "hits": 6,
+        "ideal_hits": 6
+      },
+      "serial": {
+        "interrupts": [
+          27353,
+          125657,
+          142041,
+          221913,
+          346841,
+          893657
+        ],
+        "drops": 0,
+        "late": 22,
+        "max": 2550390,
+        "p95": 2550390.0,
+        "hits": 6,
+        "ideal_hits": 6
+      }
+    },
+    "G4b_fixed": {
+      "work": {
+        "cold": 11,
+        "ticks": 139,
+        "forced_frames": 0,
+        "duty": 0.2946666666666667,
+        "fft": 1717
+      },
+      "mac": 54381312,
+      "peak_error": 8.58306884765625e-06,
+      "wakes": [
+        26624,
+        124928,
+        141312,
+        221184,
+        346112,
+        892928
+      ],
+      "parallel": {
+        "interrupts": [
+          27199,
+          125503,
+          141887,
+          221759,
+          346687,
+          893503
+        ],
+        "drops": 0,
+        "late": 11,
+        "max": 1747557,
+        "p95": 1747557.0,
+        "hits": 6,
+        "ideal_hits": 6
+      },
+      "serial": {
+        "interrupts": [
+          27353,
+          125657,
+          142041,
+          221913,
+          346841,
+          893657
+        ],
+        "drops": 0,
+        "late": 22,
+        "max": 2550390,
+        "p95": 2550390.0,
+        "hits": 6,
+        "ideal_hits": 6
+      }
+    }
+  },
+  "10": {
+    "G4": {
+      "work": {
+        "cold": 11,
+        "ticks": 135,
+        "forced_frames": 0,
+        "duty": 0.30693333333333334,
+        "fft": 1685
+      },
+      "mac": 53183232,
+      "peak_error": 2.86102294921875e-06,
+      "wakes": [
+        124928,
+        221184
+      ],
+      "parallel": {
+        "interrupts": [
+          125503,
+          221759
+        ],
+        "drops": 0,
+        "late": 11,
+        "max": 1747557,
+        "p95": 1747557.0,
+        "hits": 2,
+        "ideal_hits": 2
+      },
+      "serial": {
+        "interrupts": [
+          125657,
+          221913
+        ],
+        "drops": 0,
+        "late": 22,
+        "max": 2550390,
+        "p95": 2550390.0,
+        "hits": 2,
+        "ideal_hits": 2
+      }
+    },
+    "G4b_fixed": {
+      "work": {
+        "cold": 11,
+        "ticks": 135,
+        "forced_frames": 0,
+        "duty": 0.30693333333333334,
+        "fft": 1685
+      },
+      "mac": 53183232,
+      "peak_error": 2.86102294921875e-06,
+      "wakes": [
+        124928,
+        221184
+      ],
+      "parallel": {
+        "interrupts": [
+          125503,
+          221759
+        ],
+        "drops": 0,
+        "late": 11,
+        "max": 1747557,
+        "p95": 1747557.0,
+        "hits": 2,
+        "ideal_hits": 2
+      },
+      "serial": {
+        "interrupts": [
+          125657,
+          221913
+        ],
+        "drops": 0,
+        "late": 22,
+        "max": 2550390,
+        "p95": 2550390.0,
+        "hits": 2,
+        "ideal_hits": 2
+      }
+    }
+  },
+  "silence": {
+    "G4": {
+      "work": {
+        "cold": 0,
+        "ticks": 0,
+        "forced_frames": 0,
+        "duty": 0.0,
+        "fft": 0
+      },
+      "mac": 0,
+      "peak_error": 0,
+      "wakes": [],
+      "parallel": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 0,
+        "max": 0,
+        "p95": 0,
+        "hits": 0,
+        "ideal_hits": 0
+      },
+      "serial": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 0,
+        "max": 0,
+        "p95": 0,
+        "hits": 0,
+        "ideal_hits": 0
+      }
+    },
+    "G4b_fixed": {
+      "work": {
+        "cold": 0,
+        "ticks": 0,
+        "forced_frames": 0,
+        "duty": 0.0,
+        "fft": 0
+      },
+      "mac": 0,
+      "peak_error": 0,
+      "wakes": [],
+      "parallel": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 0,
+        "max": 0,
+        "p95": 0,
+        "hits": 0,
+        "ideal_hits": 0
+      },
+      "serial": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 0,
+        "max": 0,
+        "p95": 0,
+        "hits": 0,
+        "ideal_hits": 0
+      }
+    }
+  },
+  "W0": {
+    "G4": {
+      "work": {
+        "cold": 1,
+        "ticks": 5,
+        "forced_frames": 0,
+        "duty": 0.02666666666666667,
+        "fft": 95
+      },
+      "mac": 2656512,
+      "peak_error": 2.86102294921875e-06,
+      "wakes": [],
+      "parallel": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 1,
+        "max": 1747557,
+        "p95": 1563359.7999999998,
+        "hits": 0,
+        "ideal_hits": 0
+      },
+      "serial": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 2,
+        "max": 2550390,
+        "p95": 2385461.4,
+        "hits": 0,
+        "ideal_hits": 0
+      }
+    },
+    "G4b_fixed": {
+      "work": {
+        "cold": 1,
+        "ticks": 5,
+        "forced_frames": 0,
+        "duty": 0.02666666666666667,
+        "fft": 95
+      },
+      "mac": 2656512,
+      "peak_error": 2.86102294921875e-06,
+      "wakes": [],
+      "parallel": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 1,
+        "max": 1747557,
+        "p95": 1563359.7999999998,
+        "hits": 0,
+        "ideal_hits": 0
+      },
+      "serial": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 2,
+        "max": 2550390,
+        "p95": 2385461.4,
+        "hits": 0,
+        "ideal_hits": 0
+      }
+    }
+  },
+  "W3": {
+    "G4": {
+      "work": {
+        "cold": 27,
+        "ticks": 377,
+        "forced_frames": 0,
+        "duty": 0.8202666666666667,
+        "fft": 4501
+      },
+      "mac": 144209664,
+      "peak_error": 6.67572021484375e-06,
+      "wakes": [],
+      "parallel": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 27,
+        "max": 1747557,
+        "p95": 1747557.0,
+        "hits": 0,
+        "ideal_hits": 0
+      },
+      "serial": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 54,
+        "max": 2550390,
+        "p95": 2550390.0,
+        "hits": 0,
+        "ideal_hits": 0
+      }
+    },
+    "G4b_fixed": {
+      "work": {
+        "cold": 26,
+        "ticks": 378,
+        "forced_frames": 0,
+        "duty": 0.8242666666666667,
+        "fft": 4454
+      },
+      "mac": 143350272,
+      "peak_error": 6.67572021484375e-06,
+      "wakes": [],
+      "parallel": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 26,
+        "max": 1747557,
+        "p95": 1747557.0,
+        "hits": 0,
+        "ideal_hits": 0
+      },
+      "serial": {
+        "interrupts": [],
+        "drops": 0,
+        "late": 52,
+        "max": 2550390,
+        "p95": 2550390.0,
+        "hits": 0,
+        "ideal_hits": 0
+      }
+    }
+  }
+}
