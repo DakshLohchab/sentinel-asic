@@ -1,0 +1,146 @@
+{
+  "go_bike_10": {
+    "opportunity": {
+      "G0": 100,
+      "G1": 100,
+      "G2": 100,
+      "G3": 100,
+      "G4": 100,
+      "G4b": 100,
+      "G4b_fixed": 100
+    },
+    "ledger": {
+      "pilot_views": 1,
+      "pilot_pre_samples": 0,
+      "pilot_pre_views": 0,
+      "pilot_post_samples": 0,
+      "pilot_post_views": 0
+    }
+  },
+  "go_bike_0": {
+    "opportunity": {
+      "G0": 97,
+      "G1": 74,
+      "G2": 74,
+      "G3": 74,
+      "G4": 74,
+      "G4b": 73,
+      "G4b_fixed": 73
+    },
+    "ledger": {
+      "pilot_views": 1,
+      "pilot_pre_samples": 0,
+      "pilot_pre_views": 0,
+      "pilot_post_samples": 0,
+      "pilot_post_views": 0
+    }
+  },
+  "go_W0_10": {
+    "opportunity": {
+      "G0": 100,
+      "G1": 100,
+      "G2": 100,
+      "G3": 100,
+      "G4": 100,
+      "G4b": 100,
+      "G4b_fixed": 100
+    },
+    "ledger": {
+      "pilot_views": 1,
+      "pilot_pre_samples": 0,
+      "pilot_pre_views": 0,
+      "pilot_post_samples": 0,
+      "pilot_post_views": 0
+    }
+  },
+  "go_W0_0": {
+    "opportunity": {
+      "G0": 100,
+      "G1": 73,
+      "G2": 73,
+      "G3": 73,
+      "G4": 88,
+      "G4b": 88,
+      "G4b_fixed": 88
+    },
+    "ledger": {
+      "pilot_views": 1,
+      "pilot_pre_samples": 0,
+      "pilot_pre_views": 0,
+      "pilot_post_samples": 0,
+      "pilot_post_views": 0
+    }
+  },
+  "marvin_bike_10": {
+    "opportunity": {
+      "G0": 100,
+      "G1": 100,
+      "G2": 100,
+      "G3": 100,
+      "G4": 99,
+      "G4b": 99,
+      "G4b_fixed": 99
+    },
+    "ledger": {
+      "pilot_views": 1,
+      "pilot_pre_samples": 0,
+      "pilot_pre_views": 0,
+      "pilot_post_samples": 0,
+      "pilot_post_views": 0
+    }
+  },
+  "marvin_bike_0": {
+    "opportunity": {
+      "G0": 99,
+      "G1": 88,
+      "G2": 88,
+      "G3": 88,
+      "G4": 83,
+      "G4b": 85,
+      "G4b_fixed": 85
+    },
+    "ledger": {
+      "pilot_views": 1,
+      "pilot_pre_samples": 0,
+      "pilot_pre_views": 0,
+      "pilot_post_samples": 0,
+      "pilot_post_views": 0
+    }
+  },
+  "marvin_W0_10": {
+    "opportunity": {
+      "G0": 100,
+      "G1": 100,
+      "G2": 100,
+      "G3": 100,
+      "G4": 99,
+      "G4b": 99,
+      "G4b_fixed": 99
+    },
+    "ledger": {
+      "pilot_views": 1,
+      "pilot_pre_samples": 0,
+      "pilot_pre_views": 0,
+      "pilot_post_samples": 0,
+      "pilot_post_views": 0
+    }
+  },
+  "marvin_W0_0": {
+    "opportunity": {
+      "G0": 100,
+      "G1": 85,
+      "G2": 85,
+      "G3": 85,
+      "G4": 94,
+      "G4b": 94,
+      "G4b_fixed": 94
+    },
+    "ledger": {
+      "pilot_views": 1,
+      "pilot_pre_samples": 0,
+      "pilot_pre_views": 0,
+      "pilot_post_samples": 0,
+      "pilot_post_views": 0
+    }
+  }
+}

@@ -207,7 +207,7 @@ def noise_chunks(parts, bank, name, minutes):
         for k in range(minutes):
             idx = np.arange(k * 960000, (k + 1) * 960000)
             yield (
-                sum(np.take(x, idx, mode="wrap") for x in tapes) * (0.012 / np.sqrt(2))
+                sum(x[idx % len(x)] for x in tapes) * (0.012 / np.sqrt(2))
             ).astype("f")
     else:
         v = bank[name]
@@ -215,7 +215,7 @@ def noise_chunks(parts, bank, name, minutes):
             if len(v) == 960000:
                 yield v
             else:
-                yield np.take(v, np.arange(k * 960000, (k + 1) * 960000), mode="wrap")
+                yield v[np.arange(k * 960000, (k + 1) * 960000) % len(v)]
 
 
 def pilot(parts, bank):
@@ -370,3 +370,18 @@ def probes():
 
 def sources_for_probe(part, word):
     return next(p for p in sum(part.words, []) if p.startswith(word + "/"))
+
+def reproduce():
+    data=corpus(WORK)
+    bank=tapes(data)
+    output={}
+    for k in ['recorded_pink','dishes','pink','white','tone']:
+        x=next(noise_chunks(data,bank,k,1))
+        f=features([x])
+        output[k]={n:summarize(f,n)['duty'] for n in ARMS}
+    for k,x in data['test'].noise.items():
+        x=x[:960000]
+        f=features([x*(.012/rms(x))])
+        output['isolated_'+k]={n:summarize(f,n)['duty'] for n in ARMS}
+    print(output)
+    save(OUT/'excerpts.json',output)
