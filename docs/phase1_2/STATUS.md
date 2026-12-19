@@ -59,3 +59,13 @@
 23:03:46 seed 7320 completed once. Continuous and gated 71/47/11/1/0, new W3 two wakes and other profiles zero. Original benchmark 215/1,650 and three wakes in ten hours. Both fail. Seed 7321 started.
 
 23:35:00 seed 7321 epoch 28. Separate calibration-only simulated PTQ completed using the fixed primary model, training scales and no confirmation observations. Primary PTQ 40/30/21 at the shared and retuned cutoffs. Max FA/h 0.2. No second QAT. Five new offline checks passed with the first two archives.
+
+23:46:21 seed 7321 completed fit and dev checks. 2026-12-19 00:02:16 UTC single high 6, low −4, 256 ms locked. Calibration 45/24/16 of 181, worst FA/h 0.6. Third exclusive confirmation attempt started, one per seed.
+
+00:15:08 UTC reconnect after session interruption. The original process was a zombie (PID 1400, wait status 9, no cgroup OOM). It left an exclusive attempt.json for 7321 but no confirmed.json, no partial metrics or scores, no exception in stdout. Invalidate the incomplete execution only. Preserve its entire directory as data/p12-v12/seed_7321-interrupted and archive interrupted-attempt.json. Start a replacement from identical locked inputs, including the same checkpoint and calibration curve. No data-dependent changes or outcome selection. 7319 and 7320 must be reused. Recovery command .venv/bin/python -u scripts/run_phase1_2.py --stage campaign --output data/p12-v12.
+
+00:17:02 UTC runner confirmed reuse of both completed seeds. Nine restored inputs byte-identical to interrupted directory, both attempt markers bind lock 2276925d995810cdaa90a7a36e3903a4667d097d2b9ec7539696ac699a82760e. Replacement confirmation in progress.
+
+01:47:28 UTC 19 December 2026 seed 7321 complete. Recovery runner elapsed 5,518.10 s, original campaign start 17:21:26 UTC 18 December to final artifact 8 h 26 min 2 s including interruption. 7321 continuous and gated 69/48/18/0/0, zero emitted wakes per ten hours in each new negative profile, 211/1,650 and one false wake on legacy. Results/lock hashes are in results/phase1_2/v2/campaign.json. All three seeds fail both contracts. No unfinished training or scoring jobs.
+
+01:49:41 UTC end of verification. 88 passed in 24.29 s, zero failures, skips or blocked tests. scripts/verify_v2.py verified all three archives, and cmp found byte-identical regenerated performance.png and profiles.csv. sha256sum -c results/phase1_2/base.sha256 --quiet succeeded on all 269 historical files. The network-enabled study including verification took 8 h 29 min 10 s from the 17:20:31 access check. No Phase 2 work. Raw speech, partial-run directory, optimizer states, caches, environment and console logs remain outside Git. Conference schedule recheck blocked by HTTP 403.

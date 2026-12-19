@@ -63,3 +63,16 @@ def test_auxiliary_labels_skip_background_overlap_and_truncation():
     tag.names = [[], ["go/a"], ["go/b", "off/d"], ["off/e"]]
     tag.cuts = [0, 0, 0, 0]
     assert tag.labels({"go": 1, "off": 2}).tolist() == [-100, 1, -100, -100]
+
+
+def test_all_registered_seeds_and_interruption_are_accounted_for():
+    import yaml
+
+    cfg = yaml.safe_load(Path("configs/phase1_2.yaml").read_text())
+    assert set(CAMPAIGN["seeds"]) == set(map(str, cfg["seeds"]))
+    assert CAMPAIGN["primary"] == cfg["seeds"][0]
+    last = ROOT / "7321"
+    first = json.loads((last / "interrupted-attempt.json").read_text())
+    replacement = json.loads((last / "attempt.json").read_text())
+    assert first["lock"] == replacement["lock"] == CAMPAIGN["seeds"]["7321"]["lock"]
+    assert first["started"] < replacement["started"]

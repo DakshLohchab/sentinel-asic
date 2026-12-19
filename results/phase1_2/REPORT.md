@@ -4,7 +4,7 @@
 
 **Stop at Phase 1.2. The listener stays quiet by missing most commands.** At a fixed setting selected on calibration audio, the primary CNN detected **71 of 330 clean GO commands (21.5%)** and **17 of 330 at 10 dB (5.2%)**. Each primary condition required at least 314 hits. Continuous and gated FP32 emitted identical wake timestamps on every new profile, including the GO-removed twins. The gate stayed awake through nearly all noisy input.
 
-**Keep the continuous clock and the verified cache as software references. Retire this recognizer and gate combination as a deployment candidate.** No evidence supports spending a hardware budget on this operating point. The next decision is whether to authorize another software study of low-rate word discrimination with fresh speakers and real room recordings. Any redesign informed by these results needs a new independent holdout.
+**Keep the continuous clock and the verified cache as software references. Retire this recognizer and gate combination as a deployment candidate.** No evidence supports spending a hardware budget on this operating point. All three seeds failed. The next decision is whether to authorize another software study of low-rate word discrimination with fresh speakers and real room recordings. Any redesign informed by these results needs a new independent holdout.
 
 |Primary seed 7319|Verdict|Evidence|
 |---|---|---|
@@ -27,7 +27,19 @@ The branch preserves the [training history](v2/7319/history.json), [checkpoint](
 
 Training used all 81,737 broad negative paths. Selection on development retained epoch 50. Calibration then tried 77 policies with ten hours each of silence, noise, sparse, burst and dense negatives. The feasible leader used **single log odds ≥6**, release below −2 and 256 ms refractory. Calibration hits were 43/181, 32/181 and 23/181 with at most 0.2 wakes/h. Even the most permissive result by minimum primary recall gave only 135/181 in its weakest condition and up to 355.2 wakes/h. No final labels were used to make that choice.
 
-### Locked commands
+### Replications
+
+All three seeds failed both contracts. The [campaign manifest](v2/campaign.json) identifies the frozen policies and evidence hashes. The arms produced identical wake lists within each seed on all 15 new streams. Replications repeat the same recordings and cannot multiply the statistical exposure. Each condition has 330 commands. Negative entries are counts per ten hours **in each profile**, in the order silence, W0, W1, W2, W3.
+
+|Seed|Selected epoch|Clean|20 dB|10 dB|0 dB|−5 dB|Negative counts|Legacy hits / 1,650|Legacy wakes / 10 h|
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|
+|[7319 primary](v2/7319/lock.json)|50|71|36|17|1|0|0, 0, 1, 1, 1|222|4|
+|[7320](v2/7320/lock.json)|48|71|47|11|1|0|0, 0, 0, 0, 2|215|3|
+|[7321](v2/7321/lock.json)|48|69|48|18|0|0|0, 0, 0, 0, 0|211|1|
+
+The two replications selected release below −4. All seeds selected high 6 and 256 ms refractory. The session interrupted seed 7321 during confirmation. Its [first attempt](v2/7321/interrupted-attempt.json) produced no scored artifact. The replacement used the identical nine input files and [same lock](v2/7321/attempt.json), with no retraining, recalibration or inspection of partial results. The runner reused both completed seeds. There is one completed evaluation per seed.
+
+### Locked commands for the primary seed
 
 The timestamp window runs from estimated word end through +512 ms. The arms agree event by event. Intervals resample 124 GO speakers 2,000 times, keeping each speaker’s repeated conditions together. The paired differences and their resampled intervals are zero on this set. Zero observed hits cannot rule out rare successes.
 
@@ -218,7 +230,7 @@ PyTorch 2.8.0+cpu fake quantization rounds folded kernels per output channel and
 
 The [reproduction guide](../../docs/phase1_2/REPRODUCE.md) describes what ran. The original offline run passed 70 tests with one official manifest skip. No failed tests remain. The synthetic sampler covered all 60 broad sources, with exact epoch-boundary resume. [Lab log](../../docs/phase1_2/STATUS.md) records failures and protocol changes.
 
-At the end of the offline study all three real seeds were incomplete. No new official waveform duplicate or boundary audit, real matched training comparisons, mining review, ten-hour calibration or locked result was possible. The continuation below adds replication and matched controls. Inverse sampling, auxiliary correction and conditional QAT remain open. Training uses randomized endpoint crops and separated context plus rolling negative mining. Full ambiguous repeated-command training, mask damage audit, real speaker and word tails, recording-aware negative intervals, calibrated gated retuning, real timing waterfall and deployment memory peaks remain open. No independent real-world evidence or silicon claim. Stop at Phase 1.2.
+The earlier study could only exercise the pipeline on generated inputs. The V2 campaign supersedes those preliminary verdicts. The limited training context does not cover all ambiguous repeated commands. Mask damage and mined-label quality were not audited by human listeners. No separate gated cutoff was promoted or tested on confirmation. These are limits on interpretation. The locked results stand without a redesign.
 
 ## Continuation · offline execution check
 
@@ -230,4 +242,4 @@ The [three-seed run](rehearsal/campaign.json) exercised a single cutoff on 7319 
 
 The campaign now checks each required negative exposure, both recognition contracts separately, absolute per-condition gating loss and the one-sided upper bounds. Synthetic records cannot qualify. No thresholds were selected from a real confirmation stream.
 
-The offline suite passed 80 tests with one skipped manifest test. With the real manifest, all 81 passed.
+The offline suite passed 80 tests with one skipped manifest test. The real manifest enabled that test. The final suite also checks recovered weights, lock integrity, matching, delayed timestamps, seed coverage and the interrupted attempt. See the [verification record](../../docs/phase1_2/STATUS.md).

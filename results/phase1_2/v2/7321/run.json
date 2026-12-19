@@ -1,0 +1,85 @@
+{
+  "key": "9ec2e618d3864841fcf46f530e702e40102fe0d82cced60667b0bdfc41dd881f",
+  "source": "1ea6b2b6ade1231915c8903f18d0971a47cd5aec0f50c04ada8c490070b76904",
+  "config": {
+    "version": 1,
+    "splits": "53f19b762ce2fd84eba66c2d08a153bf82a8dc2b90dacc549a36a145428b6231",
+    "seeds": [
+      7321,
+      7319,
+      7320
+    ],
+    "conditions": [
+      "clean",
+      "20",
+      "10",
+      "0",
+      "-5"
+    ],
+    "profiles": [
+      "silence",
+      "W0",
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "hours": 10,
+    "frame": [
+      512,
+      256
+    ],
+    "history": 16384,
+    "tick": 2048,
+    "window": [
+      0,
+      8192
+    ],
+    "min_recall": 0.95,
+    "max_fah": 1,
+    "gate_loss_pp": 1,
+    "spectral_goal": 0.3,
+    "gate": [
+      80,
+      32
+    ],
+    "refractory_ticks": [
+      2,
+      3,
+      10
+    ],
+    "low": [
+      -4,
+      -2
+    ],
+    "medium": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "high": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12
+    ],
+    "epochs": 50,
+    "batch": 100,
+    "updates": 100,
+    "lr": 0.003,
+    "decay": 0.0001,
+    "floor": 3e-05,
+    "warmup": 4,
+    "mining": [
+      5,
+      20
+    ],
+    "atol": 0.0001
+  }
+}
