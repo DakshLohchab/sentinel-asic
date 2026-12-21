@@ -1,0 +1,176 @@
+{
+  "clean": {
+    "max_error": 0.0,
+    "continuous": {
+      "counts": {
+        "word_miss": 15,
+        "hit": 75,
+        "both_missed": 3,
+        "vote": 3,
+        "suppressed": 7
+      },
+      "wakes": 80
+    },
+    "G4b_fixed": {
+      "counts": {
+        "word_miss": 15,
+        "hit": 75,
+        "both_missed": 3,
+        "vote": 3,
+        "suppressed": 7
+      },
+      "wakes": 80
+    }
+  },
+  "20": {
+    "max_error": 0.0,
+    "continuous": {
+      "counts": {
+        "word_miss": 14,
+        "hit": 72,
+        "suppressed": 7,
+        "both_missed": 2,
+        "vote": 7,
+        "timing_desync": 1
+      },
+      "wakes": 76
+    },
+    "G4b_fixed": {
+      "counts": {
+        "word_miss": 14,
+        "hit": 72,
+        "suppressed": 7,
+        "both_missed": 2,
+        "vote": 7,
+        "timing_desync": 1
+      },
+      "wakes": 76
+    }
+  },
+  "10": {
+    "max_error": 0.0,
+    "continuous": {
+      "counts": {
+        "word_miss": 15,
+        "hit": 72,
+        "suppressed": 3,
+        "both_missed": 2,
+        "vote": 11
+      },
+      "wakes": 72
+    },
+    "G4b_fixed": {
+      "counts": {
+        "word_miss": 15,
+        "hit": 72,
+        "suppressed": 3,
+        "no_opportunity": 1,
+        "vote": 11,
+        "both_missed": 1
+      },
+      "wakes": 72
+    }
+  },
+  "0": {
+    "max_error": 0.0,
+    "continuous": {
+      "counts": {
+        "word_miss": 28,
+        "vote": 14,
+        "hit": 56,
+        "both_missed": 2,
+        "suppressed": 2,
+        "timing_desync": 1
+      },
+      "wakes": 56
+    },
+    "G4b_fixed": {
+      "counts": {
+        "no_opportunity": 15,
+        "vote": 10,
+        "hit": 52,
+        "word_miss": 22,
+        "suppressed": 2,
+        "both_missed": 1,
+        "timing_desync": 1
+      },
+      "wakes": 52
+    }
+  },
+  "-5": {
+    "max_error": 0.0,
+    "continuous": {
+      "counts": {
+        "word_miss": 55,
+        "hit": 38,
+        "vote": 6,
+        "both_missed": 4
+      },
+      "wakes": 38
+    },
+    "G4b_fixed": {
+      "counts": {
+        "no_opportunity": 93,
+        "hit": 3,
+        "word_miss": 6,
+        "both_missed": 1
+      },
+      "wakes": 3
+    }
+  },
+  "silence": {
+    "max_error": 0.0,
+    "continuous": {
+      "counts": {},
+      "wakes": 0
+    },
+    "G4b_fixed": {
+      "counts": {},
+      "wakes": 0
+    }
+  },
+  "W0": {
+    "max_error": 0.0,
+    "continuous": {
+      "counts": {},
+      "wakes": 0
+    },
+    "G4b_fixed": {
+      "counts": {},
+      "wakes": 0
+    }
+  },
+  "W1": {
+    "max_error": 0.0,
+    "continuous": {
+      "counts": {},
+      "wakes": 0
+    },
+    "G4b_fixed": {
+      "counts": {},
+      "wakes": 0
+    }
+  },
+  "W2": {
+    "max_error": 0.0,
+    "continuous": {
+      "counts": {},
+      "wakes": 1
+    },
+    "G4b_fixed": {
+      "counts": {},
+      "wakes": 0
+    }
+  },
+  "W3": {
+    "max_error": 0.0,
+    "continuous": {
+      "counts": {},
+      "wakes": 0
+    },
+    "G4b_fixed": {
+      "counts": {},
+      "wakes": 0
+    }
+  }
+}

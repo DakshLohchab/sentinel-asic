@@ -1,0 +1,7 @@
+# Phase 1.4 activity log · 21 Dec 2026 UTC
+
+10:10–10:12. Verified clean 2f7ded69d34999c3e9a320762db524c68c776cd1 locally and on origin. Confirmed 1.3 decision digests. No AGENTS.md found. Created codex/sentinel-phase-1-4 with SHA-256 manifest of all 530 inherited files. Two CPUs, 8 GiB, 1.6 GiB free, Python 3.11.18, Torch 2.8.0+cpu, no CUDA. Only short tests and inference allowed here. Kaggle website and API denied by restricted proxy (403), domain request not approved. Browser initialization failed twice with a sandbox error. No authenticated access, no GPU session, quota unknown. Resume with the Kaggle preflight once access is available.
+
+10:12–10:15. Replayed the historical 61/58/60 and 75/72/72 outcomes. Visibility 91/103 at 48 frames, 103/103 at 56. Re-ran archived heads separately, matching the archived minimum and wakes. Model construction returned 34,832 parameters and expected five-layer sparse counts. Frozen protocol in place before new training. Next run short tests and verify the full historical gate replay.
+
+10:17. Network permission applied, Kaggle website HTTP 200 and API reachable. Official Kaggle CLI 2.2.5 required authentication. The shared browser and CLI login launcher both failed to initialize. Asked for a private credential binding. No token received in chat. Verified 7,122 golden samples and full ten-hour G4b schedules against all archived fields. Mixed duty 28.61956%, pink/white/tone 0.00440%, tap 0.00436%, silence 0. Two new tests passed. Next verify training sampler and interruption handling.
