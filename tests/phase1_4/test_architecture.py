@@ -47,3 +47,30 @@ def test_architecture():
     y = net.pair(f)
     f[:, :, 56:] += 20
     torch.testing.assert_close(net.pair(f)[:, 0], y[:, 0], atol=1e-4, rtol=0)
+
+
+def test_deadlines():
+    from sentinel.p14.timing import jobs, latency, rescore
+
+    n = Residual()
+    costs = [jobs(n, c) for c in [True, False]]
+    assert [j["mac"] for j in costs] == [353056, 86976]
+    assert [j["frames"] for j in costs] == [56, 8]
+    for parallel in (True, False):
+        delays = [latency(j, parallel) for j in costs]
+        r = rescore(
+            [16384 + 2048 * i for i in range(50)], [True] * 50, [16384], [16384], delays
+        )
+        assert r["late"] == r["drops"] == 0 and r["interrupts"][0] > 16384
+
+
+def test_stream():
+    from sentinel.p14.stream import parity
+    import numpy as np
+
+    torch.manual_seed(7319)
+    x = np.zeros(160000, "f")
+    for k in [0, 100000]:
+        x[k : k + 10000] = np.random.default_rng(k).normal(0, 0.05, 10000)
+    r = parity(Residual().eval(), Front(), x, dict(high=-20, low=-30))
+    assert r["cold"] >= 2 and len(r["wakes"]) >= 1

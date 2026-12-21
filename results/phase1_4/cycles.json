@@ -1,0 +1,442 @@
+{
+  "word": {
+    "costs": [
+      {
+        "frames": 56,
+        "counts": [
+          53,
+          25,
+          11,
+          7,
+          2
+        ],
+        "mac": 353056,
+        "layer_mac": [
+          135680,
+          56000,
+          48400,
+          44240,
+          28416
+        ],
+        "skip": 3296,
+        "jobs": [
+          0,
+          0,
+          0,
+          2560,
+          2560,
+          2560,
+          2560,
+          4864,
+          2560,
+          4864,
+          2560,
+          4864,
+          2560,
+          4864,
+          2560,
+          9344,
+          2560,
+          4864,
+          2560,
+          9344,
+          2560,
+          4864,
+          2560,
+          9344,
+          2560,
+          4864,
+          2560,
+          9344,
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          48800,
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          53264
+        ],
+        "live_values": 15712
+      },
+      {
+        "frames": 8,
+        "counts": [
+          8,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mac": 86976,
+        "layer_mac": [
+          20480,
+          8960,
+          8800,
+          12640,
+          14208
+        ],
+        "skip": 704,
+        "jobs": [
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          53264
+        ],
+        "live_values": 15712
+      }
+    ],
+    "serial": {
+      "cycles": [
+        1174919,
+        209082
+      ],
+      "steady": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 1174919,
+        "p95": 209082.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "bursts": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 1174919,
+        "p95": 1174919.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "isolated": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 1174919,
+        "p95": 1174919.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "restart": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 1174919,
+        "p95": 1174919.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      }
+    },
+    "parallel": {
+      "cycles": [
+        612868,
+        134118
+      ],
+      "steady": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 612868,
+        "p95": 134118.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "bursts": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 612868,
+        "p95": 612868.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "isolated": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 612868,
+        "p95": 612868.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "restart": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 612868,
+        "p95": 612868.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      }
+    }
+  },
+  "two": {
+    "costs": [
+      {
+        "frames": 56,
+        "counts": [
+          53,
+          25,
+          11,
+          7,
+          2
+        ],
+        "mac": 353152,
+        "layer_mac": [
+          135680,
+          56000,
+          48400,
+          44240,
+          28416
+        ],
+        "skip": 3296,
+        "jobs": [
+          0,
+          0,
+          0,
+          2560,
+          2560,
+          2560,
+          2560,
+          4864,
+          2560,
+          4864,
+          2560,
+          4864,
+          2560,
+          4864,
+          2560,
+          9344,
+          2560,
+          4864,
+          2560,
+          9344,
+          2560,
+          4864,
+          2560,
+          9344,
+          2560,
+          4864,
+          2560,
+          9344,
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          48800,
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          53363
+        ],
+        "live_values": 15712
+      },
+      {
+        "frames": 8,
+        "counts": [
+          8,
+          4,
+          2,
+          2,
+          1
+        ],
+        "mac": 87072,
+        "layer_mac": [
+          20480,
+          8960,
+          8800,
+          12640,
+          14208
+        ],
+        "skip": 704,
+        "jobs": [
+          2560,
+          4864,
+          2560,
+          15744,
+          2560,
+          4864,
+          2560,
+          53363
+        ],
+        "live_values": 15712
+      }
+    ],
+    "serial": {
+      "cycles": [
+        1175034,
+        209197
+      ],
+      "steady": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 1175034,
+        "p95": 209197.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "bursts": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 1175034,
+        "p95": 1175034.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "isolated": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 1175034,
+        "p95": 1175034.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "restart": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 1175034,
+        "p95": 1175034.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      }
+    },
+    "parallel": {
+      "cycles": [
+        612983,
+        134234
+      ],
+      "steady": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 612983,
+        "p95": 134234.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "bursts": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 612983,
+        "p95": 612983.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "isolated": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 612983,
+        "p95": 612983.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      },
+      "restart": {
+        "drops": 0,
+        "late": 0,
+        "peak_depth": 1,
+        "backlog": 0,
+        "max": 612983,
+        "p95": 612983.0,
+        "interrupts": [],
+        "hits": 0,
+        "old_hits": 0,
+        "lost": []
+      }
+    }
+  }
+}
