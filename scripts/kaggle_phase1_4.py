@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def bundle(stage, owner, dest, source=None):
-    assert stage in ("check", "fit", "continue", "precision")
+    assert stage in ("check", "fit", "continue", "precision", "data")
     files = [
         "sentinel/" + n + ".py"
         for n in [
@@ -91,6 +91,20 @@ for path,body in json.loads(gzip.decompress(base64.b64decode(PAYLOAD))).items():
             + repr(stage)
             + ")"
         )
+    if stage == "data":
+        startup = "\n".join(
+            line
+            for line in startup.splitlines()
+            if not line.startswith(("assert torch.cuda", "print('CUDA verified"))
+        )
+        command = """from sentinel.p14.mount import prepare_input
+prepare_input()
+from sentinel.p14.core import parts,digest,WORK
+from sentinel.p14.train import signature
+roles=parts()
+result=dict(splits=digest(WORK/'partitions.json'),roles=sorted(roles),source=signature())
+Path('/kaggle/working/mounted.json').write_text(json.dumps(result))
+print('Verified sources and partitions',result['splits'],flush=True)"""
     cells = [
         dict(
             cell_type="code",
@@ -112,10 +126,19 @@ for path,body in json.loads(gzip.decompress(base64.b64decode(PAYLOAD))).items():
         kernel_type="notebook",
         is_private=True,
         enable_gpu=True,
+        machine_shape="NvidiaTeslaT4",
+        docker_image_pinning_type="latest",
         enable_internet=False,
         dataset_sources=["sylkaladin/speech-commands-v2"],
         kernel_sources=[source] if source else [],
     )
+    if stage == "data":
+        meta.update(
+            id=owner + "/sentinel-14-check-7319",
+            title="Sentinel 14 Check 7319",
+            enable_gpu=False,
+        )
+        meta.pop("machine_shape")
     dest.mkdir(exist_ok=True, parents=True)
     (dest / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
     (dest / "campaign.ipynb").write_text(
@@ -123,9 +146,17 @@ for path,body in json.loads(gzip.decompress(base64.b64decode(PAYLOAD))).items():
             dict(
                 cells=cells,
                 metadata=dict(
+                    accelerator="GPU" if stage != "data" else "none",
+                    kaggle=dict(
+                        isGpuEnabled=stage != "data",
+                        isInternetEnabled=False,
+                        accelerator="gpu" if stage != "data" else "none",
+                        language="python",
+                        sourceType="notebook",
+                    ),
                     kernelspec=dict(
                         display_name="Python 3", language="python", name="python3"
-                    )
+                    ),
                 ),
                 nbformat=4,
                 nbformat_minor=4,

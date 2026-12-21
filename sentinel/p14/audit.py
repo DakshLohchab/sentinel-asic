@@ -241,3 +241,42 @@ def heads():
         report[c] = result
         print(c, result, flush=True)
         save(OUT / "heads.json", report)
+
+
+def historical_fragments():
+    from .fragments import cases
+    from .stream import rollout
+    from sentinel.p13.model import load
+    from sentinel.p13.data import encode
+    from sentinel.p13.evaluate import scores
+    from sentinel.p13.score import decode
+    from collections import Counter
+
+    net, front = load("corrected")
+    part = parts()["dev"]
+    policy = json.loads((OLD / "corrected_marvin/choice.json").read_text())["policy"]
+    out = {}
+    for word in ["marvin", "go"]:
+        ledger = Counter()
+        groups = {}
+        for p, c, k, x, g, meta in cases(part, word):
+            audio = encode(x, ledger, c + "_" + k, g)
+            groups.setdefault((c, k), []).append((p, audio, meta))
+        report = {}
+        for (context, kind), items in groups.items():
+            z = scores((x for _, x, _ in items), net, front, TARGET)
+            wakes = decode(z, policy).wakes
+            if word == "marvin" and context == "legacy":
+                assert (
+                    wakes
+                    == json.loads(
+                        (OLD / "corrected_marvin/fragments.json").read_text()
+                    )["wakes"]
+                )
+            ids = sorted({t // 48000 for t in wakes})
+            report[context + "_" + kind] = dict(
+                n=len(items), wakes=wakes, triggered=ids, paths=[p for p, x, m in items]
+            )
+            print(word, context, kind, len(wakes), len(ids), flush=True)
+        out[word] = dict(trials=report, ledger=ledger)
+    save(OUT / "legacy_cuts.json", out)

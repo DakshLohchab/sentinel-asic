@@ -1,0 +1,30 @@
+{
+  "regqfc/sentinel-14-check-7319/2": {
+    "status": "ERROR",
+    "device_diagnostic": [
+      "AssertionError: GPU required"
+    ]
+  },
+  "regqfc/sentinel-14-check-7319/3": {
+    "status": "ERROR",
+    "device_diagnostic": [
+      "Torch 2.11.0+cpu cuda build None devices 0",
+      "/bin/sh: 1: nvidia-smi: not found",
+      "AssertionError: GPU required"
+    ]
+  },
+  "regqfc/sentinel-14-cuda-7319/1": {
+    "status": "ERROR",
+    "device_diagnostic": [
+      "2.11.0+cpu False 0 /bin/sh: 1: nvidia-smi: not found",
+      "AssertionError:"
+    ]
+  },
+  "regqfc/sentinel-14-cuda-7319/2": {
+    "status": "ERROR",
+    "device_diagnostic": [
+      "2.11.0+cpu False 0 /bin/sh: 1: nvidia-smi: not found",
+      "AssertionError:"
+    ]
+  }
+}

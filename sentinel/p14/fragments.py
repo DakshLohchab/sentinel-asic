@@ -150,6 +150,23 @@ def fragment_rates(records, p, gated, trace=False):
             rate=h / n,
             upper95=1.0 if h == n else float(beta.ppf(0.95, h + 1, n - h)),
         )
+    usable = [
+        r
+        for r in records
+        if r["kind"] == "cut"
+        and r["context"] != "legacy"
+        and r["meta"]["remaining"] > 0
+    ]
+    nonempty = {r["path"] for r in usable}
+    for k in ("aborted", "continued"):
+        n = len(nonempty)
+        h = sum(cohorts[k][name] for name in nonempty)
+        report[k + "_nonempty"] = dict(
+            sources=n,
+            triggered=h,
+            rate=h / n,
+            upper95=1.0 if h == n else float(beta.ppf(0.95, h + 1, n - h)),
+        )
     return report, rows
 
 
