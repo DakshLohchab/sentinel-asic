@@ -60,6 +60,8 @@ The recovery code checks the checkpoint digest, Python training signature, PyTor
 
 ## Verification scope
 
+- The [full seed-7319 CPU schedule check](../../results/phase1_7/recovery_schedule.json) ran from a newly initialized sampler through all 7,200 batches in one pass. Its 460,800 streams had 131,657 event labels. Minimum competitor tail was 12,288 samples. The largest SNR discrepancy was 0.129441 dB rounded up, below 0.25 dB. It verifies scene generation and labeling only.
+- All 156 CPU checks in the allowed suite passed, including 42 Phase 1.7 tests. The two legacy precision test modules were excluded. Run the full suite with the [original reproduction command](REPORT.md#reproduction-and-stop-point).
 - Replayed all 3,000 batches after the epoch 35 boundary in sequence on CPU using the reconstructed seed-7319 training sampler. Checked 192,000 streams and 54,857 event labels. Minimum competitor tail was 12,288 samples and maximum post-PCM SNR error was 0.034501 dB rounded up. The final random generator, speaker order and sampler index matched the expected sequence.
 - Ran forward and backward checks at both repaired batches on fresh CPU models. All 37 gradient tensors were finite in each case. Zero optimizer updates were made in those checks. The maximum absolute difference between sparse and dense logits on the affected streams was below 1.5e-8.
 - With synthetic checkpoint metadata and disposable CPU tensors, verified exact restoration of the next optimizer step, unchanged source files, missing-input and duplicate-run safeguards, and rejection of corrupted state. Synthetic development scores exercised all 678 rows, earlier-epoch selection and reload of a private candidate. Synthetic scores provide no recognition evidence.
