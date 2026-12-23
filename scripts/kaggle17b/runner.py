@@ -40,6 +40,9 @@ def find_v2():
 
 
 def archive_outputs(out_dir, work_root):
+    run_log = work_root / "run.log"
+    if run_log.is_file():
+        (out_dir / "run.log").write_bytes(run_log.read_bytes())
     # Small summary zip for fast API download inspection + full private archive with weights/scores.
     summary_zip = work_root / "summary_bundle.zip"
     full_zip = work_root / "private_full_bundle.zip"

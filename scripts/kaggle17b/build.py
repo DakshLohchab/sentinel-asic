@@ -128,7 +128,7 @@ def main():
     (out / nb_file).write_text(json.dumps(nb, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     meta = {
         "id": f"{args.owner}/{args.slug}",
-        "title": args.title or args.slug.replace("-", " ").title(),
+        "title": args.title or args.slug,
         "code_file": nb_file,
         "language": "python",
         "kernel_type": "notebook",

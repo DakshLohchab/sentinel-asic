@@ -80,5 +80,5 @@ train:
   bn_recal_batches: 80         # unpaired train-only BN recalibration before review (0 deploy cost)
   bn_recal_pure_silence_frac: 0.05
   eval_raw_too: false          # keep eval fast; compare raw vs EMA+BN-recal when desired
-  cache_wavs: true             # cache decoded train WAVs in host RAM (~2.7 GB) for speed
+  cache_wavs: true             # cache decoded float32 train WAVs in host RAM (~5.43 GB) for speed
   prefetch_batches: 0          # deterministic main-thread sampling; RAM cache eliminates disk I/O

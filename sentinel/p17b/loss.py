@@ -167,7 +167,7 @@ def objective(logits, aux, y, loss_cfg, batch=None):
         keep_es = y.early_shoulder.any(1)
         if keep_es.any():
             es_mask = t(y.early_shoulder[keep_es])
-            es_costs = F.softplus(logits[t(np.flatnonzero(keep_es))])
+            es_costs = _bce_neg(logits[t(np.flatnonzero(keep_es))], eps)
             early_loss = (es_costs * es_mask).sum() / es_mask.sum()
 
     # 7. Ambient / silence streams

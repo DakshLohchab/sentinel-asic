@@ -5,7 +5,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from sklearn.metrics import roc_auc_score
 
 from sentinel.download import digest
 from sentinel.p13.data import scene
@@ -27,11 +26,23 @@ from sentinel.p17.verify import parity
 def _safe_auc(pos, neg):
     if len(pos) == 0 or len(neg) == 0:
         return None
-    y = np.concatenate([np.ones(len(pos), np.int32), np.zeros(len(neg), np.int32)])
-    s = np.concatenate([pos, neg])
+    s = np.concatenate([pos, neg]).astype(np.float64)
     if not np.isfinite(s).all():
         return None
-    return float(roc_auc_score(y, s))
+    # Exact tie-aware Mann-Whitney U / ROC AUC without sklearn dependency.
+    order = np.argsort(s, kind="mergesort")
+    ranks = np.empty(len(s), dtype=np.float64)
+    i = 0
+    while i < len(s):
+        j = i + 1
+        while j < len(s) and s[order[j]] == s[order[i]]:
+            j += 1
+        ranks[order[i:j]] = 0.5 * (i + j - 1) + 1.0
+        i = j
+    n_pos = len(pos)
+    n_neg = len(neg)
+    pos_rank_sum = ranks[:n_pos].sum()
+    return float((pos_rank_sum - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg))
 
 
 def _pareto(curve, streams, probes):
@@ -224,14 +235,31 @@ def export_if_passed(decision, out, net_cls, front_cls, cfg, sig):
     target = eval_dir / f"{cfg.get('name', 'p17b')}_ep{ep:02d}_fp32.pt"
     torch.save(export, target)
     target.with_suffix(".sha256").write_text(digest(target))
-    # Reload check
+    # Reload check + finite weights + logit parity verification
     reloaded = torch.load(target, map_location="cpu", weights_only=True)
+    m_orig = net_cls()
+    m_orig.load_state_dict(export["net"])
+    m_orig.eval()
     m = net_cls()
     m.load_state_dict(reloaded["net"])
     m.eval()
     f = front_cls()
     f.load_state_dict(reloaded["front"])
-    return {"file": target.name, "sha256": digest(target), "epoch": ep, "cutoff": decision["cutoff"]}
+    for k, v in reloaded["net"].items():
+        if v.is_floating_point() and not torch.isfinite(v).all():
+            raise ValueError(f"Nonfinite exported weight: {k}")
+    probe = torch.zeros(1, 1, 184, 32)
+    with torch.inference_mode():
+        diff = float((m_orig(probe) - m(probe)).abs().max().item())
+    if diff != 0.0:
+        raise ValueError(f"Reloaded export logit mismatch: {diff}")
+    return {
+        "file": target.name,
+        "sha256": digest(target),
+        "epoch": ep,
+        "cutoff": decision["cutoff"],
+        "reload_max_diff": diff,
+    }
 
 
 __all__ = ["export_if_passed", "review_p17b", "select"]

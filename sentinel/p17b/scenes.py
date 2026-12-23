@@ -206,12 +206,13 @@ class DrawB:
         try:
             return check_snr(regions, snr, scale)
         except ValueError:
-            # Extremely rare cancellation/quiet-tail case on -5 dB or relaxed cuts.
             peak = max(abs(part).max() for pair in regions for part in pair)
             if peak * scale > 1.0:
                 s2 = float(0.98 / peak)
-                return check_snr(regions, snr, s2)
-            # Re-measure once with slightly lower ceiling for headroom.
+                try:
+                    return check_snr(regions, snr, s2)
+                except ValueError:
+                    scale = s2
             s2 = min(scale, 0.90)
             return s2, tuple(
                 float(20 * np.log10(max(1e-10, rms(s * s2)) / max(1e-10, rms(n * s2))))
