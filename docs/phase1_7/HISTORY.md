@@ -1,0 +1,12 @@
+# What changed after 7a71d2e
+
+The original ZIP, notebooks including outputs, checkpoint bytes and evidence live outside Git. This is a source comparison. The historical outputs are observations from the handoff, not new runs.
+
+| Source | Architecture and optimization | Evidence and selection |
+|---|---|---|
+| Repository p14 | 8/20/40/64/96 residual separable CNN, 34,832 parameters including 36 classes. Two 96-D embeddings averaged before class margin. Absolute-index sparse cache, PCM ring, G4b, training draws of individual windows. YAML 70 × 80. | Preserved the p13 control, matched cuts, shifted windows and resource estimates. STATUS reports no new fitted checkpoint. Main alone omits these changes. |
+| Historical 1.5d | Parallel WAV bank, 80 × 120, 256 examples, peak .003, decay .0003, dropout .10, light spectral masking. CE + weighted MARVIN margin BCE, top 24 non-MARVIN-prefix negatives. Previous speech biased toward competing words. A frozen winner gets a 97-parameter completion head (30 × 40, positive weight .5). | Notebook prints epoch 20, 73/76/77 fixed hits, 24.27% aborted and 39.81% continued word-only. Fails. No 1.5d weights in handoff. |
+| Historical 1.6 Wide | Channels 12/28/56/88/128, 60,012 + 129 parameters. 90 × 120, .0025 peak, .0005 decay, .15 dropout. Preceding speech shared symmetrically. Frozen completion 40 × 40, cosine schedule. | Distinct streaming and isolated snapshots. Branch clone, assumed data marker, short word-only screen, partial joint fragment shortlist. No saved cell results. |
+| Reviewed 1.6 (primary) | Pinned 1.4 code, explicit modes, verified split, no synthetic download marker. Same Wide recipe, 46 complete MARVIN, 24 paired prefixes, GO prefixes eligible for mining. Single decision 0–256 ms after estimated end. | Both modes at each point, 48 short settings, development winners saved separately. Full 183 word + 1,647 joint grid, source OR and nonempty guard, delay and cache checks. Saved scores, masks, ledgers and model signature identify the streaming winner. Never combine the isolated winner with that head. |
+
+Only the reviewed source and matching results support the epoch-35 investigation. The original Kaggle runtime, intermediate variants, environment and unsaved edits cannot be reconstructed exactly. The checkpoint digest authenticates the supplied bytes against the review metadata, without proving which process generated the scores. No claim of fresh independent test data.

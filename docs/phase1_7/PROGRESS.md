@@ -1,0 +1,43 @@
+# Phase 1.7 development record
+
+## 2026-12-22 · M0 · Recover the baseline
+
+The clean checkout and origin/main ended at Phase 1.1 (4ae1659). Verified the separate remote 1.4 tip 7a71d2ef96dc4bbe289ae20b1eab8ede243395e8, checked for a later branch and created local codex/sentinel-phase-1-7 there. No reset, merge or publication. Verified all 18 handoff hashes outside Git. Read both historical notebooks, all 13 reviewed cells, audit, plan, readmes and underlying p11–14 implementations. No notebook executed. See HISTORY.md for the missing lineage. The old .part file fails the official digest, so left it alone and requested a fresh verified public archive outside Git. Next check the saved scores without loading weights. Original session and unbundled 1.5d weights remain unavailable.
+
+## 2026-12-22 · M1 · Freeze and independently replay
+
+Ran the supplied report against the intact ZIP with assertions, Python 3.12.14 and NumPy 2.3.5. Eight regenerated files matched byte-for-byte. Kept input/output SHA-256 manifest and trace outside Git. Added optional private and synthetic regressions, 4 passed, comparing p14 rollout, raw rearm, all five rules and an independent sorted frontier calculation. The high-or-two-vote family cannot clear 98/103. The ten-minute screen hides W3 and continuous W2 failures. Locked PROTOCOL.md and phase1_7.yaml before training code. No weights deserialized. Next verify training partitions and supervision. The bounds do not apply to a new representation.
+
+## 2026-12-22 · M2 · Continuous supervised examples
+
+Added a role-restricted V2 reader, speaker cycles, 49,152-sample streams, source-paired controls and target-removed PCM. p13 local SNR, common headroom and the unchanged p14 evaluation probe prevent mixing evidence across experiments. Three synthetic tests passed for boundaries, all contexts, double cuts, tail coverage, PCM and sampler restoration. Rejected empty, short, weak, clipped or censored target cuts before applying penalties. These filters cannot determine perceived completeness. Real WAV validation and doubtful-example review still required.
+
+## 2026-12-22 · M3 · Event graph and decoder
+
+Three loss tests passed for disjoint assignment, shoulders, empty sets, hard-tick gradient and auxiliary masking. Five more passed for ordered embeddings, tied readout, changing future inputs, stale cache, sleep, release and one-to-one matching. The p14 encoder is unchanged. A new adapter caches absolute rows and reuses only the immediately preceding embedding. Counted 35,025 training and 31,533 deployed parameters. The offline driver consumes causal G4b masks, not future acoustic context. Next check real V2 parity and bound memory/service. No trained accuracy is available.
+
+## 2026-12-22 · M4 · V2 recovery and physical constraints
+
+The fresh 2,428,923,189-byte V2 download passed the official SHA-256. Verified all partition names, 84,843 training and 5,398 development waveforms and allowed noise, without fitting or reading held-out speech into the pipeline. Four scene tests passed including the unchanged historical probe (103 sources, one empty, zero zero-energy removals). Reviewed six private training spectrogram pairs by hand. Five doubtful cases rejected. Retain the semantic-label caveat. Initial 120 dry batches had zero post-gain overflow. See REPORT.md for the final run.
+
+Forward hooks agreed with 349,792/83,712 cold/warm MACs and 7,104,096 per dense training stream. Two budget tests passed including 28,118 consecutive restarts and an intentionally overloaded queue. Serial budget has little cold slack and the all-FP32 SRAM example exceeds the area target. Next package the guarded training loop and validate real-audio restart, timing and standalone execution.
+
+## 2026-12-22 · M5 · Restartable FP32 training
+
+Added training-only normalization, AdamW schedule, event and auxiliary gradients, state digests, atomic checkpoints, RNG and speaker-order recovery, an opt-in CUDA guard and a projected session budget. A synthetic restart initially failed because a long pair left under 400 ms for an immediate competitor. Bounded the second word and gap while preserving its separate label and 768 ms tail. All three training tests then passed, including an identical CPU next update, rejection of damaged state and a blocked implicit fit. Added train/dev per-role waveform digests computed from the verified archive for offline mounts. Next exercise full-length CPU data checks and notebook packaging. CUDA throughput is unknown.
+
+## 2026-12-22 · M6 · Reconstruct audio and verify the integrated path
+
+Regenerated G4b from official development PCM. All ten masks, target endpoints and 721 independent probe masks and metadata matched the archive. Added this as an optional regression. Ran a full dry epoch of 120 batches and two disposable CPU optimizer updates with restart. Fixed a report serialization failure caused by the inherited NumPy no-energy counter, then reran successfully. Measured 7,680 streams, 2,195 events, 119,582 negative ticks and a minimum 12,288-sample competitor tail. One training-only dense-speech minute gave 401 gated ticks, 23 cold starts, 4,312 transforms. All check outputs are for functionality only. Added future development review code, exercised its grid on synthetic inputs. The full 1.7 development screen remains closed until a fit is authorized.
+
+## 2026-12-22 to 23 · M7 · Independent sweep, notebook and final corrections
+
+Cross-checked all 1,830 historical policies, both listening modes, all negative profiles and both fragment denominators using an independent implementation with explicit release deadlines. All agreed. Added the regression to tests/p17. An edge-case test showed a short, late target could place an interferer end at sample 38,880. Capped it at 36,864 and asserted the minimum tail. A direct waveform subtraction check found 9.9639 dB on a synthetic 10 dB spliced target. Applied the same gain correction to both versions, including the splice envelope in the intact energy calculation. The rendered fixture now passes within 0.002 dB.
+
+Built the self-contained, output-free notebook. After the workspace resumed, recovered the first CPU result and generated the missing legacy split manifest from file names. Validated the final notebook again and executed all its code cells with CPU mode in a separate working directory without repository imports. Source digest, manifests, two-step optimizer restart, cache comparison and timing passed. Worst measured non-clean target SNR error was 0.01543 dB. The default mode performs graph inspection with training disabled. No Kaggle session or GPU was started. Next review the evidence and preserve the local branch.
+
+## 2026-12-23 · M8 · Delivery verification and stop
+
+148 CPU tests passed with zero skips in the allowed suite. Excluded the two legacy precision modules. Ruff, nbformat v4 validation, 32-file snapshot equality and all 18 original handoff checksums passed. Checked the untrained score collector using clean speech and its removed twin (4,211 decisions each), one full W3 hour (28,118), 721 × 16 control scores, reject-all reporting and the isolated diagnostic path. No performance point selected. Reviewed the flowchart, costs, source allowlist and aggregate JSON. Only new Phase 1.7 files belong in this local commit.
+
+The code is ready for review before a separately approved CUDA preflight. The 29,496-cycle cold margin and infeasible 13-bank full-FP32 illustration are material risks. Accuracy, semantic validity of all fragment labels, device throughput, fresh confirmation and eventual hardware feasibility remain unresolved. Stop here. No GPU fit, precision conversion, RTL, FPGA, synthesis or physical design.
