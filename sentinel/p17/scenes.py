@@ -137,6 +137,32 @@ def clear_window(a, b, label):
     return (i, label) if t - 14592 <= a and t <= N and t <= b + 4096 else None
 
 
+def check_snr(regions, snr, scale):
+    """Preserve valid renders. Retry a clipped component with common headroom."""
+
+    def measure(gain):
+        return [
+            float(20 * np.log10(rms(pcm(speech * gain)) / rms(pcm(noise * gain))))
+            for speech, noise in regions
+        ]
+
+    def valid(values):
+        return all(np.isfinite(db) and abs(db - float(snr)) <= 0.25 for db in values)
+
+    measured = measure(scale)
+    if valid(measured):
+        return scale, measured
+    # Cancellation can hide a high peak in the mixed signal, although one
+    # isolated reference clips when converted to PCM for the SNR check.
+    peak = max(abs(part).max() for pair in regions for part in pair)
+    if peak * scale > 1.0:
+        scale = float(0.98 / peak)
+        measured = measure(scale)
+        if valid(measured):
+            return scale, measured
+    raise ValueError("invalid post-PCM SNR")
+
+
 class Draw:
     """Uniform shuffled speaker cycles, then a random recording for that voice."""
 
@@ -343,12 +369,7 @@ class Draw:
                 }
             )
         scale = min(1.0, 0.98 / max(1e-12, *(abs(v).max() for v in (full, cut, base))))
-        measured = []
-        for speech, noise in regions:
-            post = 20 * np.log10(rms(pcm(speech * scale)) / rms(pcm(noise * scale)))
-            if not np.isfinite(post) or abs(post - float(snr)) > 0.25:
-                raise ValueError("invalid post-PCM SNR")
-            measured.append(float(post))
+        scale, measured = check_snr(regions, snr, scale)
         shared = {
             "scene": kind,
             "snr": snr,
@@ -394,12 +415,15 @@ class Draw:
         a, b, path = others[0]
         aux = clear_window(a, b, WORDS.index(path.split("/")[0]))
         if i % 2:
+            # A short first word can start within 1,600 samples of LAST_OTHER.
+            # Keep the same draw and shift only a late second word, never crop it.
+            proposed = a + int(self.rng.integers(-2000, 1601))
             self.competitor(
                 mix,
                 bed,
                 snr,
                 others,
-                end=max(6400, a + int(self.rng.integers(-2000, 1601))),
+                end=min(LAST_OTHER, max(6400, proposed)),
             )
             aux = None
         return Stream(

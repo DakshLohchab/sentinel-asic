@@ -179,3 +179,49 @@ def test_actual_rendered_snr_includes_the_splice():
     observed = 20 * np.log10(rms(full.pcm[region] - bed) / rms(bed))
     assert observed == pytest.approx(10, abs=0.002)
     assert np.array_equal(full.pcm[23552:], cut.pcm[23552:])
+
+
+def test_short_first_competitor_preserves_tail(monkeypatch):
+    """Positive jitter after a short word can push the second end past the ring budget."""
+    from sentinel.p17.scenes import LAST_OTHER, Draw, N
+
+    class Late:
+        def integers(self, low, high):
+            assert (low, high) in ((16384, LAST_OTHER + 1), (-2000, 1601))
+            return high - 1
+
+    draw = Draw(Synthetic(), 7319)
+    draw.rng = Late()
+    monkeypatch.setattr(draw, "condition", lambda: "10")
+    monkeypatch.setattr(draw, "bed", lambda snr: (np.full(N, 0.01), None))
+    durations = iter([800, 6400])
+
+    def short(**kwargs):
+        duration = next(durations)
+        return "cat/x.wav", np.full(16000, 0.2), 0, duration, 0
+
+    monkeypatch.setattr(draw, "source", short)
+    s = draw.negative(1)
+    assert s.competitors == (
+        (LAST_OTHER - 800, LAST_OTHER, "cat/x.wav"),
+        (LAST_OTHER - 6400, LAST_OTHER, "cat/x.wav"),
+    )
+    assert N - s.competitors[-1][1] == 12288
+
+
+def test_snr_cancellation_leaves_headroom_for_isolated_pcm():
+    from sentinel.p17.scenes import check_snr
+
+    # The mix can be quiet even when a component would clip in isolation.
+    noise = np.full(5120, 0.02)
+    noise[10] = 1.45
+    signal = np.ones_like(noise)
+    signal[10] = -6.0
+    signal *= np.linalg.norm(noise) * 10**0.5 / np.linalg.norm(signal)
+    assert np.max(abs(noise + signal)) * 0.8 < 0.98
+    gain, db = check_snr([(signal, noise)], "10", 0.8)
+    assert gain == pytest.approx(0.98 / 1.45)
+    assert db[0] == pytest.approx(10, abs=0.01)
+    assert check_snr([(signal, noise)], "10", 0.4)[0] == 0.4
+    with pytest.raises(ValueError, match="post-PCM"):
+        check_snr([(noise * 0.5, noise)], "10", 0.8)

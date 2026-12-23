@@ -1,5 +1,7 @@
 # SENTINEL 1.7 · Implementation and CPU verification
 
+> **Historical report for commit `b051a1b`.** The later training run stopped during epoch 39. Use the [recovery guide and current notebook](RECOVERY.md) for the repaired sampler, updated signatures and restart instructions. The measurements below describe the original CPU delivery.
+
 **Decision on 23 December 2026 — ready for an owner-authorized private CUDA preflight.** The implementation and offline notebook passed CPU verification. No GPU fit, checkpoint selection or recognition improvement is claimed for 1.7. Physical feasibility remains open. The full-FP32 memory example exceeds the area budget.
 
 This work is on the local `codex/sentinel-phase-1-7` branch of [DakshLohchab/sentinel-asic](https://github.com/DakshLohchab/sentinel-asic), based on [7a71d2e](https://github.com/DakshLohchab/sentinel-asic/tree/7a71d2ef96dc4bbe289ae20b1eab8ede243395e8). The default branch stopped at 1.1. All inherited files remain unchanged. No publication or external training job was performed. The original handoff, unpacked separately, still passes every supplied checksum.
