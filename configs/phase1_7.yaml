@@ -1,0 +1,28 @@
+base: 7a71d2ef96dc4bbe289ae20b1eab8ede243395e8
+splits: 53f19b762ce2fd84eba66c2d08a153bf82a8dc2b90dacc549a36a145428b6231
+direction: A
+word: marvin
+gate: G4b_fixed
+channels: [8, 20, 40, 64, 96]
+seed: 7319
+batch: 64
+streams: [16, 16, 24, 8]
+samples: 49152
+conditions: [clean, '20', '15', '10', '5', '0']
+probabilities: [0.30, 0.20, 0.10, 0.25, 0.10, 0.05]
+epochs: 60
+steps: 120
+warmup: 5
+peak_lr: 0.0025
+floor_fraction: 0.01
+weight_decay: 0.0005
+clip: 5.0
+aux: 0.25
+norm_batches: 4
+checkpoint_every: 5
+review: [20, 40, 60]
+grid: [-12, 16, 0.125]
+reject_all: true
+comparator: {epoch: 35, high: 4.75, completion: 2.5, low: -1.0}
+cycles: 1280000
+clock: 10000000

@@ -1,0 +1,42 @@
+[
+  {
+    "epoch": 1,
+    "loss": 1.0734565655390422,
+    "lr": 0.00075,
+    "unique": 60,
+    "broad": 90,
+    "counts": {
+      "0": 30,
+      "truncated": 29,
+      "over_fs": 0,
+      "paired_context": 10,
+      "1": 90,
+      "cycles": 2,
+      "2": 30
+    },
+    "pool": 60
+  },
+  {
+    "epoch": 2,
+    "loss": 0.9331875840822855,
+    "lr": 0.0015,
+    "unique": 60,
+    "broad": 159,
+    "counts": {
+      "0": 60,
+      "truncated": 45,
+      "over_fs": 0,
+      "paired_context": 15,
+      "1": 180,
+      "cycles": 3,
+      "2": 60,
+      "mined": 21
+    },
+    "pool": 60,
+    "dev": [
+      0.0,
+      -0.0,
+      -63
+    ]
+  }
+]

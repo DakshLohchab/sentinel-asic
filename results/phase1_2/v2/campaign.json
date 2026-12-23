@@ -1,0 +1,57 @@
+{
+  "primary": 7319,
+  "synthetic": false,
+  "seeds": {
+    "7319": {
+      "lock": "916be97d142d02be8d05520f8e628cb6fa543139c52ccbbfc0262da3311603b9",
+      "verdict": {
+        "continuous": {
+          "original": "FAIL",
+          "proposed": "FAIL",
+          "negative_upper_bound_met": true
+        },
+        "gated": {
+          "original": "FAIL",
+          "proposed": "FAIL",
+          "negative_upper_bound_met": true
+        },
+        "quality_for_gate_savings": false
+      },
+      "digest": "0f7e9dd7ec9620e1a0192719eb07ed2b6c8e21ba5a30ec4635257289bf1d3fa0"
+    },
+    "7320": {
+      "lock": "17b8718f224ebad8e8a924f5846ae0f69d208f2ff075a88b408d24aaddb9accc",
+      "verdict": {
+        "continuous": {
+          "original": "FAIL",
+          "proposed": "FAIL",
+          "negative_upper_bound_met": true
+        },
+        "gated": {
+          "original": "FAIL",
+          "proposed": "FAIL",
+          "negative_upper_bound_met": true
+        },
+        "quality_for_gate_savings": false
+      },
+      "digest": "172a496545413cb0022d2ba3e72551a1867960a27bdc165146d2c34418ca7566"
+    },
+    "7321": {
+      "lock": "2276925d995810cdaa90a7a36e3903a4667d097d2b9ec7539696ac699a82760e",
+      "verdict": {
+        "continuous": {
+          "original": "FAIL",
+          "proposed": "FAIL",
+          "negative_upper_bound_met": true
+        },
+        "gated": {
+          "original": "FAIL",
+          "proposed": "FAIL",
+          "negative_upper_bound_met": true
+        },
+        "quality_for_gate_savings": false
+      },
+      "digest": "1c0be35db964b5a132f55f30f54f1a0283e8408f1e775d5ea9f7b372eabaca22"
+    }
+  }
+}

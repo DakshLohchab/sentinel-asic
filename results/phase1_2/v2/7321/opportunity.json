@@ -1,0 +1,62 @@
+{
+  "clean": {
+    "total": 191,
+    "assignable": 191,
+    "visible90": 191,
+    "close": 64,
+    "censored": 18,
+    "ceilings": [
+      191,
+      191,
+      182
+    ]
+  },
+  "20": {
+    "total": 191,
+    "assignable": 191,
+    "visible90": 191,
+    "close": 64,
+    "censored": 18,
+    "ceilings": [
+      191,
+      191,
+      182
+    ]
+  },
+  "10": {
+    "total": 191,
+    "assignable": 191,
+    "visible90": 191,
+    "close": 64,
+    "censored": 18,
+    "ceilings": [
+      191,
+      191,
+      182
+    ]
+  },
+  "0": {
+    "total": 191,
+    "assignable": 191,
+    "visible90": 191,
+    "close": 64,
+    "censored": 18,
+    "ceilings": [
+      191,
+      191,
+      182
+    ]
+  },
+  "-5": {
+    "total": 191,
+    "assignable": 191,
+    "visible90": 191,
+    "close": 64,
+    "censored": 18,
+    "ceilings": [
+      191,
+      191,
+      182
+    ]
+  }
+}

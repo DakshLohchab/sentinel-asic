@@ -1,0 +1,12 @@
+{
+  "signature": "98c327318738651e54841fe5610f240533f3087aee7d323aa9606d6e90e02f9e",
+  "train_manifest": "2917af0adc13e3c5591ee0af5c7137dbfe232db88684027e8bfff1235712c6da",
+  "seed": 7319,
+  "steps": 7200,
+  "streams": 460800,
+  "events": 131657,
+  "min_tail_samples": 12288,
+  "worst_snr_error_db": 0.12944025571358964,
+  "events_after_epoch_35": 54857,
+  "worst_snr_error_after_epoch_35_db": 0.03450050101256252
+}

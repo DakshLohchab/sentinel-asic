@@ -1,0 +1,558 @@
+{
+  "cal": {
+    "go": {
+      "audit": [
+        {
+          "censored": false,
+          "end": 13440,
+          "end_shift_ms": 0,
+          "onset": 9760,
+          "path": "go/9db2bfe9_nohash_1.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 12000,
+          "end_shift_ms": 20,
+          "onset": 8480,
+          "path": "go/c5e3817f_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 11360,
+          "end_shift_ms": 20,
+          "onset": 8160,
+          "path": "go/dca2797e_nohash_3.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 13120,
+          "end_shift_ms": 10,
+          "onset": 7520,
+          "path": "go/d3831f6a_nohash_4.wav",
+          "silent": false
+        },
+        {
+          "censored": true,
+          "end": 16000,
+          "end_shift_ms": 0,
+          "onset": 4480,
+          "path": "go/ae927455_nohash_2.wav",
+          "silent": false
+        }
+      ],
+      "count": 181,
+      "seconds": 177.3434375,
+      "speakers": 81,
+      "unique_files": 180,
+      "unique_seconds": 176.3434375,
+      "words": {
+        "go": 181
+      }
+    },
+    "other": {
+      "audit": [
+        {
+          "censored": false,
+          "end": 8000,
+          "end_shift_ms": 30,
+          "onset": 2240,
+          "path": "down/e54a0f16_nohash_3.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 8960,
+          "end_shift_ms": 10,
+          "onset": 2240,
+          "path": "bed/171b56dc_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 11520,
+          "end_shift_ms": 40,
+          "onset": 4800,
+          "path": "four/525eaa62_nohash_1.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 10720,
+          "end_shift_ms": 50,
+          "onset": 4480,
+          "path": "marvin/90804775_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 6080,
+          "end_shift_ms": 30,
+          "onset": 1120,
+          "path": "zero/45692b02_nohash_1.wav",
+          "silent": false
+        }
+      ],
+      "count": 4402,
+      "seconds": 4304.4445,
+      "speakers": 125,
+      "unique_files": 4393,
+      "unique_seconds": 4295.4445,
+      "words": {
+        "backward": 55,
+        "bed": 103,
+        "bird": 88,
+        "cat": 83,
+        "dog": 95,
+        "down": 171,
+        "eight": 166,
+        "five": 177,
+        "follow": 52,
+        "forward": 58,
+        "four": 180,
+        "happy": 113,
+        "house": 92,
+        "learn": 53,
+        "left": 164,
+        "marvin": 92,
+        "nine": 163,
+        "no": 192,
+        "off": 160,
+        "on": 166,
+        "one": 144,
+        "right": 157,
+        "seven": 172,
+        "sheila": 91,
+        "six": 179,
+        "stop": 159,
+        "three": 154,
+        "tree": 77,
+        "two": 165,
+        "up": 163,
+        "visual": 51,
+        "wow": 92,
+        "yes": 196,
+        "zero": 179
+      }
+    }
+  },
+  "dev": {
+    "go": {
+      "audit": [
+        {
+          "censored": false,
+          "end": 14240,
+          "end_shift_ms": 10,
+          "onset": 10880,
+          "path": "go/2ce7534c_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 14080,
+          "end_shift_ms": 10,
+          "onset": 9600,
+          "path": "go/07de53d3_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 13920,
+          "end_shift_ms": 20,
+          "onset": 8000,
+          "path": "go/64e48f55_nohash_3.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 12160,
+          "end_shift_ms": 30,
+          "onset": 6720,
+          "path": "go/ccea893d_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 11520,
+          "end_shift_ms": 10,
+          "onset": 7520,
+          "path": "go/8dc18a75_nohash_0.wav",
+          "silent": false
+        }
+      ],
+      "count": 191,
+      "seconds": 188.41175,
+      "speakers": 77,
+      "unique_files": 190,
+      "unique_seconds": 187.41175,
+      "words": {
+        "go": 191
+      }
+    },
+    "other": {
+      "audit": [
+        {
+          "censored": false,
+          "end": 12480,
+          "end_shift_ms": 40,
+          "onset": 6720,
+          "path": "backward/ff2b842e_nohash_1.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 8320,
+          "end_shift_ms": 20,
+          "onset": 5440,
+          "path": "stop/a9ca1818_nohash_2.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 10880,
+          "end_shift_ms": 30,
+          "onset": 4480,
+          "path": "three/750e3e75_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 9760,
+          "end_shift_ms": 30,
+          "onset": 5440,
+          "path": "bird/8dc18a75_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 15360,
+          "end_shift_ms": 10,
+          "onset": 7520,
+          "path": "house/c256377f_nohash_0.wav",
+          "silent": false
+        }
+      ],
+      "count": 5207,
+      "seconds": 5117.0389375,
+      "speakers": 131,
+      "unique_files": 5199,
+      "unique_seconds": 5109.0389375,
+      "words": {
+        "backward": 98,
+        "bed": 110,
+        "bird": 94,
+        "cat": 97,
+        "dog": 102,
+        "down": 206,
+        "eight": 180,
+        "five": 190,
+        "follow": 80,
+        "forward": 88,
+        "four": 193,
+        "happy": 106,
+        "house": 103,
+        "learn": 75,
+        "left": 188,
+        "marvin": 103,
+        "nine": 193,
+        "no": 214,
+        "off": 213,
+        "on": 197,
+        "one": 207,
+        "right": 206,
+        "seven": 215,
+        "sheila": 113,
+        "six": 199,
+        "stop": 191,
+        "three": 202,
+        "tree": 82,
+        "two": 180,
+        "up": 187,
+        "visual": 88,
+        "wow": 101,
+        "yes": 201,
+        "zero": 205
+      }
+    }
+  },
+  "test": {
+    "go": {
+      "audit": [
+        {
+          "censored": false,
+          "end": 11680,
+          "end_shift_ms": 250,
+          "onset": 6080,
+          "path": "go/50033893_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 6240,
+          "end_shift_ms": 0,
+          "onset": 480,
+          "path": "go/475b61f1_nohash_1.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 12640,
+          "end_shift_ms": 180,
+          "onset": 4960,
+          "path": "go/4845bb10_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 15840,
+          "end_shift_ms": 10,
+          "onset": 480,
+          "path": "go/a591c2ea_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 6880,
+          "end_shift_ms": 10,
+          "onset": 3360,
+          "path": "go/bfd26d6b_nohash_3.wav",
+          "silent": false
+        }
+      ],
+      "count": 330,
+      "seconds": 321.99625,
+      "speakers": 124,
+      "unique_files": 322,
+      "unique_seconds": 313.99625,
+      "words": {
+        "go": 330
+      }
+    },
+    "other": {
+      "audit": [
+        {
+          "censored": false,
+          "end": 8640,
+          "end_shift_ms": 20,
+          "onset": 4000,
+          "path": "no/db24628d_nohash_4.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 10720,
+          "end_shift_ms": 10,
+          "onset": 6240,
+          "path": "tree/cd85758f_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 15840,
+          "end_shift_ms": 0,
+          "onset": 6720,
+          "path": "zero/caf9fceb_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 10240,
+          "end_shift_ms": 10,
+          "onset": 6080,
+          "path": "no/e1469561_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 10080,
+          "end_shift_ms": 10,
+          "onset": 3200,
+          "path": "follow/c9b5ff26_nohash_2.wav",
+          "silent": false
+        }
+      ],
+      "count": 8638,
+      "seconds": 8484.0450625,
+      "speakers": 205,
+      "unique_files": 8383,
+      "unique_seconds": 8229.2918125,
+      "words": {
+        "backward": 127,
+        "bed": 179,
+        "bird": 150,
+        "cat": 163,
+        "dog": 178,
+        "down": 335,
+        "eight": 331,
+        "five": 360,
+        "follow": 138,
+        "forward": 123,
+        "four": 318,
+        "happy": 169,
+        "house": 154,
+        "learn": 118,
+        "left": 332,
+        "marvin": 160,
+        "nine": 328,
+        "no": 330,
+        "off": 334,
+        "on": 325,
+        "one": 327,
+        "right": 320,
+        "seven": 326,
+        "sheila": 172,
+        "six": 323,
+        "stop": 341,
+        "three": 327,
+        "tree": 161,
+        "two": 344,
+        "up": 355,
+        "visual": 125,
+        "wow": 170,
+        "yes": 350,
+        "zero": 345
+      }
+    }
+  },
+  "train": {
+    "go": {
+      "audit": [
+        {
+          "censored": false,
+          "end": 10720,
+          "end_shift_ms": 240,
+          "onset": 7360,
+          "path": "go/e20be42a_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 8800,
+          "end_shift_ms": 20,
+          "onset": 3680,
+          "path": "go/f035e2ea_nohash_1.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 12320,
+          "end_shift_ms": 10,
+          "onset": 8160,
+          "path": "go/7de97453_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 8480,
+          "end_shift_ms": 40,
+          "onset": 4480,
+          "path": "go/64df20d8_nohash_3.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 12960,
+          "end_shift_ms": 50,
+          "onset": 8320,
+          "path": "go/e0a7c5a0_nohash_2.wav",
+          "silent": false
+        }
+      ],
+      "count": 3106,
+      "seconds": 3039.3015625,
+      "speakers": 1304,
+      "unique_files": 3041,
+      "unique_seconds": 2974.5480625,
+      "words": {
+        "go": 3106
+      }
+    },
+    "other": {
+      "audit": [
+        {
+          "censored": false,
+          "end": 14720,
+          "end_shift_ms": 10,
+          "onset": 4160,
+          "path": "dog/d2f4f431_nohash_0.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 12800,
+          "end_shift_ms": 40,
+          "onset": 9280,
+          "path": "five/2a1f4853_nohash_1.wav",
+          "silent": false
+        },
+        {
+          "censored": true,
+          "end": 9760,
+          "end_shift_ms": 0,
+          "onset": 0,
+          "path": "happy/352ffbe3_nohash_1.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 8320,
+          "end_shift_ms": 20,
+          "onset": 3200,
+          "path": "one/050170cb_nohash_3.wav",
+          "silent": false
+        },
+        {
+          "censored": false,
+          "end": 6400,
+          "end_shift_ms": 10,
+          "onset": 2560,
+          "path": "right/f5626af6_nohash_2.wav",
+          "silent": false
+        }
+      ],
+      "count": 81737,
+      "seconds": 80167.54725,
+      "speakers": 2112,
+      "unique_files": 80109,
+      "unique_seconds": 78543.19475,
+      "words": {
+        "backward": 1346,
+        "bed": 1594,
+        "bird": 1697,
+        "cat": 1657,
+        "dog": 1711,
+        "down": 3134,
+        "eight": 3033,
+        "five": 3240,
+        "follow": 1275,
+        "forward": 1256,
+        "four": 2955,
+        "happy": 1632,
+        "house": 1727,
+        "learn": 1286,
+        "left": 3037,
+        "marvin": 1710,
+        "nine": 3170,
+        "no": 3130,
+        "off": 2970,
+        "on": 3086,
+        "one": 3140,
+        "right": 3019,
+        "seven": 3205,
+        "sheila": 1606,
+        "six": 3088,
+        "stop": 3111,
+        "three": 2966,
+        "tree": 1407,
+        "two": 3111,
+        "up": 2948,
+        "visual": 1288,
+        "wow": 1724,
+        "yes": 3228,
+        "zero": 3250
+      }
+    }
+  }
+}

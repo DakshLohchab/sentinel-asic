@@ -1,0 +1,75 @@
+{
+  "cal": {
+    "files_sha": "6e3ccfb8bd18e2fdbc09c3e11819a69a8043e0b1a2c65d9393643b203254b9b0",
+    "go": 181,
+    "noise": {
+      "running_tap": {
+        "end": 978488,
+        "sha": "c199c5fd61f5bf9fd57f1c346c8a51c0c035d63d176348dd9f0f7d671d7eb8eb",
+        "start": 489244
+      }
+    },
+    "other": 4402,
+    "speakers": 125
+  },
+  "dev": {
+    "files_sha": "171ff2ca4f8343e582f88b3499de307d3979a052a5717f4365c9a894004e0784",
+    "go": 191,
+    "noise": {
+      "running_tap": {
+        "end": 489244,
+        "sha": "c199c5fd61f5bf9fd57f1c346c8a51c0c035d63d176348dd9f0f7d671d7eb8eb",
+        "start": 0
+      }
+    },
+    "other": 5207,
+    "speakers": 131
+  },
+  "test": {
+    "files_sha": "d5c6333b5de5270eaa319880abb6752dd52a9116334077c862c63bced4c932c6",
+    "go": 330,
+    "noise": {
+      "doing_the_dishes": {
+        "end": 1522930,
+        "sha": "099eafcd7c4c266612012b5622b97157042e5288acaf4cbf3dc475814bfcdaa8",
+        "start": 0
+      },
+      "pink_noise": {
+        "end": 960000,
+        "sha": "b6e038c83fb342e39267d4fe69663f76ef0c1121ff60232e7b79171c00318cd6",
+        "start": 0
+      }
+    },
+    "other": 8638,
+    "speakers": 205
+  },
+  "train": {
+    "files_sha": "4b089a0de095eec24d747d42c8c0d5ae3a90ca3130c625f77f653ef655b8e6ae",
+    "go": 3106,
+    "noise": {
+      "dude_miaowing": {
+        "end": 988891,
+        "sha": "1acd62f115d4c3f9daca9c5ec0c2e0c3e174a2a08be30200003a51de52b288ff",
+        "start": 0
+      },
+      "exercise_bike": {
+        "end": 980062,
+        "sha": "e453813ed45b2f9f81d5600ec3ac2a5e22d3f2c947fe6f0a3ff1f3d6018c014d",
+        "start": 0
+      },
+      "white_noise": {
+        "end": 960000,
+        "sha": "aa97784fe735002c407aa66efd0e44d87d9d2da97e7a35fc6bac48632be11f2d",
+        "start": 0
+      }
+    },
+    "other": 81737,
+    "speakers": 2112
+  },
+  "unused": {
+    "files_sha": "802d70ac5bd4f703a8aeb37ee2b76d729c8a6c55fcab263f7d7080935996faf4",
+    "go": 72,
+    "other": 1965,
+    "speakers": 45
+  }
+}

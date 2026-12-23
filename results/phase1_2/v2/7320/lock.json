@@ -1,0 +1,101 @@
+{
+  "key": "f5a1d0620bc6f4a5f46b8b78b591aba8c3f98a06d92a47e3ba8925070bd15c4e",
+  "sha256": {
+    "model.pt": "a8efd5597e4003ea7f31ca06bd9acb58b283be7f2b767140626ad856605cca55",
+    "curve.json": "36f3182b1b96b29c08ab80443a9804681e42d531450d428dea16a7b7890593ba",
+    "choice.json": "46b22306556cd4a38932783fc66d59f608030627507196adb0b4f04fe6556dc4",
+    "history.json": "4fc700fb9e8a2affde8a0460a953086f9117867ae1509c0a61e7924931118fc3",
+    "dev.json": "1f4b5e5b97b638bcd16d75562882582c17d6a1d983e8db622fbbc58b9e4d5db1"
+  },
+  "settings": {
+    "version": 1,
+    "splits": "53f19b762ce2fd84eba66c2d08a153bf82a8dc2b90dacc549a36a145428b6231",
+    "seeds": [
+      7320,
+      7319,
+      7321
+    ],
+    "conditions": [
+      "clean",
+      "20",
+      "10",
+      "0",
+      "-5"
+    ],
+    "profiles": [
+      "silence",
+      "W0",
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "hours": 10,
+    "frame": [
+      512,
+      256
+    ],
+    "history": 16384,
+    "tick": 2048,
+    "window": [
+      0,
+      8192
+    ],
+    "min_recall": 0.95,
+    "max_fah": 1,
+    "gate_loss_pp": 1,
+    "spectral_goal": 0.3,
+    "gate": [
+      80,
+      32
+    ],
+    "refractory_ticks": [
+      2
+    ],
+    "low": [
+      -4,
+      -2
+    ],
+    "medium": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "high": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12
+    ],
+    "epochs": 50,
+    "batch": 100,
+    "updates": 100,
+    "lr": 0.003,
+    "decay": 0.0001,
+    "floor": 3e-05,
+    "warmup": 4,
+    "mining": [
+      5,
+      20
+    ],
+    "atol": 0.0001
+  },
+  "arms": [
+    "continuous",
+    "gated",
+    "pcm_continuous"
+  ],
+  "metrics": [
+    "new",
+    "twins",
+    "W0-W3",
+    "legacy"
+  ],
+  "seed": 7320
+}

@@ -1,0 +1,201 @@
+{
+  "clean": {
+    "events": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "wakes": [],
+      "early": 0,
+      "late": 0,
+      "duplicate": 0,
+      "extras": 0,
+      "suppressed": [],
+      "counters": {},
+      "hours": 0.26666666666666666,
+      "rate": 0.0,
+      "upper95": 11.23399602582746,
+      "shift": [
+        0,
+        0
+      ],
+      "delay_ms": [],
+      "work": {
+        "cold": 1,
+        "ticks": 7493,
+        "fft": 59999
+      }
+    },
+    "ledger": {
+      "mix_views": 16,
+      "mix_pre_samples": 3364,
+      "mix_pre_views": 15,
+      "mix_post_samples": 0,
+      "mix_post_views": 0,
+      "twin_views": 16,
+      "twin_pre_samples": 368,
+      "twin_pre_views": 7,
+      "twin_post_samples": 0,
+      "twin_post_views": 0
+    }
+  },
+  "20": {
+    "events": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "wakes": [],
+      "early": 0,
+      "late": 0,
+      "duplicate": 0,
+      "extras": 0,
+      "suppressed": [],
+      "counters": {},
+      "hours": 0.26666666666666666,
+      "rate": 0.0,
+      "upper95": 11.23399602582746,
+      "shift": [
+        0,
+        0
+      ],
+      "delay_ms": [],
+      "work": {
+        "cold": 1,
+        "ticks": 7493,
+        "fft": 59999
+      }
+    },
+    "ledger": {
+      "mix_views": 16,
+      "mix_pre_samples": 56,
+      "mix_pre_views": 5,
+      "mix_post_samples": 0,
+      "mix_post_views": 0,
+      "twin_views": 16,
+      "twin_pre_samples": 53,
+      "twin_pre_views": 5,
+      "twin_post_samples": 0,
+      "twin_post_views": 0
+    }
+  },
+  "10": {
+    "events": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "wakes": [
+        5013504
+      ],
+      "early": 0,
+      "late": 0,
+      "duplicate": 0,
+      "extras": 1,
+      "suppressed": [],
+      "counters": {
+        "disarmed": 2
+      },
+      "hours": 0.26666666666666666,
+      "rate": 3.75,
+      "upper95": 17.789491943964663,
+      "shift": [
+        0,
+        0
+      ],
+      "delay_ms": [],
+      "work": {
+        "cold": 1,
+        "ticks": 7493,
+        "fft": 59999
+      }
+    },
+    "ledger": {
+      "mix_views": 16,
+      "mix_pre_samples": 0,
+      "mix_pre_views": 0,
+      "mix_post_samples": 0,
+      "mix_post_views": 0,
+      "twin_views": 16,
+      "twin_pre_samples": 0,
+      "twin_pre_views": 0,
+      "twin_post_samples": 0,
+      "twin_post_views": 0
+    }
+  },
+  "0": {
+    "events": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "wakes": [],
+      "early": 0,
+      "late": 0,
+      "duplicate": 0,
+      "extras": 0,
+      "suppressed": [],
+      "counters": {},
+      "hours": 0.26666666666666666,
+      "rate": 0.0,
+      "upper95": 11.23399602582746,
+      "shift": [
+        0,
+        0
+      ],
+      "delay_ms": [],
+      "work": {
+        "cold": 1,
+        "ticks": 7493,
+        "fft": 59999
+      }
+    },
+    "ledger": {
+      "mix_views": 16,
+      "mix_pre_samples": 0,
+      "mix_pre_views": 0,
+      "mix_post_samples": 0,
+      "mix_post_views": 0,
+      "twin_views": 16,
+      "twin_pre_samples": 0,
+      "twin_pre_views": 0,
+      "twin_post_samples": 0,
+      "twin_post_views": 0
+    }
+  },
+  "-5": {
+    "events": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "wakes": [],
+      "early": 0,
+      "late": 0,
+      "duplicate": 0,
+      "extras": 0,
+      "suppressed": [],
+      "counters": {},
+      "hours": 0.26666666666666666,
+      "rate": 0.0,
+      "upper95": 11.23399602582746,
+      "shift": [
+        0,
+        0
+      ],
+      "delay_ms": [],
+      "work": {
+        "cold": 1,
+        "ticks": 7493,
+        "fft": 59999
+      }
+    },
+    "ledger": {
+      "mix_views": 16,
+      "mix_pre_samples": 0,
+      "mix_pre_views": 0,
+      "mix_post_samples": 0,
+      "mix_post_views": 0,
+      "twin_views": 16,
+      "twin_pre_samples": 0,
+      "twin_pre_views": 0,
+      "twin_post_samples": 0,
+      "twin_post_views": 0
+    }
+  }
+}

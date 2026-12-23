@@ -1,0 +1,1589 @@
+{
+  "source": "synthetic only",
+  "lock": "20a028ea5624e59cbaf321409ee30d80ca1dcef5e825735bdacdaf7721a2cbe1",
+  "continuous": {
+    "clean": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_clean": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "20": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_20": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "10": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_10": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "0": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_0": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "-5": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_-5": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "silence": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": null,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 0,
+      "unique": 0,
+      "samples": {
+        "clipped": 0,
+        "occupied": 0,
+        "overlap": 0
+      }
+    },
+    "W0": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": null,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 0,
+      "unique": 0,
+      "samples": {
+        "clipped": 0,
+        "occupied": 0,
+        "overlap": 0
+      }
+    },
+    "W1": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 6,
+      "unique": 6,
+      "samples": {
+        "clipped": 0,
+        "occupied": 44160,
+        "overlap": 0
+      }
+    },
+    "W2": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 20,
+      "unique": 20,
+      "samples": {
+        "clipped": 0,
+        "occupied": 147200,
+        "overlap": 0
+      }
+    },
+    "W3": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 37,
+      "unique": 37,
+      "samples": {
+        "clipped": 0,
+        "occupied": 272320,
+        "overlap": 0
+      }
+    }
+  },
+  "gated": {
+    "clean": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 20480,
+      "ticks": 95,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 2990,
+        "edges": 11,
+        "active": 760,
+        "pcm_reads": 331520,
+        "fft": 1200,
+        "mac": 12688224
+      },
+      "episodes": 8,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_clean": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 202752,
+      "ticks": 50,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 3345,
+        "edges": 5,
+        "active": 405,
+        "pcm_reads": 185600,
+        "fft": 675,
+        "mac": 7016640
+      },
+      "episodes": 5,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "20": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 99,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 2894,
+        "edges": 13,
+        "active": 856,
+        "floor_updates": 205,
+        "pcm_reads": 340736,
+        "fft": 1232,
+        "mac": 13077984
+      },
+      "episodes": 8,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_20": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 53,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 3264,
+        "edges": 6,
+        "active": 486,
+        "floor_updates": 223,
+        "pcm_reads": 206592,
+        "fft": 754,
+        "mac": 7737888
+      },
+      "episodes": 6,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "10": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 101,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 2886,
+        "edges": 13,
+        "active": 864,
+        "floor_updates": 209,
+        "pcm_reads": 359424,
+        "fft": 1303,
+        "mac": 13701792
+      },
+      "episodes": 9,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_10": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 55,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 3264,
+        "edges": 6,
+        "active": 486,
+        "floor_updates": 226,
+        "pcm_reads": 211200,
+        "fft": 770,
+        "mac": 7932768
+      },
+      "episodes": 6,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "0": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 67,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 3154,
+        "edges": 8,
+        "active": 596,
+        "floor_updates": 218,
+        "pcm_reads": 252928,
+        "fft": 921,
+        "mac": 9530976
+      },
+      "episodes": 7,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_0": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 23,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 3507,
+        "edges": 3,
+        "active": 243,
+        "floor_updates": 228,
+        "pcm_reads": 95232,
+        "fft": 349,
+        "mac": 3527904
+      },
+      "episodes": 3,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "-5": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 3,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 3669,
+        "edges": 1,
+        "active": 81,
+        "floor_updates": 224,
+        "pcm_reads": 20992,
+        "fft": 79,
+        "mac": 721248
+      },
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_-5": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 3,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 3669,
+        "edges": 1,
+        "active": 81,
+        "floor_updates": 232,
+        "pcm_reads": 20992,
+        "fft": 79,
+        "mac": 721248
+      },
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "silence": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": null,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": null,
+      "ticks": 0,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 3750
+      },
+      "episodes": 0,
+      "placements": 0,
+      "unique": 0,
+      "samples": {
+        "clipped": 0,
+        "occupied": 0,
+        "overlap": 0
+      }
+    },
+    "W0": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": null,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 3,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 3669,
+        "edges": 1,
+        "active": 81,
+        "floor_updates": 234,
+        "pcm_reads": 20992,
+        "fft": 79,
+        "mac": 721248
+      },
+      "episodes": 1,
+      "placements": 0,
+      "unique": 0,
+      "samples": {
+        "clipped": 0,
+        "occupied": 0,
+        "overlap": 0
+      }
+    },
+    "W1": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 63,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 3183,
+        "edges": 7,
+        "active": 567,
+        "floor_updates": 220,
+        "pcm_reads": 243712,
+        "fft": 889,
+        "mac": 9141216
+      },
+      "episodes": 7,
+      "placements": 6,
+      "unique": 6,
+      "samples": {
+        "clipped": 0,
+        "occupied": 44160,
+        "overlap": 0
+      }
+    },
+    "W2": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 141,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 2569,
+        "edges": 19,
+        "active": 1181,
+        "floor_updates": 183,
+        "pcm_reads": 395264,
+        "fft": 1403,
+        "mac": 15883680
+      },
+      "episodes": 5,
+      "placements": 20,
+      "unique": 20,
+      "samples": {
+        "clipped": 0,
+        "occupied": 147200,
+        "overlap": 0
+      }
+    },
+    "W3": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 369,
+      "counters": {
+        "pcm_writes": 960000,
+        "idle": 730,
+        "edges": 38,
+        "active": 3020,
+        "floor_updates": 136,
+        "pcm_reads": 1342976,
+        "fft": 4877,
+        "mac": 50967840
+      },
+      "episodes": 35,
+      "placements": 37,
+      "unique": 37,
+      "samples": {
+        "clipped": 0,
+        "occupied": 272320,
+        "overlap": 0
+      }
+    }
+  },
+  "paired": {
+    "clean": {
+      "speakers": 8,
+      "continuous": [
+        0.0,
+        0.0
+      ],
+      "gated": [
+        0.0,
+        0.0
+      ],
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "lost": [],
+      "gained": []
+    },
+    "20": {
+      "speakers": 8,
+      "continuous": [
+        0.0,
+        0.0
+      ],
+      "gated": [
+        0.0,
+        0.0
+      ],
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "lost": [],
+      "gained": []
+    },
+    "10": {
+      "speakers": 8,
+      "continuous": [
+        0.0,
+        0.0
+      ],
+      "gated": [
+        0.0,
+        0.0
+      ],
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "lost": [],
+      "gained": []
+    },
+    "0": {
+      "speakers": 8,
+      "continuous": [
+        0.0,
+        0.0
+      ],
+      "gated": [
+        0.0,
+        0.0
+      ],
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "lost": [],
+      "gained": []
+    },
+    "-5": {
+      "speakers": 8,
+      "continuous": [
+        0.0,
+        0.0
+      ],
+      "gated": [
+        0.0,
+        0.0
+      ],
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "lost": [],
+      "gained": []
+    },
+    "pooled": {
+      "speakers": 8,
+      "continuous": [
+        0.0,
+        0.0
+      ],
+      "gated": [
+        0.0,
+        0.0
+      ],
+      "delta": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "pcm_continuous": {
+    "clean": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_clean": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "20": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_20": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "10": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_10": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "0": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_0": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "-5": {
+      "hits": 0,
+      "total": 8,
+      "ids": [],
+      "extras": 0,
+      "misses": 8,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "removed_-5": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 12,
+      "unique": 12,
+      "samples": {
+        "clipped": 0,
+        "occupied": 78400,
+        "overlap": 4800
+      }
+    },
+    "silence": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": null,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 0,
+      "unique": 0,
+      "samples": {
+        "clipped": 0,
+        "occupied": 0,
+        "overlap": 0
+      }
+    },
+    "W0": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": null,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 0,
+      "unique": 0,
+      "samples": {
+        "clipped": 0,
+        "occupied": 0,
+        "overlap": 0
+      }
+    },
+    "W1": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 6,
+      "unique": 6,
+      "samples": {
+        "clipped": 0,
+        "occupied": 44160,
+        "overlap": 0
+      }
+    },
+    "W2": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 20,
+      "unique": 20,
+      "samples": {
+        "clipped": 0,
+        "occupied": 147200,
+        "overlap": 0
+      }
+    },
+    "W3": {
+      "hits": 0,
+      "total": 0,
+      "ids": [],
+      "extras": 0,
+      "misses": 0,
+      "events": [],
+      "exposure_h": 0.016666666666666666,
+      "per_1000": 0.0,
+      "rate": 0.0,
+      "upper95": 179.74393641323937,
+      "clusters": 0,
+      "delay_ms": [],
+      "onset_ms": [],
+      "shifted": [
+        0,
+        0
+      ],
+      "first": 16384,
+      "ticks": 461,
+      "counters": {},
+      "episodes": 1,
+      "placements": 37,
+      "unique": 37,
+      "samples": {
+        "clipped": 0,
+        "occupied": 272320,
+        "overlap": 0
+      }
+    }
+  }
+}

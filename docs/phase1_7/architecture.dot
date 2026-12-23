@@ -1,0 +1,31 @@
+digraph sentinel {
+ graph [bgcolor="white", rankdir=TB, pad="0.3", nodesep="0.35", ranksep="0.35", fontname="DejaVu Sans", labeljust="l", labelloc="t", fontsize=20, fontcolor="#122e47", label="SENTINEL   /   Phase 1.7   ·   MARVIN\n "]
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.20,0.13", color="#aec6d9", fillcolor="#edf4fa", fontcolor="#122e47",penwidth=1.25]
+ edge [fontname="DejaVu Sans", fontsize=10, color="#466781", fontcolor="#294e69", arrowsize=0.7, penwidth=1.3]
+ ring [label="16 kHz PCM   ·   16,384-sample ring\nWrite every sample",fillcolor="#133750",color="#133750",fontcolor="white"]
+ gate [label="Fixed G4b   ·   16 ms hops\nActive at the 128 ms decision?",fillcolor="#d4f0ec",color="#4eaba0"]
+ idle [label="Sleep   ·   invalidate cache\nNo score, FFT or CNN",fillcolor="#f4f5f7",color="#c6ccd5"]
+ active [label="Valid consecutive history?"]
+ cold [label="Cold   ·   56 Mel frames\nRebuild both embeddings"]
+ warm [label="Warm   ·   8 new frames\nReuse previous embedding"]
+ front [label="512-sample Hann   ·   256 hop\n32 log₂ Mel bands   ·   train statistics"]
+ net [label="Residual DS-CNN   ·   sparse cache\n8 → 20 → 40 → 64 → 96 channels",fillcolor="#d4f0ec",color="#4eaba0"]
+ pair [label="Previous 96  |  Current 96\nOrdered vector → one wake logit"]
+ aux [label="Training and isolated checks only\nMean pair → 36 classes",style="rounded,filled,dashed",fillcolor="#fff4dd",color="#cb9b3c"]
+ release [label="Rearm on a low score or 20 elapsed ticks\nArmed, at cutoff or higher, cooldown clear?"]
+ fire [label="Wake interrupt   ·   disarm\nCharge service delay",fillcolor="#133750",color="#133750",fontcolor="white"]
+ hold [label="Wait for next tick\nKeep decoder state",fillcolor="#f4f5f7",color="#c6ccd5"]
+ ring -> gate
+ gate -> idle [label="  No"]
+ gate -> active [label="  Yes"]
+ {rank=same; idle;active}
+ active -> cold [label="  No"]
+ active -> warm [label="  Yes"]
+ cold -> front
+ warm -> front
+ front -> net -> pair -> release
+ net -> aux [style=dashed,color="#ac7d27",constraint=false]
+ {rank=same;net;aux}
+ release -> fire [label="  Yes"]
+ release -> hold [label="  No"]
+}
