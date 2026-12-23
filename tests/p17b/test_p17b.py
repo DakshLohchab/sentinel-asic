@@ -1,0 +1,127 @@
+"""CPU unit and contract regressions for Phase 1.7b (no training run on CPU)."""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import torch
+import yaml
+
+from sentinel.p14.core import WORDS
+from sentinel.p17.budget import estimate
+from sentinel.p17.model import Wake
+from sentinel.p17b.loss import CUT_CLASS, labels, objective
+from sentinel.p17b.scenes import DrawB
+from sentinel.p17b.train import TrainerB, freq_mask
+
+
+@dataclass
+class _MockTrain:
+    words: list
+    noise: dict
+    root: Path | None = None
+
+    def read(self, path, sr):
+        rng = np.random.default_rng(abs(hash(path)) % (2**32))
+        t = np.arange(16000, dtype=np.float32) / sr
+        f0 = 220.0 + (abs(hash(path)) % 200)
+        sig = 0.25 * np.sin(2 * np.pi * f0 * t)
+        env = np.zeros(16000, dtype=np.float32)
+        dur = 3600 + (abs(hash(path)) % 2400)
+        start = 1600
+        env[start : start + dur] = np.hanning(dur)
+        return (sig * env + 0.002 * rng.standard_normal(16000)).astype(np.float32)
+
+    def sample_noise(self, rng, n):
+        keys = list(self.noise)
+        k = keys[int(rng.integers(len(keys)))]
+        arr = self.noise[k]
+        start = int(rng.integers(0, len(arr) - n))
+        return k, start, arr[start : start + n]
+
+
+def _make_mock_train():
+    others = [f"{w}/{w}_spk{i}_nohash_0.wav" for i, w in enumerate(WORDS[:6]) if w != "marvin"]
+    targets = [f"marvin/m_spk{i}_nohash_0.wav" for i in range(4)]
+    rng = np.random.default_rng(42)
+    noise = {
+        "white_noise": (0.05 * rng.standard_normal(80000)).astype(np.float32),
+        "exercise_bike": (0.05 * rng.standard_normal(80000)).astype(np.float32),
+        "dude_miaowing": (0.05 * rng.standard_normal(80000)).astype(np.float32),
+    }
+    return _MockTrain([others, targets], noise)
+
+
+def test_p17b_scenes_and_labels():
+    cfg = yaml.safe_load(Path("configs/p17b_exp1.yaml").read_text())
+    train = _make_mock_train()
+    cache = {}
+    draw = DrawB(train, cfg, seed=123, wav_cache=cache)
+    batch = draw.batch()
+    assert len(batch) == 64
+    assert len(cache) > 0
+    assert sum(s.kind_group == "full" for s in batch) == 16
+    assert sum(s.kind_group == "cut" for s in batch) == 16
+    assert sum(s.kind_group == "comp" for s in batch) == 24
+    assert sum(s.kind_group == "amb" for s in batch) == 8
+    y = labels(batch, aux_cut_class=True)
+    assert len(y.rows) >= 16
+    assert any(lbl == CUT_CLASS for _, _, lbl in y.auxiliary)
+    # Check sequential bursts and probe_continued appear across batches.
+    seen_probe = seen_seq = False
+    for _ in range(10):
+        b = draw.batch()
+        if any(s.scene == "probe_continued" for s in b):
+            seen_probe = True
+        if any(len(s.competitors) >= 3 for s in b if s.kind_group == "comp"):
+            seen_seq = True
+    assert seen_probe and seen_seq
+
+
+def test_p17b_loss_equilibrium_and_cut_symmetry():
+    cfg = yaml.safe_load(Path("configs/p17b_exp1.yaml").read_text())
+    lcfg = cfg["loss"]
+    train = _make_mock_train()
+    draw = DrawB(train, cfg, seed=7)
+    batch = draw.batch()
+    y = labels(batch, aux_cut_class=True)
+    # Ensure gradients flow cleanly and are finite on random logits.
+    logits = torch.zeros(64, 17, requires_grad=True)
+    aux = torch.zeros(64, 17, 36, requires_grad=True)
+    loss, stats = objective(logits, aux, y, lcfg, batch=batch)
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert torch.isfinite(logits.grad).all()
+    assert torch.isfinite(aux.grad).all()
+    # Confirm cut peak gets stronger gradient magnitude than a full peak (fixing 6.6:1 bias!).
+    cut_rows = np.flatnonzero(y.group == 1)
+    cut_grad_sum = logits.grad[cut_rows].abs().sum(1).mean().item()
+    full_rows = np.flatnonzero(y.group == 0)
+    full_grad_pos = (-logits.grad[full_rows].clamp_max(0.0)).sum(1).mean().item()
+    assert cut_grad_sum > full_grad_pos
+    assert "pair_rank" in stats and "comp_hard" in stats and "peak_full_mean" in stats
+
+
+def test_p17b_architecture_budget_and_checkpoint_replay(tmp_path):
+    cfg = yaml.safe_load(Path("configs/p17b_exp1.yaml").read_text())
+    train = _make_mock_train()
+    t = TrainerB(train, cfg, "cpu")
+    cost = estimate(t.net)
+    assert cost["deployed"] == 31533
+    assert cost["training"] == 35025
+    assert cost["cold"]["cycles"] <= cfg["cycles"]
+    assert isinstance(t.net, Wake)
+    # Check FreqMask preserves shape and handles edge width.
+    dummy = torch.ones(4, 1, 184, 32)
+    masked = freq_mask(dummy, 3, 1.0, np.random.default_rng(0))
+    assert masked.shape == dummy.shape
+    assert (masked == 0).any()
+    # Verify exact save/restore (disposable single step check, not training).
+    ckpt = tmp_path / "chk.pt"
+    t.save(ckpt)
+    s1 = t.step(update=False)
+    t2 = TrainerB(train, cfg, "cpu", resume=ckpt)
+    s2 = t2.step(update=False)
+    assert abs(s1["loss"] - s2["loss"]) < 1e-6
+    ev = t.eval_model()
+    assert not ev.training
