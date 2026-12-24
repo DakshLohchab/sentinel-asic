@@ -93,6 +93,7 @@ class WakeV2(nn.Module):
 
         self.span_frames = sum(b.span for b in self.blocks)  # 47 for d=(1,1,2,4,4)
         self.rf_frames = self.span_frames + 1 + 8            # 56 for d=(1,1,2,4,4)
+        self.extra_left = 47 - self.span_frames              # align dense ticks to FIRST=16384
 
     def _pool_freq(self, x):
         # x: (B, C, T, 2) -> (B, T, C)
@@ -117,7 +118,7 @@ class WakeV2(nn.Module):
         return self.mixer(x)
 
     def pair(self, x):
-        h = self.encode(x)[:, ::8]
+        h = self.encode(x)[:, self.extra_left :: 8]
         return torch.cat((h[:, :-1], h[:, 1:]), dim=-1)
 
     def wake_from_pair(self, p_cat):
