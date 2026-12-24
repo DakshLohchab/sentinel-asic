@@ -268,7 +268,7 @@ class TrainerB:
             torch.cuda.set_rng_state(s["cuda"])
 
 
-def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, preverified=None):
+def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, preverified=None, wav_cache=None):
     """Run one guarded FP32 experiment on CUDA, reusing pre-verified (parts, manifests)."""
     if not authorized:
         raise PermissionError("GPU fit requires authorization")
@@ -282,7 +282,8 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
     else:
         parts = partitions(root, dev=True)
         manifests = verify_audio(parts)
-    wav_cache = {} if bool(cfg.get("train", {}).get("cache_wavs", True)) else None
+    if wav_cache is None and bool(cfg.get("train", {}).get("cache_wavs", True)):
+        wav_cache = {}
     t = TrainerB(parts["train"], cfg, "cuda", resume=resume, wav_cache=wav_cache)
     is_v2 = isinstance(t.net, WakeV2)
     cost = estimate_v2(t.net) if is_v2 else estimate(t.net)
@@ -340,9 +341,9 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
         elapsed_total = time.monotonic() - start
         if elapsed_total >= hours * 3600:
             raise RuntimeError(f"Session budget exhausted ({elapsed_total / 3600:.2f} h)")
-        # When wav_cache is enabled, the first 4 dry steps read cold FUSE WAVs (~3.5s/step)
-        # before steady-state RAM cache throughput (~0.13s/step). Check projection from epoch 2+.
-        if epoch >= 2 or wav_cache is None:
+        # When wav_cache is enabled, the first ~10 epochs read cold FUSE WAVs before
+        # steady-state RAM cache throughput (~0.13s/step). Always enforce hard elapsed limit.
+        if epoch >= 12 or wav_cache is None:
             need = rem_steps * seconds * 1.4 + 300 * rem_revs
             if need > hours * 3600 - elapsed_total:
                 raise RuntimeError(f"Insufficient session budget ({need / 3600:.2f} h needed)")

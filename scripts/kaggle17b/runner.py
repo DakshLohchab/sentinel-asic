@@ -110,6 +110,19 @@ def main():
             manifests = verify_audio(parts)
             print(f"Verified V2 once in {monotonic() - v0:.1f}s: {manifests}", flush=True)
 
+        wav_cache = None
+        if bool(cfg.get("train", {}).get("cache_wavs", True)) and bool(
+            cfg.get("train", {}).get("skip_wav_sha256", False)
+        ):
+            from concurrent.futures import ThreadPoolExecutor
+
+            tp0 = monotonic()
+            all_train = sorted(parts["train"].words[0] + parts["train"].words[1])
+            with ThreadPoolExecutor(8) as pool:
+                loaded = list(pool.map(lambda p: parts["train"].read(p, 16000), all_train))
+            wav_cache = dict(zip(all_train, loaded, strict=True))
+            print(f"Preloaded {len(wav_cache)} train WAVs in {monotonic() - tp0:.1f}s", flush=True)
+
         rem_hours = hours - (monotonic() - t0) / 3600.0
         status = fit_p17b(
             data,
@@ -118,6 +131,7 @@ def main():
             authorized=True,
             hours=rem_hours,
             preverified=(parts, manifests),
+            wav_cache=wav_cache,
         )
         print(json.dumps(status, indent=2), flush=True)
     except Exception as exc:
