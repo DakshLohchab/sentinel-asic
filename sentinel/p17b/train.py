@@ -39,6 +39,7 @@ def build_net(cfg):
             head_mode=acfg.get("head_mode", "mlp_diff"),
             head_hidden=acfg.get("head_hidden", 16),
             taps=acfg.get("taps", (8, 0)),
+            aux_all_taps=acfg.get("aux_all_taps", False),
         )
     raise ValueError(f"Unknown arch type: {acfg['type']}")
 

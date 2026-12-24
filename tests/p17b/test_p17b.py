@@ -156,3 +156,44 @@ def test_p17b_softtail_config():
     assert torch.isfinite(loss)
 
 
+def test_p17b_speed_pos_hard_and_aux_all_taps():
+    from sentinel.p14.model import Front
+    from sentinel.p17b.arch import WakeV2, estimate_v2, parity_v2
+
+    cfg = yaml.safe_load(Path("configs/p17b_exp8_combo.yaml").read_text())
+    cfg["scenes"]["speed_perturb_prob"] = 1.0
+    cfg["scenes"]["speed_perturb_range"] = [0.78, 1.32]
+    cfg["loss"]["pos_hard_weight"] = 0.5
+    cfg["loss"]["pos_hard_k"] = 4
+    train = _make_mock_train()
+    draw = DrawB(train, cfg, seed=202)
+    batch = draw.batch()
+    assert len(batch) == 64
+    y = labels(batch, aux_cut_class=True)
+    logits = torch.zeros(64, 17, requires_grad=True)
+    aux = torch.zeros(64, 17, 36, requires_grad=True)
+    loss, stats = objective(logits, aux, y, cfg["loss"], batch=batch)
+    assert torch.isfinite(loss)
+    assert stats["pos_hard"] > 0.0
+    assert "peak_full_min" in stats
+    loss.backward()
+    assert torch.isfinite(logits.grad).all()
+
+    net = WakeV2(
+        channels=(8, 20, 40, 64, 80),
+        dilations=(1, 1, 2, 4, 2),
+        freq_mode="concat",
+        mix_h=0,
+        head_mode="mlp_diff",
+        head_hidden=16,
+        taps=(8, 6, 4, 2, 0),
+        aux_all_taps=True,
+    )
+    cost = estimate_v2(net)
+    assert cost["cold"]["cycles"] <= 1_280_000
+    assert cost["banks_32k"] == 14
+    net.eval()
+    front = Front()
+    pcm = np.random.default_rng(7).standard_normal(49152).astype(np.float32) * 0.05
+    res = parity_v2(net, front, pcm)
+    assert res["max_error"] < 1e-4

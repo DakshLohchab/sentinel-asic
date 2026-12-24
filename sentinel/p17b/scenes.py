@@ -25,6 +25,27 @@ KINDS = ("single", "pair", "interrupt", "overlap", "transient", "late", "fragmen
 CONTEXTS = ("silence", "noise", "speech")
 
 
+def _time_scale(x, rate):
+    """Resample the active speech span symmetrically by `rate` (>1 faster, <1 slower)."""
+    a, b = bounds(x)
+    pad = 160
+    s0, s1 = max(0, a - pad), min(len(x), b + pad)
+    seg = x[s0:s1]
+    if len(seg) < 16 or abs(rate - 1.0) < 1e-4:
+        return x
+    n_dst = max(16, round(len(seg) / rate))
+    idx = np.linspace(0, len(seg) - 1, n_dst)
+    y = np.interp(idx, np.arange(len(seg)), seg).astype(np.float32)
+    out = np.zeros(len(x), dtype=np.float32)
+    if n_dst >= len(x):
+        start = (n_dst - len(x)) // 2
+        out[:] = y[start : start + len(x)]
+    else:
+        left = (len(x) - n_dst) // 2
+        out[left : left + n_dst] = y
+    return out
+
+
 def quality_p17b(x, a, b, removed, *, relaxed=True, soft_tail=False):
     """Verify removed energy for cut twins; soft_tail mode keeps faint /n/ cuts matching fragments.py."""
     reasons = []
@@ -141,6 +162,11 @@ class DrawB:
             names = self.groups[g][self.order[g].pop()]
             path = names[self.rng.integers(len(names))]
             x = self._read(path)
+            sp_prob = float(self.scfg.get("speed_perturb_prob", 0.0))
+            if sp_prob > 0.0 and self.rng.random() < sp_prob:
+                sp_lo, sp_hi = self.scfg.get("speed_perturb_range", [0.80, 1.25])
+                rate = float(self.rng.uniform(sp_lo, sp_hi))
+                x = _time_scale(x, rate)
             a, b = bounds(x)
             if unfiltered and target:
                 if b - a < 800 or b - a > max_duration or rms(x[a:b]) < 0.001:
@@ -247,7 +273,7 @@ class DrawB:
         target = self.source(target=True)
         _path, x, a, b, n = target
         if bool(self.scfg.get("probe_continued_no_onset_taper", False)):
-            x = self._read(_path)
+            x = getattr(self, "_last_raw", x)
         lo_g, hi_g = self.scfg.get("probe_follower_range", [0.30, 0.80])
         end = int(r.integers(FIRST, min(29696, LAST_OTHER - 3200) + 1))
         base = np.zeros(N, dtype=np.float64)

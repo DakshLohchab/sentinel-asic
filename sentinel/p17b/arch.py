@@ -29,6 +29,7 @@ class WakeV2(nn.Module):
         head_mode="mlp_diff",
         head_hidden=16,
         taps=(8, 0),
+        aux_all_taps=False,
     ):
         super().__init__()
         c = list(channels)
@@ -47,6 +48,7 @@ class WakeV2(nn.Module):
         self.c_out = c[-1]
         self.taps = taps  # backward offsets from current frame t (e.g. (8, 4, 2, 0))
         self.n_taps = len(taps)
+        self.aux_all_taps = bool(aux_all_taps)
 
         self.input = nn.Identity()
         strides = (2, 2, 2, 2, 1)
@@ -145,7 +147,11 @@ class WakeV2(nn.Module):
         z = self.wake_from_pair(pair)
         if auxiliary:
             c = self.c_out
-            return z, self.head((pair[..., :c] + pair[..., -c:]) * 0.5)
+            if self.aux_all_taps:
+                emb = pair.view(*pair.shape[:-1], self.n_taps, c).mean(dim=-2)
+            else:
+                emb = (pair[..., :c] + pair[..., -c:]) * 0.5
+            return z, self.head(emb)
         return z
 
 

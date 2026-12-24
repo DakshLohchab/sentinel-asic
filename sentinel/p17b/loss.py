@@ -106,7 +106,7 @@ def objective(logits, aux, y, loss_cfg, batch=None):
 
     eps = float(loss_cfg.get("label_smoothing", 0.01))
     zero = logits.sum() * 0.0
-    pos = cut_loss = pair_rank = comp_loss = comp_hard = full_neg = early_loss = amb_loss = ce = zero
+    pos = cut_loss = pair_rank = comp_loss = comp_hard = full_neg = early_loss = amb_loss = ce = pos_hard = zero
 
     # 1. Positive full events: peak within [0, +256] ms
     full_peaks = None
@@ -117,7 +117,12 @@ def objective(logits, aux, y, loss_cfg, batch=None):
             .max(1)
             .values
         )
-        pos = _bce_pos(full_peaks, eps).mean()
+        pos_costs = _bce_pos(full_peaks, eps)
+        pos = pos_costs.mean()
+        pos_hw = float(loss_cfg.get("pos_hard_weight", 0.0))
+        if pos_hw > 0.0:
+            pk = min(int(loss_cfg.get("pos_hard_k", 4)), pos_costs.numel())
+            pos_hard = torch.topk(pos_costs, pk).values.mean()
 
     grp = y.group
     cut_idx = np.flatnonzero(grp == 1)
@@ -206,8 +211,10 @@ def objective(logits, aux, y, loss_cfg, batch=None):
         a_rows, a_ticks, a_targets = t(y.auxiliary).T
         ce = F.cross_entropy(aux[a_rows, a_ticks], a_targets)
 
+    pos_hw = float(loss_cfg.get("pos_hard_weight", 0.0))
     total = (
         float(loss_cfg.get("pos_weight", 1.0)) * pos
+        + pos_hw * pos_hard
         + float(loss_cfg.get("cut_weight", 2.0)) * cut_loss
         + float(loss_cfg.get("pair_rank_weight", 1.0)) * pair_rank
         + float(loss_cfg.get("comp_weight", 1.25)) * comp_loss
@@ -221,6 +228,7 @@ def objective(logits, aux, y, loss_cfg, batch=None):
     stats = {
         "loss": float(total.detach().item()),
         "pos": float(pos.detach().item()),
+        "pos_hard": float(pos_hard.detach().item()),
         "cut": float(cut_loss.detach().item()),
         "pair_rank": float(pair_rank.detach().item()),
         "comp": float(comp_loss.detach().item()),
@@ -234,6 +242,7 @@ def objective(logits, aux, y, loss_cfg, batch=None):
     }
     if full_peaks is not None:
         stats["peak_full_mean"] = float(full_peaks.detach().mean().item())
+        stats["peak_full_min"] = float(full_peaks.detach().min().item())
     if len(cut_idx):
         cut_max = logits[t(cut_idx)].detach().max(1).values.cpu().numpy()
         stats["peak_cut_mean"] = float(cut_max.mean())
