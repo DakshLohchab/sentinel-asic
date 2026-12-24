@@ -1,0 +1,105 @@
+# Phase 1.7b Experiment 11: Pure-formant champion 4-tap + short-cut focus + pos_hard_k + stronger margin + W3 clamp
+# Built strictly from controlled ablations (e4..e9):
+#   - NO soft_tail_cuts (quality_relax beat soft_tail_cuts 2-for-2: e4>e7, e6>e8 on stream_AUC_ab/co)
+#   - NO speed_perturb (linear resampling blurred /n/ formants in e9: AUC_sil 0.903->0.881, stream_AUC_ab 0.851->0.811)
+#   - KEEPS W3 clamp (e8: W3 max 5.22->2.01), pos_hard_k=4 (e9: c98 -2.88->-1.67), aux_all_taps
+#   - CONCENTRATES 65% of cuts in 88-141 ms (8/11 worst dev cuts are 102-137 ms) + stronger cut/pair separation
+# Cold: 1,207,761 cycles (+72,239 slack at 10 MHz), Warm: 323,695, 14 SRAM banks.
+name: p17b_exp11_4tap_hardpos
+base: fc8643b
+splits: 53f19b762ce2fd84eba66c2d08a153bf82a8dc2b90dacc549a36a145428b6231
+direction: A
+word: marvin
+gate: G4b_fixed
+channels: [8, 20, 40, 64, 80]
+seed: 7319
+batch: 64
+streams: [16, 16, 24, 8]
+samples: 49152
+
+arch:
+  type: wake_v2
+  channels: [8, 20, 40, 64, 80]
+  dilations: [1, 1, 2, 4, 2]
+  freq_mode: concat
+  mix_h: 0
+  head_mode: mlp_diff
+  head_hidden: 16
+  taps: [8, 4, 2, 0]
+  aux_all_taps: true
+
+conditions: [clean, '20', '15', '10', '5', '0', '-5']
+probabilities: [0.25, 0.16, 0.08, 0.21, 0.10, 0.10, 0.10]
+
+epochs: 100
+steps: 120
+warmup: 5
+peak_lr: 0.0022
+floor_fraction: 0.01
+weight_decay: 0.001
+clip: 5.0
+norm_batches: 4
+checkpoint_every: 20
+review: [60, 80, 100]
+
+grid: [-12, 16, 0.125]
+reject_all: true
+cycles: 1280000
+clock: 10000000
+
+loss:
+  label_smoothing: 0.005
+  pos_weight: 2.0
+  pos_hard_weight: 0.20
+  pos_hard_k: 4
+  cut_weight: 2.00
+  cut_speech_mult: 2.00
+  cut_worst_frac: 0.90
+  pair_rank_weight: 0.60
+  pair_margin: 6.5
+  pair_speech_mult: 1.50
+  pair_pos_cap: 7.5
+  pair_neg_cap: -7.5
+  pair_local_frac: 0.65
+  comp_weight: 1.15
+  comp_worst_frac: 0.85
+  comp_hard_weight: 0.80
+  comp_hard_k: 8
+  full_neg_weight: 0.50
+  full_neg_worst_frac: 0.75
+  early_shoulder_weight: 0.20
+  amb_weight: 0.25
+  aux_weight: 0.50
+  aux_cut_class: true
+  aux_include_noisy_targets: true
+  aux_include_all_kinds: true
+
+scenes:
+  cut_min_samples: 1200
+  cut_max_samples: 4000
+  short_cut_prob: 0.65
+  short_cut_range: [1400, 2250]
+  min_remaining_samples: 800
+  soft_tail_cuts: false
+  always_splice_pairs: false
+  quality_relax: true
+  unfiltered_full_prob: 0.05
+  probe_continued_prob: 0.65
+  probe_continued_no_onset_taper: true
+  probe_follower_range: [0.30, 0.80]
+  overlap_past_end_prob: 0.50
+  overlap_past_max: 4800
+  neg_single_prob: 0.30
+  neg_pair_prob: 0.30
+  seq_burst_words: [3, 4]
+  seq_gap_range: [800, 8800]
+
+train:
+  freq_mask_prob: 0.15
+  freq_mask_max_width: 2
+  ema_decay: 0.995
+  bn_recal_batches: 80
+  bn_recal_pure_silence_frac: 0.05
+  eval_raw_too: false
+  cache_wavs: true
+  skip_wav_sha256: true
