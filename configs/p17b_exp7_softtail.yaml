@@ -1,0 +1,101 @@
+# Phase 1.7b Experiment 7: Soft-tail cut supervision + matched splice fade on WakeV2 CAND-B
+# Directly targets the bottleneck proven by exp5_teacher (206k == 28k, r=0.885):
+#   1. soft_tail_cuts: true  -> keep faint /n/ tail cuts (rms 0.005-0.012 like e8c3c5ca/bdb26021/4abefdf5)
+#   2. always_splice_pairs: true -> identical 5 ms fade on both full & cut (kills splice shortcut)
+#   3. min_remaining_samples: 320 -> matches p14/fragments.py cut range exactly
+# Architecture: WakeV2 CAND-B (28,141 deployed params, 13 SRAM banks, +137,315 cold slack at 10 MHz).
+name: p17b_exp7_softtail
+base: fc8643b
+splits: 53f19b762ce2fd84eba66c2d08a153bf82a8dc2b90dacc549a36a145428b6231
+direction: A
+word: marvin
+gate: G4b_fixed
+channels: [8, 20, 40, 64, 80]
+seed: 7319
+batch: 64
+streams: [16, 16, 24, 8]
+samples: 49152
+
+arch:
+  type: wake_v2
+  channels: [8, 20, 40, 64, 80]
+  dilations: [1, 1, 2, 4, 2]   # 32 ms final taps
+  freq_mode: concat            # preserve low/high band tilt (160 -> 80)
+  mix_h: 0
+  head_mode: mlp_diff
+  head_hidden: 16
+
+conditions: [clean, '20', '15', '10', '5', '0', '-5']
+probabilities: [0.25, 0.16, 0.08, 0.21, 0.10, 0.10, 0.10]
+
+epochs: 80
+steps: 120
+warmup: 5
+peak_lr: 0.0025
+floor_fraction: 0.01
+weight_decay: 0.0005
+clip: 5.0
+norm_batches: 4
+checkpoint_every: 20
+review: [40, 60, 80]
+
+grid: [-12, 16, 0.125]
+reject_all: true
+cycles: 1280000
+clock: 10000000
+
+loss:
+  label_smoothing: 0.005
+  pos_weight: 2.0
+  cut_weight: 1.50
+  cut_speech_mult: 1.50
+  cut_worst_frac: 0.85
+  pair_rank_weight: 0.45
+  pair_margin: 4.5
+  pair_speech_mult: 1.50
+  pair_pos_cap: 6.0
+  pair_neg_cap: -6.0
+  pair_local_frac: 0.5
+  comp_weight: 1.0
+  comp_worst_frac: 0.85
+  comp_hard_weight: 0.50
+  comp_hard_k: 6
+  full_neg_weight: 0.50
+  full_neg_worst_frac: 0.75
+  early_shoulder_weight: 0.15
+  amb_weight: 0.25
+  aux_weight: 0.50
+  aux_cut_class: true
+  aux_include_noisy_targets: true
+  aux_include_all_kinds: true
+
+scenes:
+  cut_min_samples: 1400        # 87.5 ms
+  cut_max_samples: 4000        # 250 ms
+  short_cut_prob: 0.40         # keep strong coverage of 94-162 ms AND 162-250 ms soft tails
+  short_cut_range: [1500, 2600]
+  min_remaining_samples: 320   # exact match to fragments.py
+  soft_tail_cuts: true         # keep faint /n/ tail cuts (no energy-ratio drop)
+  always_splice_pairs: true    # identical 5 ms fade on full and cut twins
+  quality_relax: true
+  unfiltered_full_prob: 0.05
+  probe_continued_prob: 0.65
+  probe_continued_no_onset_taper: true
+  probe_follower_range: [0.30, 0.80]
+  overlap_past_end_prob: 0.50
+  overlap_past_max: 4800
+  neg_single_prob: 0.30
+  neg_pair_prob: 0.30
+  seq_burst_words: [3, 4]
+  seq_gap_range: [800, 8800]
+
+train:
+  freq_mask_prob: 0.15
+  freq_mask_max_width: 2
+  ema_decay: 0.995
+  bn_recal_batches: 80
+  bn_recal_pure_silence_frac: 0.05
+  eval_raw_too: true
+  eval_raw_epochs: [80]
+  cache_wavs: true
+  skip_wav_sha256: true

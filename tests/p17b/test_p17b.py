@@ -142,3 +142,17 @@ def test_p17b_exp2_config_and_caps():
     assert torch.isfinite(logits.grad).all()
     assert stats["loss"] > 0
 
+
+def test_p17b_softtail_config():
+    cfg = yaml.safe_load(Path("configs/p17b_exp7_softtail.yaml").read_text())
+    train = _make_mock_train()
+    draw = DrawB(train, cfg, seed=101)
+    batch = draw.batch()
+    assert len(batch) == 64
+    y = labels(batch, aux_cut_class=True)
+    logits = torch.zeros(64, 17, requires_grad=True)
+    aux = torch.zeros(64, 17, 36, requires_grad=True)
+    loss, _ = objective(logits, aux, y, cfg["loss"], batch=batch)
+    assert torch.isfinite(loss)
+
+

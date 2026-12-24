@@ -25,21 +25,26 @@ KINDS = ("single", "pair", "interrupt", "overlap", "transient", "late", "fragmen
 CONTEXTS = ("silence", "noise", "speech")
 
 
-def quality_p17b(x, a, b, removed, *, relaxed=True):
-    """Verify removed energy for cut twins; relaxed mode keeps softer /n/ 100 ms cuts."""
+def quality_p17b(x, a, b, removed, *, relaxed=True, soft_tail=False):
+    """Verify removed energy for cut twins; soft_tail mode keeps faint /n/ cuts matching fragments.py."""
     reasons = []
-    if not relaxed:
+    if not relaxed and not soft_tail:
         if a == 0 or b >= len(x):
             reasons.append("censored")
         if abs(x).max() >= 32767 / 32768:
             reasons.append("clipped")
     split = b - removed
-    min_rem = 800 if relaxed else 1600
+    min_rem = 320 if soft_tail else (800 if relaxed else 1600)
     if split <= a:
         reasons.append("empty")
-    elif split - a < min_rem or rms(x[a:split]) < 0.0015:
+    elif split - a < min_rem or rms(x[a:split]) < (0.0005 if soft_tail else 0.0015):
         reasons.append("short")
     tail = x[max(a, split) : b]
+    if soft_tail:
+        # Match p14/fragments.py: only reject zero-energy removals (no energy-ratio bias against soft /n/).
+        if not len(tail) or rms(tail) <= 1e-6:
+            reasons.append("weak")
+        return reasons
     min_rms_frac = 0.08 if relaxed else 0.20
     min_energy_frac = 0.012 if relaxed else 0.05
     min_tail_rms = 0.001 if relaxed else 0.002
@@ -126,6 +131,7 @@ class DrawB:
     def source(self, target=False, max_duration=16000, unfiltered=False):
         g = int(target)
         relaxed = bool(self.scfg.get("quality_relax", True))
+        soft_tail = bool(self.scfg.get("soft_tail_cuts", False))
         cut_lo = int(self.scfg.get("cut_min_samples", 1200))
         cut_hi = int(self.scfg.get("cut_max_samples", 4800))
         min_rem = int(self.scfg.get("min_remaining_samples", 800))
@@ -144,8 +150,8 @@ class DrawB:
             if (
                 b - a > max_duration
                 or b - a < (min_rem + 400 if target else 800)
-                or rms(x[a:b]) < 0.0015
-                or (target and bounds(tapered(x)) != (a, b))
+                or rms(x[a:b]) < (0.0005 if soft_tail else 0.0015)
+                or (target and not soft_tail and bounds(tapered(x)) != (a, b))
             ):
                 self.count["duration_or_silent"] += 1
                 continue
@@ -153,7 +159,7 @@ class DrawB:
             if target:
                 hi = min(cut_hi, b - a - min_rem)
                 if hi < cut_lo:
-                    lo_eff = max(800, hi)
+                    lo_eff = max(320 if soft_tail else 800, hi)
                     if lo_eff > b - a - min_rem:
                         self.count["excluded_short"] += 1
                         continue
@@ -170,7 +176,7 @@ class DrawB:
                             cut = int(self.rng.integers(cut_lo, hi + 1))
                     else:
                         cut = int(self.rng.integers(cut_lo, hi + 1))
-                issues = quality_p17b(x, a, b, cut, relaxed=relaxed)
+                issues = quality_p17b(x, a, b, cut, relaxed=relaxed, soft_tail=soft_tail)
                 if issues:
                     self.count.update("excluded_" + s for s in issues)
                     continue
@@ -341,7 +347,8 @@ class DrawB:
 
         full, cut = base.copy(), base.copy()
         regions = []
-        splice = context == "speech" or r.random() < 0.5
+        always_splice = bool(self.scfg.get("always_splice_pairs", False))
+        splice = always_splice or context == "speech" or r.random() < 0.5
         for t, (_path, x, a, b, n) in zip(ends, targets, strict=True):
             offset = t - b
             noise = np.pad(bed[offset : offset + 16000], (0, max(0, offset + 16000 - N)))
