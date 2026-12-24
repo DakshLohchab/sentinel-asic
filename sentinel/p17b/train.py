@@ -288,9 +288,10 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
     is_v2 = isinstance(t.net, WakeV2)
     cost = estimate_v2(t.net) if is_v2 else estimate(t.net)
     par_fn = parity_v2 if is_v2 else parity
-    if max(cost[k]["cycles"] for k in ("cold", "warm")) > int(cfg["cycles"]):
+    is_teacher = bool(cfg.get("diagnostic_teacher", False))
+    if not is_teacher and max(cost[k]["cycles"] for k in ("cold", "warm")) > int(cfg["cycles"]):
         raise ValueError("timing budget exceeded")
-    if not is_v2 and int(cost["deployed"]) != 31533:
+    if not is_v2 and not is_teacher and int(cost["deployed"]) != 31533:
         raise ValueError(f"deployed param count changed: {cost['deployed']}")
 
     # Quick preflight check (no redundant WAV re-hashing!)
@@ -391,7 +392,7 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
                 t.save(ckpt, eval_net=ev_net)
     decision = select(t.reviews)
     (out / "decision.json").write_text(json.dumps(decision, indent=2, allow_nan=False))
-    export_info = export_if_passed(decision, out, lambda: build_net(cfg), Front, cfg, t.sig)
+    export_info = None if is_teacher else export_if_passed(decision, out, lambda: build_net(cfg), Front, cfg, t.sig)
     status = {
         "name": cfg.get("name"),
         "signature": t.sig,
