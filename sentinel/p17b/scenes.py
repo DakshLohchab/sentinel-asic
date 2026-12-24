@@ -159,7 +159,17 @@ class DrawB:
                         continue
                     cut = lo_eff
                 else:
-                    cut = int(self.rng.integers(cut_lo, hi + 1))
+                    s_prob = float(self.scfg.get("short_cut_prob", 0.0))
+                    if s_prob > 0 and self.rng.random() < s_prob:
+                        s_lo, s_hi = self.scfg.get("short_cut_range", [1500, 2600])
+                        eff_lo = max(cut_lo, int(s_lo))
+                        eff_hi = min(hi, int(s_hi))
+                        if eff_lo <= eff_hi:
+                            cut = int(self.rng.integers(eff_lo, eff_hi + 1))
+                        else:
+                            cut = int(self.rng.integers(cut_lo, hi + 1))
+                    else:
+                        cut = int(self.rng.integers(cut_lo, hi + 1))
                 issues = quality_p17b(x, a, b, cut, relaxed=relaxed)
                 if issues:
                     self.count.update("excluded_" + s for s in issues)
@@ -224,6 +234,8 @@ class DrawB:
         r = self.rng
         target = self.source(target=True)
         _path, x, a, b, n = target
+        if bool(self.scfg.get("probe_continued_no_onset_taper", False)):
+            x = self._read(_path)
         lo_g, hi_g = self.scfg.get("probe_follower_range", [0.30, 0.80])
         end = int(r.integers(FIRST, min(29696, LAST_OTHER - 3200) + 1))
         base = np.zeros(N, dtype=np.float64)
@@ -356,10 +368,17 @@ class DrawB:
 
         pair_id = self.index
         self.index += 1
-        aux_noisy = bool(self.cfg.get("loss", {}).get("aux_include_noisy_targets", True))
+        lcfg = self.cfg.get("loss", {})
+        aux_noisy = bool(lcfg.get("aux_include_noisy_targets", True))
+        aux_all = bool(lcfg.get("aux_include_all_kinds", False))
+        ok_kind = (
+            kind in ("single", "late", "interrupt", "overlap", "transient", "fragment")
+            if aux_all
+            else kind in ("single", "late")
+        )
         aux = (
             clear_window(onset, end, TARGET)
-            if kind in ("single", "late") and (aux_noisy or not others)
+            if ok_kind and (aux_noisy or not others)
             else None
         )
         shared = {

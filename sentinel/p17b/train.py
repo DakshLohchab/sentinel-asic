@@ -307,6 +307,7 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
     review_epochs = {int(e) for e in cfg["review"]}
     ckpt_every = int(cfg["checkpoint_every"])
     eval_raw_too = bool(cfg.get("train", {}).get("eval_raw_too", False))
+    eval_raw_epochs = {int(e) for e in cfg.get("train", {}).get("eval_raw_epochs", cfg["review"])}
     done_reviews = {r["epoch"] for r in t.reviews}
 
     for epoch in range(t.updates // steps + 1, epochs + 1):
@@ -351,7 +352,7 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
             pick, _ = review_p17b(ev_net, t.front, parts["dev"], out, epoch, cost, sig=t.sig)
             t.reviews.append(pick)
             done_reviews.add(epoch)
-            if eval_raw_too:
+            if eval_raw_too and epoch in eval_raw_epochs:
                 review_p17b(t.net.eval(), t.front, parts["dev"], out, epoch, cost, tag="raw", sig=t.sig)
         if epoch % ckpt_every == 0 or epoch in review_epochs:
             ckpt = out / f"epoch_{epoch:02d}.pt"

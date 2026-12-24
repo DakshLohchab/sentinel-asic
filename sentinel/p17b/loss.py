@@ -124,14 +124,24 @@ def objective(logits, aux, y, loss_cfg, batch=None):
     comp_idx = np.flatnonzero(grp == 2)
     amb_idx = np.flatnonzero(grp == 3)
 
-    # 2. Cut streams (dedicated penalty, not diluted across 64 streams)
+    # 2. Cut streams (dedicated penalty, optional multiplier for continued speech cuts)
     if len(cut_idx):
         cut_z = logits[t(cut_idx)]
         cut_costs = _bce_neg(cut_z, eps)
-        mask = torch.ones_like(cut_costs, dtype=torch.bool)
-        cut_loss = _stream_mix(cut_costs, mask, float(loss_cfg.get("cut_worst_frac", 0.85)))
+        w_frac = float(loss_cfg.get("cut_worst_frac", 0.85))
+        per_stream = (1.0 - w_frac) * cut_costs.mean(1) + w_frac * cut_costs.max(1).values
+        speech_mult = float(loss_cfg.get("cut_speech_mult", 1.0))
+        if batch is not None and speech_mult != 1.0:
+            weights = torch.tensor(
+                [speech_mult if batch[idx].context == "speech" else 1.0 for idx in cut_idx],
+                device=logits.device,
+                dtype=logits.dtype,
+            )
+            cut_loss = (per_stream * weights).sum() / weights.sum()
+        else:
+            cut_loss = per_stream.mean()
 
-    # 3. Direct paired contrastive ranking: full_peak - cut_ref >= pair_margin
+    # 3. Direct paired contrastive ranking: full_peak - cut_ref >= pair_margin (with optional logit caps)
     if full_peaks is not None and any(c >= 0 for c in y.cut_rows):
         keep_p = [k for k, c in enumerate(y.cut_rows) if c >= 0]
         p_full = full_peaks[t(keep_p)]
@@ -142,8 +152,24 @@ def objective(logits, aux, y, loss_cfg, batch=None):
         c_global = c_z.max(1).values
         alpha = float(loss_cfg.get("pair_local_frac", 0.5))
         c_ref = alpha * c_local + (1.0 - alpha) * c_global
+        pos_cap = loss_cfg.get("pair_pos_cap")
+        neg_cap = loss_cfg.get("pair_neg_cap")
+        if pos_cap is not None:
+            p_full = torch.clamp(p_full, max=float(pos_cap))
+        if neg_cap is not None:
+            c_ref = torch.clamp(c_ref, min=float(neg_cap))
         margin = float(loss_cfg.get("pair_margin", 6.0))
-        pair_rank = F.softplus(margin - (p_full - c_ref)).mean()
+        pair_vals = F.softplus(margin - (p_full - c_ref))
+        p_speech_mult = float(loss_cfg.get("pair_speech_mult", 1.0))
+        if batch is not None and p_speech_mult != 1.0:
+            pw = torch.tensor(
+                [p_speech_mult if batch[r].context == "speech" else 1.0 for r in c_rows],
+                device=logits.device,
+                dtype=logits.dtype,
+            )
+            pair_rank = (pair_vals * pw).sum() / pw.sum()
+        else:
+            pair_rank = pair_vals.mean()
 
     # 4. Competitor speech streams + batch-level top-k hardest ticks
     if len(comp_idx):

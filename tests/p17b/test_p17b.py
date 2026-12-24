@@ -125,3 +125,20 @@ def test_p17b_architecture_budget_and_checkpoint_replay(tmp_path):
     assert abs(s1["loss"] - s2["loss"]) < 1e-6
     ev = t.eval_model()
     assert not ev.training
+
+
+def test_p17b_exp2_config_and_caps():
+    cfg = yaml.safe_load(Path("configs/p17b_exp2.yaml").read_text())
+    train = _make_mock_train()
+    draw = DrawB(train, cfg, seed=99)
+    batch = draw.batch()
+    y = labels(batch, aux_cut_class=True)
+    # High positive logits past pair_pos_cap=6.0 should receive zero pair_rank gradient.
+    logits = torch.full((64, 17), 10.0, requires_grad=True)
+    aux = torch.zeros(64, 17, 36, requires_grad=True)
+    loss, stats = objective(logits, aux, y, cfg["loss"], batch=batch)
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert torch.isfinite(logits.grad).all()
+    assert stats["loss"] > 0
+

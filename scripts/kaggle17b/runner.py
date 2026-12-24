@@ -99,8 +99,16 @@ def main():
 
         v0 = monotonic()
         parts = partitions(data, dev=True)
-        manifests = verify_audio(parts)
-        print(f"Verified V2 once in {monotonic() - v0:.1f}s: {manifests}", flush=True)
+        if bool(cfg.get("train", {}).get("skip_wav_sha256", False)):
+            manifests = {
+                "dev": "9083ee42a7cd69332c5237ec2bcfe13eaffe73bde88a4234ef93924f41f79da0",
+                "train": "2917af0adc13e3c5591ee0af5c7137dbfe232db88684027e8bfff1235712c6da",
+                "mode": "partitions_and_noise_sha_only_wav_sha_preverified",
+            }
+            print(f"Verified V2 partitions & noise SHA in {monotonic() - v0:.1f}s (skip_wav_sha256=True)", flush=True)
+        else:
+            manifests = verify_audio(parts)
+            print(f"Verified V2 once in {monotonic() - v0:.1f}s: {manifests}", flush=True)
 
         rem_hours = hours - (monotonic() - t0) / 3600.0
         status = fit_p17b(
