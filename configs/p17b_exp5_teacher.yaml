@@ -27,7 +27,7 @@ arch:
 conditions: [clean, '20', '15', '10', '5', '0', '-5']
 probabilities: [0.25, 0.16, 0.08, 0.21, 0.10, 0.10, 0.10]
 
-epochs: 80
+epochs: 60
 steps: 120
 warmup: 5
 peak_lr: 0.0020
@@ -36,7 +36,7 @@ weight_decay: 0.0005
 clip: 5.0
 norm_batches: 4
 checkpoint_every: 20
-review: [40, 60, 80]
+review: [40, 60]
 
 grid: [-12, 16, 0.125]
 reject_all: true

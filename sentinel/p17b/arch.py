@@ -13,7 +13,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from sentinel.p12.stream import blocks
-from sentinel.p14.model import Block, dependencies
+from sentinel.p14.model import Block
 from sentinel.p17.decode import FIRST, STEP
 from sentinel.p17.model import Row, activity
 
@@ -28,12 +28,16 @@ class WakeV2(nn.Module):
         mix_h=64,
         head_mode="mlp_diff",
         head_hidden=16,
+        taps=(8, 0),
     ):
         super().__init__()
         c = list(channels)
         d = list(dilations)
         if len(c) != 5 or len(d) != 5:
             raise ValueError("Expected 5 channels and 5 dilations")
+        taps = tuple(sorted((int(t) for t in taps), reverse=True))
+        if taps[-1] != 0 or taps[0] != 8 or len(taps) < 2:
+            raise ValueError("taps must start at 8 and end at 0, e.g. (8, 4, 2, 0)")
         self.channels = tuple(c)
         self.dilations = tuple(d)
         self.freq_mode = freq_mode
@@ -41,6 +45,8 @@ class WakeV2(nn.Module):
         self.head_mode = head_mode
         self.head_hidden = int(head_hidden)
         self.c_out = c[-1]
+        self.taps = taps  # backward offsets from current frame t (e.g. (8, 4, 2, 0))
+        self.n_taps = len(taps)
 
         self.input = nn.Identity()
         strides = (2, 2, 2, 2, 1)
@@ -74,17 +80,19 @@ class WakeV2(nn.Module):
         self.embedding = nn.Identity()
         self.head = nn.Linear(self.c_out, 36)  # Training-only auxiliary head.
 
+        # For mlp_diff: concat all n_taps embeddings + consecutive diffs (n_taps - 1).
         if head_mode == "linear":
-            self.wake = nn.Linear(self.c_out * 2, 1)
+            self.wake = nn.Linear(self.c_out * self.n_taps, 1)
         elif head_mode == "mlp_diff":
+            in_dim = self.c_out * (2 * self.n_taps - 1)
             self.wake = nn.Sequential(
-                nn.Linear(self.c_out * 3, self.head_hidden),
+                nn.Linear(in_dim, self.head_hidden),
                 nn.ReLU(),
                 nn.Linear(self.head_hidden, 1),
             )
         elif head_mode == "mlp":
             self.wake = nn.Sequential(
-                nn.Linear(self.c_out * 2, self.head_hidden),
+                nn.Linear(self.c_out * self.n_taps, self.head_hidden),
                 nn.ReLU(),
                 nn.Linear(self.head_hidden, 1),
             )
@@ -96,12 +104,10 @@ class WakeV2(nn.Module):
         self.extra_left = 47 - self.span_frames              # align dense ticks to FIRST=16384
 
     def _pool_freq(self, x):
-        # x: (B, C, T, 2) -> (B, T, C)
         if self.freq_mode == "mean":
             return x.mean(-1).transpose(1, 2)
         if self.freq_mode == "weight":
             return (x * self.freq_wt).sum(-1).transpose(1, 2)
-        # concat: (B, T, 2*C) -> (B, T, C)
         b, c, t, f = x.shape
         return self.freq_proj(x.permute(0, 2, 1, 3).reshape(b, t, c * f))
 
@@ -118,15 +124,20 @@ class WakeV2(nn.Module):
         return self.mixer(x)
 
     def pair(self, x):
-        h = self.encode(x)[:, self.extra_left :: 8]
-        return torch.cat((h[:, :-1], h[:, 1:]), dim=-1)
+        h = self.encode(x)
+        end_idx = h.shape[1]
+        base = self.extra_left + 8
+        ticks = list(range(base, end_idx, 8))
+        # Stack ordered taps [h(t-8), ..., h(t)] per tick.
+        parts = [h[:, [i - off for i in ticks]] for off in self.taps]
+        return torch.cat(parts, dim=-1)
 
     def wake_from_pair(self, p_cat):
         if self.head_mode == "mlp_diff":
-            h_prev = p_cat[..., : self.c_out]
-            h_curr = p_cat[..., self.c_out :]
-            feats = torch.cat((h_prev, h_curr, h_curr - h_prev), dim=-1)
-            return self.wake(feats).squeeze(-1)
+            c = self.c_out
+            chunks = [p_cat[..., k * c : (k + 1) * c] for k in range(self.n_taps)]
+            diffs = [chunks[k + 1] - chunks[k] for k in range(self.n_taps - 1)]
+            return self.wake(torch.cat(chunks + diffs, dim=-1)).squeeze(-1)
         return self.wake(p_cat).squeeze(-1)
 
     def forward(self, x, auxiliary=False):
@@ -134,18 +145,26 @@ class WakeV2(nn.Module):
         z = self.wake_from_pair(pair)
         if auxiliary:
             c = self.c_out
-            return z, self.head((pair[..., :c] + pair[..., c:]) * 0.5)
+            return z, self.head((pair[..., :c] + pair[..., -c:]) * 0.5)
         return z
 
 
+def dependencies_v2(net):
+    graph = [{-off for off in net.taps}]
+    for b in reversed(net.blocks):
+        d = b.conv.dilation[0]
+        graph.insert(0, {i - k * d for i in graph[0] for k in range(b.k)})
+    return graph
+
+
 class CacheV2:
-    """Sparse absolute-frame cache supporting WakeV2 (identical dependency scheme to Cache)."""
+    """Sparse absolute-frame cache supporting arbitrary multi-tap WakeV2."""
 
     def __init__(self, net):
         if net.training:
             raise ValueError("freeze BN before caching")
         self.net = net
-        self.graph = dependencies(net)
+        self.graph = dependencies_v2(net)
         self.min_rel = min(self.graph[0])
         self.rf_frames = -self.min_rel + 1
         self.reset()
@@ -153,7 +172,7 @@ class CacheV2:
     def reset(self):
         self.last = None
         self.store = [{} for _ in self.graph]
-        self.previous = None
+        self.emb = {}
 
     @torch.inference_mode()
     def step(self, mel, t):
@@ -182,11 +201,16 @@ class CacheV2:
             dst.update(zip(want, block(torch.cat(windows)).split(1), strict=True))
         for i, indices in enumerate(self.graph):
             self.store[i] = {t + k: self.store[i][t + k] for k in indices}
-        if self.previous is None:
-            self.previous = self.net.mixer(self.store[-1][t - 8])[:, 0]
-        current = self.net.mixer(self.store[-1][t])[:, 0]
-        ordered = torch.cat((self.previous, current), 1)
-        self.previous, self.last = current, t
+        parts = []
+        for off in self.net.taps:
+            abs_idx = t - off
+            if abs_idx not in self.emb:
+                self.emb[abs_idx] = self.net.mixer(self.store[-1][abs_idx])[:, 0]
+            parts.append(self.emb[abs_idx])
+        # Keep only embeddings needed by future t+8 step (t matches future t-8).
+        self.emb = {k: v for k, v in self.emb.items() if k >= t}
+        ordered = torch.cat(parts, 1)
+        self.last = t
         return self.net.wake_from_pair(ordered), ordered
 
 
@@ -195,7 +219,7 @@ def estimate_v2(net, clock=10_000_000, cycle_budget=1_280_000):
     from sentinel.p14.model import Front
 
     front = Front()
-    graph = dependencies(net)
+    graph = dependencies_v2(net)
     training = sum(p.numel() for p in net.parameters())
     deployed = training - sum(p.numel() for p in net.head.parameters())
     dim = net.c_out

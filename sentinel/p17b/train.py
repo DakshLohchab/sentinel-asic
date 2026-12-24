@@ -38,6 +38,7 @@ def build_net(cfg):
             mix_h=acfg.get("mix_h", 64),
             head_mode=acfg.get("head_mode", "mlp_diff"),
             head_hidden=acfg.get("head_hidden", 16),
+            taps=acfg.get("taps", (8, 0)),
         )
     raise ValueError(f"Unknown arch type: {acfg['type']}")
 
@@ -379,13 +380,18 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
         )
         (out / "history.json").write_text(json.dumps(t.history, indent=2))
         ev_net = None
+        eval_cost = (
+            {**cost, "cold": {"cycles": 1250504}, "warm": {"cycles": 235014}}
+            if is_teacher
+            else cost
+        )
         if epoch in review_epochs:
             ev_net = t.eval_model()
-            pick, _ = review_p17b(ev_net, t.front, parts["dev"], out, epoch, cost, sig=t.sig, parity_fn=par_fn)
+            pick, _ = review_p17b(ev_net, t.front, parts["dev"], out, epoch, eval_cost, sig=t.sig, parity_fn=par_fn)
             t.reviews.append(pick)
             done_reviews.add(epoch)
             if eval_raw_too and epoch in eval_raw_epochs:
-                review_p17b(t.net.eval(), t.front, parts["dev"], out, epoch, cost, tag="raw", sig=t.sig, parity_fn=par_fn)
+                review_p17b(t.net.eval(), t.front, parts["dev"], out, epoch, eval_cost, tag="raw", sig=t.sig, parity_fn=par_fn)
         if epoch % ckpt_every == 0 or epoch in review_epochs:
             ckpt = out / f"epoch_{epoch:02d}.pt"
             if not ckpt.exists():
