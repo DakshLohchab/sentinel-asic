@@ -313,9 +313,15 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
     for epoch in range(t.updates // steps + 1, epochs + 1):
         rem_steps = epochs * steps - t.updates
         rem_revs = len([e for e in review_epochs if e >= epoch and e not in done_reviews])
-        need = rem_steps * seconds * 1.4 + 300 * rem_revs
-        if need > hours * 3600 - (time.monotonic() - start):
-            raise RuntimeError(f"Insufficient session budget ({need / 3600:.2f} h needed)")
+        elapsed_total = time.monotonic() - start
+        if elapsed_total >= hours * 3600:
+            raise RuntimeError(f"Session budget exhausted ({elapsed_total / 3600:.2f} h)")
+        # When wav_cache is enabled, the first 4 dry steps read cold FUSE WAVs (~3.5s/step)
+        # before steady-state RAM cache throughput (~0.13s/step). Check projection from epoch 2+.
+        if epoch >= 2 or wav_cache is None:
+            need = rem_steps * seconds * 1.4 + 300 * rem_revs
+            if need > hours * 3600 - elapsed_total:
+                raise RuntimeError(f"Insufficient session budget ({need / 3600:.2f} h needed)")
         then = time.monotonic()
         agg = defaultdict(list)
         for _ in range(steps):
