@@ -155,6 +155,12 @@ class DrawB:
             ):
                 self.count["duration_or_silent"] += 1
                 continue
+            xt = tapered(x)
+            if target and soft_tail:
+                a, b = bounds(xt)
+                if b - a < min_rem + 400 or b - a > max_duration or rms(xt[a:b]) < 0.0005:
+                    self.count["duration_or_silent"] += 1
+                    continue
             cut = 0
             if target:
                 hi = min(cut_hi, b - a - min_rem)
@@ -176,11 +182,11 @@ class DrawB:
                             cut = int(self.rng.integers(cut_lo, hi + 1))
                     else:
                         cut = int(self.rng.integers(cut_lo, hi + 1))
-                issues = quality_p17b(x, a, b, cut, relaxed=relaxed, soft_tail=soft_tail)
+                issues = quality_p17b(xt if soft_tail else x, a, b, cut, relaxed=relaxed, soft_tail=soft_tail)
                 if issues:
                     self.count.update("excluded_" + s for s in issues)
                     continue
-            return path, tapered(x), a, b, cut
+            return path, xt, a, b, cut
         raise ValueError("insufficient unambiguous training speech")
 
     def bed(self, snr):
@@ -354,10 +360,15 @@ class DrawB:
             noise = np.pad(bed[offset : offset + 16000], (0, max(0, offset + 16000 - N)))
             y, lo, hi, valid = component(x, noise, snr, 10 ** r.uniform(-0.3, 0.3))
             if (lo, hi) != (a, b):
-                raise ValueError("unreliable local support")
+                if not bool(self.scfg.get("soft_tail_cuts", False)):
+                    raise ValueError("unreliable local support")
+                a, b = lo, hi
+                n = min(n, max(0, b - a - 160))
             if valid and splice:
                 active = y[a:b].copy()
-                active[-80:] *= np.linspace(1, 0, 80)
+                fade = min(80, len(active))
+                if fade:
+                    active[-fade:] *= np.linspace(1, 0, fade)
                 y *= rms(y[a:b]) / max(1e-10, rms(active))
             for dst, removed in ((full, 0), (cut, n)):
                 width = b - removed
