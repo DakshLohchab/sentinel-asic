@@ -113,10 +113,11 @@ def _pareto(curve, streams, probes):
     }
 
 
-def review_p17b(net, front, part, out, epoch, cost, *, tag=None, sig=None):
+def review_p17b(net, front, part, out, epoch, cost, *, tag=None, sig=None, parity_fn=None):
     """Score all dev conditions with frozen rules; optionally tag subdir (e.g. ema/raw)."""
     if set(part.noise) != {"running_tap"}:
         raise ValueError("development only")
+    par_fn = parity if parity_fn is None else parity_fn
     name = f"dev_{epoch}" if tag is None else f"dev_{epoch}_{tag}"
     folder = Path(out) / name
     folder.mkdir(parents=True, exist_ok=False)
@@ -155,7 +156,7 @@ def review_p17b(net, front, part, out, epoch, cost, *, tag=None, sig=None):
     checks = {}
     for c in ("clean", "10", "W3"):
         x = next(scene(part, "marvin", "dev", c, 1 if c == "W3" else None))[0]
-        checks[c] = parity(net, front, x)
+        checks[c] = par_fn(net, front, x)
     iso = isolated(net, front, part)
     pareto = _pareto(curve, streams, probes)
     report = {

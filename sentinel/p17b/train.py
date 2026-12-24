@@ -20,9 +20,26 @@ from sentinel.p17.model import Wake
 from sentinel.p17.scenes import partitions, verify_audio
 from sentinel.p17.verify import parity
 
+from .arch import WakeV2, estimate_v2, parity_v2
 from .evaluate import export_if_passed, review_p17b, select
 from .loss import labels, objective
 from .scenes import DrawB
+
+
+def build_net(cfg):
+    acfg = cfg.get("arch")
+    if not acfg or acfg.get("type", "wake") == "wake":
+        return Wake()
+    if acfg["type"] == "wake_v2":
+        return WakeV2(
+            channels=acfg.get("channels", cfg.get("channels", (8, 20, 40, 64, 96))),
+            dilations=acfg.get("dilations", (1, 1, 2, 4, 4)),
+            freq_mode=acfg.get("freq_mode", "weight"),
+            mix_h=acfg.get("mix_h", 64),
+            head_mode=acfg.get("head_mode", "mlp_diff"),
+            head_hidden=acfg.get("head_hidden", 16),
+        )
+    raise ValueError(f"Unknown arch type: {acfg['type']}")
 
 
 def rate(epoch, cfg):
@@ -127,7 +144,7 @@ class TrainerB:
         self.draw = DrawB(train, cfg, seed=seed, wav_cache=wav_cache)
         self.aug_rng = np.random.default_rng(seed + 555)
         self.front = Front().to(device)
-        self.net = Wake().to(device)
+        self.net = build_net(cfg).to(device)
         self.ema_decay = float(self.tcfg.get("ema_decay", 0.0))
         self.ema_net = copy.deepcopy(self.net).to(device) if self.ema_decay > 0 else None
         self.opt = torch.optim.AdamW(
@@ -267,10 +284,12 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
         manifests = verify_audio(parts)
     wav_cache = {} if bool(cfg.get("train", {}).get("cache_wavs", True)) else None
     t = TrainerB(parts["train"], cfg, "cuda", resume=resume, wav_cache=wav_cache)
-    cost = estimate(t.net)
+    is_v2 = isinstance(t.net, WakeV2)
+    cost = estimate_v2(t.net) if is_v2 else estimate(t.net)
+    par_fn = parity_v2 if is_v2 else parity
     if max(cost[k]["cycles"] for k in ("cold", "warm")) > int(cfg["cycles"]):
         raise ValueError("timing budget exceeded")
-    if int(cost["deployed"]) != 31533:
+    if not is_v2 and int(cost["deployed"]) != 31533:
         raise ValueError(f"deployed param count changed: {cost['deployed']}")
 
     # Quick preflight check (no redundant WAV re-hashing!)
@@ -278,7 +297,7 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
     if not probe.exists():
         t.save(probe)
     pcm = t.draw.batch()[0].pcm
-    par = parity(t.net.eval(), t.front, pcm)
+    par = par_fn(t.net.eval(), t.front, pcm)
     print("Parity", par, flush=True)
     t.step(update=False)
     torch.cuda.synchronize()
@@ -296,7 +315,12 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
         "torch": str(torch.__version__),
         "seconds_per_dry_step": seconds,
         "parity": par,
-        "cost": {"deployed": cost["deployed"], "cold_cycles": cost["cold"]["cycles"], "warm_cycles": cost["warm"]["cycles"]},
+        "cost": {
+            "deployed": cost["deployed"],
+            "cold_cycles": cost["cold"]["cycles"],
+            "warm_cycles": cost["warm"]["cycles"],
+            "banks_32k": cost.get("banks_32k", 13),
+        },
         "hours": hours,
     }
     (out / "preflight.json").write_text(json.dumps(preflight, indent=2))
@@ -355,18 +379,18 @@ def fit_p17b(root, out, cfg, *, authorized=False, hours=0.0, resume=None, prever
         ev_net = None
         if epoch in review_epochs:
             ev_net = t.eval_model()
-            pick, _ = review_p17b(ev_net, t.front, parts["dev"], out, epoch, cost, sig=t.sig)
+            pick, _ = review_p17b(ev_net, t.front, parts["dev"], out, epoch, cost, sig=t.sig, parity_fn=par_fn)
             t.reviews.append(pick)
             done_reviews.add(epoch)
             if eval_raw_too and epoch in eval_raw_epochs:
-                review_p17b(t.net.eval(), t.front, parts["dev"], out, epoch, cost, tag="raw", sig=t.sig)
+                review_p17b(t.net.eval(), t.front, parts["dev"], out, epoch, cost, tag="raw", sig=t.sig, parity_fn=par_fn)
         if epoch % ckpt_every == 0 or epoch in review_epochs:
             ckpt = out / f"epoch_{epoch:02d}.pt"
             if not ckpt.exists():
                 t.save(ckpt, eval_net=ev_net)
     decision = select(t.reviews)
     (out / "decision.json").write_text(json.dumps(decision, indent=2, allow_nan=False))
-    export_info = export_if_passed(decision, out, Wake, Front, cfg, t.sig)
+    export_info = export_if_passed(decision, out, lambda: build_net(cfg), Front, cfg, t.sig)
     status = {
         "name": cfg.get("name"),
         "signature": t.sig,
