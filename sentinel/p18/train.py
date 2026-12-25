@@ -148,7 +148,17 @@ class TrainerP18:
         path.with_suffix(".sha256").write_text(digest(path))
 
 
-def fit_p18(train_split, dev_split, cfg, out_dir, *, authorized=False, device="cuda", wav_cache=None):
+def fit_p18(
+    train_split,
+    dev_split,
+    cfg,
+    out_dir,
+    *,
+    authorized=False,
+    device="cuda",
+    wav_cache=None,
+    deadline_monotonic=None,
+):
     if not authorized:
         raise PermissionError("GPU training requires explicit owner approval.")
     if device != "cuda" or not torch.cuda.is_available():
@@ -167,6 +177,10 @@ def fit_p18(train_split, dev_split, cfg, out_dir, *, authorized=False, device="c
     review_eps = set(cfg.get("review", [20, 40, 60]))
     ckpt_every = int(cfg.get("checkpoint_every", 10))
     for ep in range(1, epochs + 1):
+        if deadline_monotonic is not None and time.monotonic() >= deadline_monotonic:
+            print(f"BUDGET STOP before epoch {ep}: approaching 1 GPU hour cap.", flush=True)
+            trainer.save(out / f"budget_stop_ep{ep - 1:02d}.pt")
+            break
         t0 = time.monotonic()
         acc = defaultdict(list)
         for _ in range(steps):
