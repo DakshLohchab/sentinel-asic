@@ -318,7 +318,10 @@ class DrawP18S2:
 
         others = []
         if has_follower and end <= LAST_OTHER - 4800:
-            gain_ov = float(r.uniform(0.35, 0.75)) if snr == "clean" else None
+            loud_all = bool(self.scfg.get("cut_speech_follower_loud_all_snr", False))
+            lo_g, hi_g = self.scfg.get("cut_speech_follower_gain_range", [0.35, 0.75])
+            use_loud = (snr == "clean") or (loud_all and snr in ("20", "10"))
+            gain_ov = float(r.uniform(float(lo_g), float(hi_g))) if use_loud else None
             self._add_competitor(base, bed, snr, others, onset=end, gain_scale=gain_ov)
 
         removed = int(r.integers(cut_lo, cut_hi + 1))
@@ -532,10 +535,12 @@ class DrawP18S2:
 class LabelsP18S2:
     events: np.ndarray          # (E, T) bool mask for [0, +256] ms positive peak pool
     rows: list                  # len E: stream index of each full event
+    event_is_short: np.ndarray  # (E,) bool: complete target duration < 350 ms (5600 samples)
     pair_event_idx: list        # len P: indices into rows/events for valid paired full events
     pair_cut_rows: list         # len P: matched valid cut stream index
     pair_cut_windows: np.ndarray  # (P, T) bool mask around cut endpoint [e-128, e+512] ms
     cut_valid_rows: list        # stream indices of valid cut streams (remaining>=640, rrms>=0.015)
+    cut_is_speech: np.ndarray   # (C,) bool: valid cut stream has speech follower (continued)
     full_neg: np.ndarray        # (B, T) bool mask for pos non-shoulder ticks
     group: np.ndarray           # (B,) int: 0=pos, 1=cut, 2=comp, 3=amb
     auxiliary: list             # (row, tick, class_id) in 0..34
@@ -543,12 +548,12 @@ class LabelsP18S2:
 
 def labels_stage2(batch):
     T = len(TIMES)
-    rows, events, aux = [], [], []
+    rows, events, event_is_short, aux = [], [], [], []
     pair_event_idx, pair_cut_rows, pair_cut_windows = [], [], []
     full_neg = np.zeros((len(batch), T), bool)
     group = np.zeros(len(batch), np.int64)
     cut_by_pair = {}
-    cut_valid_rows = []
+    cut_valid_rows, cut_is_speech = [], []
 
     for i, s in enumerate(batch):
         if s.group == "pos":
@@ -557,6 +562,7 @@ def labels_stage2(batch):
             group[i] = 1
             if s.cut_valid:
                 cut_valid_rows.append(i)
+                cut_is_speech.append(s.context == "speech")
                 if s.pair_id is not None:
                     cut_by_pair[s.pair_id] = i
         elif s.group == "comp":
@@ -577,6 +583,9 @@ def labels_stage2(batch):
         eligible = (delay >= 0) & (delay <= 2 * STEP)
         owner = np.where(eligible, delay, np.inf).argmin(0)
         c_idx = cut_by_pair.get(s.pair_id) if s.pair_id is not None else None
+        # For paired_full, recover original complete duration = remaining + cut_samples.
+        dur = (s.remaining + s.cut_samples) if s.scene == "paired_full" else 0
+        is_short = bool(0 < dur < 5600)
         for j, valid in enumerate(eligible):
             pool = valid & (owner == j)
             if not pool.any():
@@ -584,6 +593,7 @@ def labels_stage2(batch):
             ev_i = len(rows)
             events.append(pool)
             rows.append(i)
+            event_is_short.append(is_short)
             if c_idx is not None:
                 pair_event_idx.append(ev_i)
                 pair_cut_rows.append(c_idx)
@@ -592,10 +602,12 @@ def labels_stage2(batch):
     return LabelsP18S2(
         events=np.array(events, bool).reshape(-1, T),
         rows=rows,
+        event_is_short=np.array(event_is_short, bool),
         pair_event_idx=pair_event_idx,
         pair_cut_rows=pair_cut_rows,
         pair_cut_windows=np.array(pair_cut_windows, bool).reshape(-1, T),
         cut_valid_rows=cut_valid_rows,
+        cut_is_speech=np.array(cut_is_speech, bool),
         full_neg=full_neg,
         group=group,
         auxiliary=aux,
@@ -611,7 +623,7 @@ def _bce_neg(z, eps):
 
 
 def objective_stage2(logits, aux, y: LabelsP18S2, loss_cfg: dict):
-    """Recognition-preserving Stage 2a objective with gentle cut & outlier spike damping."""
+    """Recognition-preserving Stage 2 objective with gentle cut & outlier spike damping."""
     def t(x):
         return torch.as_tensor(x, device=logits.device)
 
@@ -622,7 +634,13 @@ def objective_stage2(logits, aux, y: LabelsP18S2, loss_cfg: dict):
     full_peaks = None
     if y.rows:
         full_peaks = logits[t(y.rows)].masked_fill(~t(y.events), -torch.inf).max(1).values
-        pos = _bce_pos(full_peaks, eps).mean()
+        p_vec = _bce_pos(full_peaks, eps)
+        short_w = float(loss_cfg.get("short_pos_boost", 1.0))
+        if short_w != 1.0 and y.event_is_short.any():
+            pw = torch.where(t(y.event_is_short), logits.new_tensor(short_w), logits.new_tensor(1.0))
+            pos = (p_vec * pw).sum() / pw.sum()
+        else:
+            pos = p_vec.mean()
 
     comp_idx = np.flatnonzero(y.group == 2)
     if len(comp_idx):
@@ -659,7 +677,13 @@ def objective_stage2(logits, aux, y: LabelsP18S2, loss_cfg: dict):
         cut_peaks = cut_z.max(1).values
         cut_costs = _bce_neg(cut_z, eps)
         cw_frac = float(loss_cfg.get("cut_worst_frac", 0.80))
-        cut_loss = ((1.0 - cw_frac) * cut_costs.mean(1) + cw_frac * cut_costs.max(1).values).mean()
+        cut_vec = (1.0 - cw_frac) * cut_costs.mean(1) + cw_frac * cut_costs.max(1).values
+        sp_w = float(loss_cfg.get("cut_speech_extra_weight", 1.0))
+        if sp_w != 1.0 and y.cut_is_speech.any():
+            cw = torch.where(t(y.cut_is_speech), logits.new_tensor(sp_w), logits.new_tensor(1.0))
+            cut_loss = (cut_vec * cw).sum() / cw.sum()
+        else:
+            cut_loss = cut_vec.mean()
 
     if full_peaks is not None and y.pair_event_idx:
         p_full = full_peaks[t(y.pair_event_idx)]
