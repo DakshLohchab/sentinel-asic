@@ -111,12 +111,36 @@ def test_hardware_budget_and_queue_patterns():
     net = build_p18_net(_cfg())
     cost = estimate_p18(net)
     assert cost["deployed"] == 28881
+    assert cost["training"] == 30876
     assert cost["rf_frames"] == 63
     assert cost["rf_ms"] == 1008.0
-    assert cost["cold"]["fits_deadline"] is True
-    assert cost["warm"]["fits_deadline"] is True
-    assert cost["cold"]["slack"] > 0
+    assert cost["s_cache_enabled"] is True
+    assert cost["slots_1d_total"] == 4172
+    assert cost["slots_2d_total"] == 12496
+    assert cost["s_cache_bytes_saved"] == 8324
+    assert cost["ssn_unrolled_fdw_extra_bytes"] == 636
+    assert cost["int8_est_bytes_total"] == 78985
+    assert cost["int8_est_bytes_with_unrolled_ssn"] == 79621
+    assert cost["int8_est_slack_bytes"] == 19319
     assert cost["int8_est_banks_packed"] <= 3
+    # Honest 1-MAC @ 10 MHz baseline misses 128 ms deadline.
+    assert cost["cold_1mac_10mhz"]["cycles"] == 1325407
+    assert cost["cold_1mac_10mhz"]["fits_deadline"] is False
+    assert cost["cold_1mac_10mhz_conservative"]["cycles"] == 1372270
+    assert cost["cold_1mac_10mhz_conservative"]["fits_deadline"] is False
+    # Opt2a (2-MAC @ 10 MHz) and Opt2c (1-MAC @ 12 MHz) both clear deadline (fused & cons).
+    assert cost["cold"]["profile"] == "opt2a_2mac_10mhz_fused"
+    assert cost["cold"]["cycles"] == 1150615
+    assert cost["cold"]["fits_deadline"] is True
+    assert cost["cold"]["conservative_cycles"] == 1197479
+    assert cost["cold"]["conservative_fits_deadline"] is True
+    assert cost["warm"]["fits_deadline"] is True
+    assert cost["opt2c_1mac_12mhz"]["cold_fused"]["fits_deadline"] is True
+    assert cost["opt2c_1mac_12mhz"]["cold_conservative"]["fits_deadline"] is True
+    # 2D cache fallback stays accessible when requested.
+    cost_2d = estimate_p18(net, use_s_cache=False)
+    assert cost_2d["s_cache_enabled"] is False
+    assert sum(cost_2d["slots"]) == 12496
     q = verify_schedule_patterns(cost, n_ticks=28118)
     for name, st in q.items():
         assert st["drops"] == 0, f"{name} dropped jobs"
