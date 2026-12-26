@@ -32,6 +32,7 @@ def build_p18_net(cfg):
         stages=stages,
         taps=tuple(acfg.get("taps", (12, 8, 4, 0))),
         head_hidden=acfg.get("head_hidden", 24),
+        n_classes=acfg.get("n_classes", 35),
         dropout=acfg.get("dropout", 0.05),
     )
 
