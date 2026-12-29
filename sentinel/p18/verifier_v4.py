@@ -32,7 +32,11 @@ from .verifier import (
     load_frozen_stage1,
     objective_verifier,
 )
-from .verifier_v2 import mine_verifier_v2_dataset, precompute_dev_bcwake_features
+from .verifier_v2 import (
+    mine_verifier_v2_dataset,
+    precompute_dev_bcwake_features,
+    score_precomputed_dev,
+)
 
 
 def _aux_margin_max(aux_raw: torch.Tensor) -> torch.Tensor:
@@ -160,38 +164,44 @@ def _rank_key_v4(rep: dict) -> tuple:
 
 
 @torch.inference_mode()
-def export_4class_logits_npz(ver: VerifV4, precomputed: dict, out_path: Path, device: str):
+def export_4class_logits_npz(ver: VerifV4, precomputed: dict, cfg: dict, out_path: Path, device: str):
     """Export raw 4-class [neg, cut_ab, cut_co, full] logits on all dev streams & probes."""
     ver.eval()
+    cand_cutoff = float(cfg["cand_cutoff"])
+
+    def _run(mt_np, em_np, ax_np, zw_np):
+        n = len(zw_np)
+        out = np.empty((n, 4), dtype=np.float32)
+        for i in range(0, n, 512):
+            mt = torch.as_tensor(mt_np[i : i + 512], device=device, dtype=torch.float32)
+            em = torch.as_tensor(em_np[i : i + 512], device=device, dtype=torch.float32)
+            ax = torch.as_tensor(ax_np[i : i + 512], device=device, dtype=torch.float32)
+            zz = torch.as_tensor(zw_np[i : i + 512], device=device, dtype=torch.float32)
+            out[i : i + 512] = ver(mt, em, zz, ax).cpu().numpy()
+        return out
+
     arrays = {}
     for c in list(PRIMARY) + list(NEG) + ["0", "-5"]:
         sc = precomputed["streams"][c]
         zw = sc["zw"]
-        T = len(zw)
-        lg = np.full((T, 4), np.nan, dtype=np.float32)
-        idx = sc["cand_idx"]
+        lg = np.full((len(zw), 4), np.nan, dtype=np.float32)
+        idx = sc["sel_idx"]
         if len(idx):
-            mt = torch.as_tensor(sc["mel_tail"], device=device)
-            em = torch.as_tensor(sc["emb"], device=device)
-            ax = torch.as_tensor(sc["aux"], device=device)
-            zz = torch.as_tensor(zw[idx], device=device)
-            lg[idx] = ver(mt, em, zz, ax).cpu().numpy()
+            lg[idx] = _run(sc["mel_tail"], sc["emb"], sc["aux"], sc["z_sel"])
         arrays[f"{c}_zw"] = zw.astype(np.float32)
         arrays[f"{c}_lg4"] = lg
         arrays[f"{c}_live"] = sc["live"].astype(bool)
 
-    for prefix in ("probe", "clean_cut"):
-        pb = precomputed[prefix]
+    for prefix, key in (("probe", "probes"), ("clean_cut", "clean_cuts")):
+        pb = precomputed[key]
         pzw = pb["zw"]
         B, T = pzw.shape
         plg = np.full((B, T, 4), np.nan, dtype=np.float32)
-        bs_i, ts_i = pb["bs_i"], pb["ts_i"]
-        if len(bs_i):
-            mt = torch.as_tensor(pb["mel_tail"], device=device)
-            em = torch.as_tensor(pb["emb"], device=device)
-            ax = torch.as_tensor(pb["aux"], device=device)
-            zz = torch.as_tensor(pzw[bs_i, ts_i], device=device)
-            plg[bs_i, ts_i] = ver(mt, em, zz, ax).cpu().numpy()
+        need = pzw >= cand_cutoff
+        need[:, 1:] |= pzw[:, :-1] >= cand_cutoff
+        bi, ti = np.nonzero(need)
+        if len(bi):
+            plg[bi, ti] = _run(pb["mel_tail"][bi, ti], pb["emb"][bi, ti], pb["aux"][bi, ti], pzw[bi, ti])
         arrays[f"{prefix}_zw"] = pzw.astype(np.float32)
         arrays[f"{prefix}_lg4"] = plg
         arrays[f"{prefix}_live"] = pb["live"].astype(bool)
@@ -341,7 +351,8 @@ def train_verifier_v4(
             ck.with_suffix(".sha256").write_text(digest(ck))
 
             ev_ver = copy.deepcopy(ema_ver).eval()
-            rep = evaluate_verifier_dev(net, front, ev_ver, dev_split, cfg, device=device, precomputed=precomputed)
+            scored = score_precomputed_dev(precomputed, ev_ver, cfg, device=device)
+            rep = evaluate_verifier_dev(net, front, ev_ver, dev_split, cfg, device=device, precomputed=scored)
             (out / f"dev_ver_{ep:02d}.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
             imm = rep.get("best_imm_fa_le_1")
             ext = rep.get("best_ext1_fa_le_1")
@@ -360,7 +371,7 @@ def train_verifier_v4(
                 best_rank = rk
                 best_ep = ep
                 best_ema_sd = {k: v.detach().cpu().clone() for k, v in ev_ver.state_dict().items()}
-                export_4class_logits_npz(ev_ver, precomputed, out / "ver_v4_logits_best.npz", device)
+                export_4class_logits_npz(ev_ver, precomputed, cfg, out / "ver_v4_logits_best.npz", device)
             reviews.append({
                 "epoch": ep,
                 "best_imm_fa_le_1": imm,
