@@ -74,6 +74,26 @@ with tempfile.TemporaryDirectory(prefix="s18v5-") as tmp:
 '''
 
 
+def _pack_teacher_ema(ckpt_path: Path, expected_sha: str) -> tuple[bytes, str, str]:
+    import io
+
+    import torch
+
+    full_sha = digest(ckpt_path)
+    if full_sha != expected_sha:
+        raise ValueError(f"Teacher SHA mismatch for {ckpt_path}: {full_sha} != {expected_sha}")
+    state = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    compact = {
+        "ema_net": state["ema_net"],
+        "source_ckpt_sha256": full_sha,
+        "n_classes": state.get("n_classes", 36),
+    }
+    buf = io.BytesIO()
+    torch.save(compact, buf)
+    raw = buf.getvalue()
+    return raw, hashlib.sha256(raw).hexdigest(), full_sha
+
+
 def build_notebook_v5(cfg_path: str):
     cfg_rel = Path(cfg_path).as_posix()
     cfg_text = Path(cfg_path).read_text(encoding="utf-8")
@@ -85,12 +105,8 @@ def build_notebook_v5(cfg_path: str):
     )
     front_rel = str(cfg.get("frozen_front_json", "configs/p18_stage1_frozen_front.json"))
 
-    t1_p, t2_p = Path(cfg["teacher1_path"]), Path(cfg["teacher2_path"])
-    t1_sha, t2_sha = digest(t1_p), digest(t2_p)
-    if t1_sha != cfg["teacher1_sha256"]:
-        raise ValueError(f"Teacher1 SHA mismatch: {t1_sha} != {cfg['teacher1_sha256']}")
-    if t2_sha != cfg["teacher2_sha256"]:
-        raise ValueError(f"Teacher2 SHA mismatch: {t2_sha} != {cfg['teacher2_sha256']}")
+    t1_raw, t1_pay_sha, t1_sha = _pack_teacher_ema(Path(cfg["teacher1_path"]), cfg["teacher1_sha256"])
+    t2_raw, t2_pay_sha, t2_sha = _pack_teacher_ema(Path(cfg["teacher2_path"]), cfg["teacher2_sha256"])
 
     data = {name: Path(name).read_text(encoding="utf-8") for name in p17_files()}
     for pkg in ("sentinel/p17b", "sentinel/p18", "scripts/kaggle18"):
@@ -109,10 +125,10 @@ def build_notebook_v5(cfg_path: str):
     code = (
         LAUNCHER.replace('"BUNDLE_SHA"', json.dumps(bsha))
         .replace("__BUNDLE_PAYLOAD__", "\n" + b64(comp) + "\n")
-        .replace('"T1_SHA"', json.dumps(t1_sha))
-        .replace("__T1_PAYLOAD__", "\n" + b64(zlib.compress(t1_p.read_bytes(), 9)) + "\n")
-        .replace('"T2_SHA"', json.dumps(t2_sha))
-        .replace("__T2_PAYLOAD__", "\n" + b64(zlib.compress(t2_p.read_bytes(), 9)) + "\n")
+        .replace('"T1_SHA"', json.dumps(t1_pay_sha))
+        .replace("__T1_PAYLOAD__", "\n" + b64(zlib.compress(t1_raw, 9)) + "\n")
+        .replace('"T2_SHA"', json.dumps(t2_pay_sha))
+        .replace("__T2_PAYLOAD__", "\n" + b64(zlib.compress(t2_raw, 9)) + "\n")
         .replace('"CFG_REL"', json.dumps(cfg_rel))
         .replace('"FRONT_REL"', json.dumps(front_rel))
     )

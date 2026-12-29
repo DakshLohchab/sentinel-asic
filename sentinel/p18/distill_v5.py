@@ -37,10 +37,15 @@ from .recog_v3 import (
 
 def _load_teacher(ckpt_path: Path, expected_sha: str, cfg: dict, device: str):
     ckpt_path = Path(ckpt_path)
-    actual_sha = digest(ckpt_path)
-    if expected_sha and actual_sha != expected_sha:
-        raise ValueError(f"Teacher SHA-256 mismatch: {actual_sha} != {expected_sha}")
     state = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    if "source_ckpt_sha256" in state:
+        actual_sha = str(state["source_ckpt_sha256"])
+        if expected_sha and actual_sha != expected_sha:
+            raise ValueError(f"Teacher source SHA-256 mismatch: {actual_sha} != {expected_sha}")
+    else:
+        actual_sha = digest(ckpt_path)
+        if expected_sha and actual_sha != expected_sha:
+            raise ValueError(f"Teacher SHA-256 mismatch: {actual_sha} != {expected_sha}")
     net = build_p18_v3_net(cfg).to(device)
     net.load_state_dict(state["ema_net"], strict=True)
     net.eval()
