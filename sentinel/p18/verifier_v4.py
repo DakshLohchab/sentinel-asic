@@ -308,6 +308,19 @@ def train_verifier_v4(
             idx = torch.from_numpy(idx_np).to(device)
             mb_mel = mel_t[idx]
             mb_emb = emb_t[idx]
+            gj = float(tcfg.get("gain_jitter", 0.0))
+            if gj > 0:
+                mb_mel = mb_mel + (torch.rand((mb_mel.shape[0], 1, 1), device=device) * 2.0 - 1.0) * gj
+            fm_w = int(tcfg.get("freq_mask_w", 0))
+            fm_p = float(tcfg.get("freq_mask_p", 0.0))
+            if fm_w > 0 and fm_p > 0:
+                mb_mel = mb_mel.clone()
+                n_m = mb_mel.shape[-1]
+                for bi in range(mb_mel.shape[0]):
+                    if rng.random() < fm_p:
+                        w = int(rng.integers(1, fm_w + 1))
+                        f0 = int(rng.integers(0, max(1, n_m - w + 1)))
+                        mb_mel[bi, :, f0 : f0 + w] = 0.0
             if mel_noise > 0:
                 mb_mel = mb_mel + torch.randn_like(mb_mel) * mel_noise
             if emb_noise > 0:
@@ -354,6 +367,8 @@ def train_verifier_v4(
             scored = score_precomputed_dev(precomputed, ev_ver, cfg, device=device)
             rep = evaluate_verifier_dev(net, front, ev_ver, dev_split, cfg, device=device, precomputed=scored)
             (out / f"dev_ver_{ep:02d}.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
+            if bool(tcfg.get("save_all_review_npz", False)):
+                export_4class_logits_npz(ev_ver, precomputed, cfg, out / f"ver_v4_logits_ep{ep:02d}.npz", device)
             imm = rep.get("best_imm_fa_le_1")
             ext = rep.get("best_ext1_fa_le_1")
             both = rep.get("best_imm_both_fa1_cuts1")

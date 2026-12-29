@@ -60,10 +60,17 @@ def distill_loss_terms(
     z_t: torch.Tensor,
     aux_t: torch.Tensor,
     loss_cfg: dict,
+    wake_mask: torch.Tensor | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Return (wake_kd_loss, aux_kd_loss) from frozen 2-teacher averaged logits."""
     kd_beta = float(loss_cfg.get("kd_wake_beta", 1.0))
-    wake_kd = F.smooth_l1_loss(z_s, z_t, beta=kd_beta)
+    if wake_mask is not None:
+        if wake_mask.any():
+            wake_kd = F.smooth_l1_loss(z_s[wake_mask], z_t[wake_mask], beta=kd_beta)
+        else:
+            wake_kd = z_s.sum() * 0.0
+    else:
+        wake_kd = F.smooth_l1_loss(z_s, z_t, beta=kd_beta)
 
     temp = float(loss_cfg.get("kd_aux_temp", 2.0))
     log_p_s = F.log_softmax(aux_s / temp, dim=-1)
@@ -168,7 +175,14 @@ class TrainerP18V5Distill:
         z_s, aux_s = self.net(x, auxiliary=True)
         y = labels_recog_max(batch)
         hard_loss, stats = objective_recog_v3(z_s, aux_s, y, self.lcfg, rng=self.neg_rng)
-        wake_kd, aux_kd = distill_loss_terms(z_s, aux_s, z_t, aux_t, self.lcfg)
+        wake_mask = None
+        if bool(self.lcfg.get("kd_wake_pos_only", False)):
+            wake_mask = torch.zeros_like(z_s, dtype=torch.bool)
+            if y.rows:
+                rows_t = torch.as_tensor(y.rows, device=z_s.device)
+                ev_t = torch.as_tensor(y.events, device=z_s.device, dtype=torch.bool)
+                wake_mask[rows_t] = ev_t
+        wake_kd, aux_kd = distill_loss_terms(z_s, aux_s, z_t, aux_t, self.lcfg, wake_mask=wake_mask)
         kw = float(self.lcfg.get("kd_wake_weight", 0.40))
         ka = float(self.lcfg.get("kd_aux_weight", 0.25))
         total = hard_loss + kw * wake_kd + ka * aux_kd
