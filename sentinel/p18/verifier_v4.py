@@ -146,6 +146,7 @@ def build_verifier_v4(cfg: dict) -> VerifV4:
         mel_frames=int(vc.get("mel_frames", 32)),
         channels=int(vc.get("channels", 28)),
         bottleneck=int(vc.get("bottleneck", 12)),
+        emb_dim=int(vc.get("emb_dim", 56)),
         emb_proj_dim=int(vc.get("emb_proj_dim", 10)),
         aux_dim=int(vc.get("aux_dim", 36)),
         aux_proj_dim=int(vc.get("aux_proj_dim", 16)),

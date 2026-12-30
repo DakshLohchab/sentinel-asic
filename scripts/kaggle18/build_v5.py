@@ -87,6 +87,7 @@ def _pack_teacher_ema(ckpt_path: Path, expected_sha: str) -> tuple[bytes, str, s
         "ema_net": state["ema_net"],
         "source_ckpt_sha256": full_sha,
         "n_classes": state.get("n_classes", 36),
+        "arch": state["config"]["arch"] if isinstance(state.get("config"), dict) and "arch" in state["config"] else None,
     }
     buf = io.BytesIO()
     torch.save(compact, buf)

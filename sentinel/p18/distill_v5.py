@@ -46,7 +46,11 @@ def _load_teacher(ckpt_path: Path, expected_sha: str, cfg: dict, device: str):
         actual_sha = digest(ckpt_path)
         if expected_sha and actual_sha != expected_sha:
             raise ValueError(f"Teacher SHA-256 mismatch: {actual_sha} != {expected_sha}")
-    net = build_p18_v3_net(cfg).to(device)
+    t_arch = state.get("arch")
+    if t_arch is None and isinstance(state.get("config"), dict):
+        t_arch = state["config"].get("arch")
+    t_cfg = {**cfg, "arch": t_arch} if t_arch is not None else cfg
+    net = build_p18_v3_net(t_cfg).to(device)
     net.load_state_dict(state["ema_net"], strict=True)
     net.eval()
     for p in net.parameters():
