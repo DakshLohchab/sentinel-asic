@@ -838,15 +838,17 @@ def fit_p18_qat(
         ev_net = copy.deepcopy(trainer.ema_net).eval()
         ev_net.set_quant(quant_w=True, quant_a=True)
         pick, rep = review_p18(ev_net, trainer.front, dev_split, out, ep_idx, cost, stage1_target=stage1_target)
+        dev_dir = out / f"dev_{ep_idx}"
+        dev_dir.mkdir(parents=True, exist_ok=True)
         aux_sum = evaluate_aux_streaming_quick(ev_net, trainer.front, dev_split, device)
-        (out / f"dev_{ep_idx:02d}" / "aux_summary.json").write_text(json.dumps(aux_sum, indent=2))
+        (dev_dir / "aux_summary.json").write_text(json.dumps(aux_sum, indent=2))
         npz_p = out / f"int8_export_ep{ep_idx:02d}.npz"
         json_p = out / f"int8_manifest_ep{ep_idx:02d}.json"
         export_integer_bundle(ev_net, npz_p, json_p)
         # Integer-faithful check on 2 train-only batches
         mel_chk = trainer.front(torch.from_numpy(np.stack([s.pcm for s in trainer.draw.batch()[:8]])).to(device))[:, None]
         int_chk = integer_forward_verify(npz_p, json_p, ev_net.cpu(), mel_chk.cpu())
-        (out / f"dev_{ep_idx:02d}" / "integer_verify.json").write_text(json.dumps(int_chk, indent=2))
+        (dev_dir / "integer_verify.json").write_text(json.dumps(int_chk, indent=2))
         print(f"QAT INT CHECK ep={ep_idx:02d}: {json.dumps(int_chk)}", flush=True)
         trainer.reviews.append({
             "epoch": ep_idx,
