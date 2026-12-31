@@ -96,12 +96,27 @@ def build_notebook_ver4(cfg_path: str, base_ckpt: str | None = None):
     compressed = zlib.compress(json.dumps(data, sort_keys=True).encode("utf-8"), 9)
     bundle_sha = hashlib.sha256(compressed).hexdigest()
     bundle_b64 = "\n".join(textwrap.wrap(base64.b64encode(compressed).decode("ascii"), 110))
-    ckpt_bytes = ckpt_path.read_bytes()
+    import io
+
+    import torch
+
+    state = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    compact = {
+        "ema_net": state["ema_net"],
+        "front": state["front"],
+        "front_stats": state.get("front_stats", {}),
+        "source_ckpt_sha256": actual_sha,
+        "n_classes": state.get("n_classes", 36),
+    }
+    buf = io.BytesIO()
+    torch.save(compact, buf)
+    ckpt_bytes = buf.getvalue()
+    pay_sha = hashlib.sha256(ckpt_bytes).hexdigest()
     ckpt_b64 = "\n".join(textwrap.wrap(base64.b64encode(zlib.compress(ckpt_bytes, 9)).decode("ascii"), 110))
     code = (
         LAUNCHER.replace('"BUNDLE_SHA"', json.dumps(bundle_sha))
         .replace("__BUNDLE_PAYLOAD__", "\n" + bundle_b64 + "\n")
-        .replace('"BASE_SHA"', json.dumps(actual_sha))
+        .replace('"BASE_SHA"', json.dumps(pay_sha))
         .replace("__BASE_CKPT_Z_PAYLOAD__", "\n" + ckpt_b64 + "\n")
         .replace('"CFG_REL"', json.dumps(cfg_rel))
     )

@@ -149,16 +149,21 @@ def build_verifier(cfg: dict) -> VerifV1:
 
 def load_frozen_stage1(ckpt_path: Path, cfg: dict, device: str, *, expected_sha: str | None = None):
     ckpt_path = Path(ckpt_path)
-    actual_sha = digest(ckpt_path)
-    exp = expected_sha or cfg.get("base_checkpoint_sha256")
-    if exp and actual_sha != exp:
-        raise ValueError(f"Base checkpoint SHA-256 mismatch: {actual_sha} != {exp}")
-    if ckpt_path.with_suffix(".sha256").is_file():
-        side = ckpt_path.with_suffix(".sha256").read_text(encoding="utf-8").strip()
-        if actual_sha != side:
-            raise ValueError(f"Base checkpoint sidecar mismatch: {actual_sha} != {side}")
-
     state = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    exp = expected_sha or cfg.get("base_checkpoint_sha256")
+    if "source_ckpt_sha256" in state:
+        actual_sha = str(state["source_ckpt_sha256"])
+        if exp and actual_sha != exp:
+            raise ValueError(f"Base checkpoint source SHA-256 mismatch: {actual_sha} != {exp}")
+    else:
+        actual_sha = digest(ckpt_path)
+        if exp and actual_sha != exp:
+            raise ValueError(f"Base checkpoint SHA-256 mismatch: {actual_sha} != {exp}")
+        if ckpt_path.with_suffix(".sha256").is_file():
+            side = ckpt_path.with_suffix(".sha256").read_text(encoding="utf-8").strip()
+            if actual_sha != side:
+                raise ValueError(f"Base checkpoint sidecar mismatch: {actual_sha} != {side}")
+
     if state.get("ema_net") is None:
         raise ValueError("Base checkpoint missing ema_net")
     net = build_p18_net(cfg).to(device)
