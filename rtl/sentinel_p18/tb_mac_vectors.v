@@ -43,10 +43,14 @@ module tb_mac_vectors;
     reg [15:0] v_exp;
     reg signed [9:0] exp_s;
 
+    reg [2047:0] vec_path;
+
     initial begin
         n_vec = 0; errors = 0;
-        fd = $fopen("/tmp/sentinel_rtl_vecs/mac_req_vectors.hex", "r");
-        if (fd == 0) $fatal(1, "Could not open mac_req_vectors.hex");
+        if (!$value$plusargs("VEC_FILE=%s", vec_path))
+            vec_path = "/tmp/sentinel_rtl_vecs/mac_req_vectors.hex";
+        fd = $fopen(vec_path, "r");
+        if (fd == 0) $fatal(1, "Could not open %0s", vec_path);
         #20 rst_n = 1'b1;
         while (!$feof(fd)) begin
             rc = $fscanf(fd, "%h %h %h %h %h\n", v_acc, v_m, v_sh, v_uo, v_exp);

@@ -1,22 +1,41 @@
 # SENTINEL Phase 1.8 — INT8/UINT8 Quantization & IHP SG13G2 RTL Verification Log
 
 **Branch:** `exp/p18-recog-max`  
-**Status:** Full QAT v2 runs (`sentinel-18-qat-v8-c64`, `sentinel-18-qat-v4-c56`) running/queued on Kaggle Tesla T4.
+**Status:** Full **INT8/UINT8 QAT v2** runs (`V8` `C64_h24` & `V4` `C56_h24`) **completed on Kaggle Tesla T4**, downloaded, evaluated, and **bit-exact RTL Q31 vector verified** (`296/296` vectors each on `V4_QAT_ep12`, `V8_QAT_ep08`, `V8_QAT_ep16`).
 
 ---
 
-## 1. Completed Pre-QAT `UINT8` Post-ReLU + `INT8` Weight PTQ Results (`ep=0`, Zero Training)
+## 1. Full `INT8/UINT8` QAT v2 Results (Kaggle Tesla T4, Train-Only Calib, `G4b_fixed == continuous`)
 
-*(Train-only `DrawP18V2` calibration, `quantile=0.9999, margin=1.05`, exact BN & SSN unrolled folding, zero `dev`/`cal`/`test` leakage!)*
+*(Per-channel symmetric `INT8` weights `[-127, 127]`, asymmetric `UINT8` post-ReLU activations `[0, 255]`, `INT16` pre-sum residual headroom, zero-truncation divisor folding, zero `dev`/`cal`/`test` leakage!)*
 
-| Model | Mode | `cutoff` | Hits (`c/20/10`) | Sum (`/309`) | `FA` (`sil,W0,W1,W2,W3`) | `iso` (`aux/w≥0/w≥c`) | Sparse `G4b_fixed` Max Err (`c/10/W3`) |
-|---|---|---:|---:|---:|---|---|---|
-| `V8_e75` (`C64_h24`) | FP32 Baseline | `3.250` | `92 / 86 / 80` | `258` | `[0,0,0,0,0]` | `101 / 97 / 83` | — |
-| **`V8_e75` (`C64_h24`)** | **`UINT8`-PTQ (`ep=0`)** | **`3.125`** | **`92 / 86 / 80`** | **`258`** | **`[0,0,0,0,0]`** | `100 / 98 / 80` | `0.107 / 5.96e-7 / 4.77e-7` |
-| `V4_e70` (`C56_h24`) | FP32 Baseline | `3.000` | `89 / 88 / 83` | `260` | `[0,0,0,0,0]` | `100 / 98 / 89` | — |
-| **`V4_e70` (`C56_h24`)** | **`UINT8`-PTQ (`ep=0`)** | **`2.625`** | **`89 / 91 / 87`** | **`267`** | **`[0,0,0,0,0]`** | `100 / 98 / 85` | **`9.5e-7 / 4.8e-7 / 9.5e-7`** |
+### A. `V8` (`C64_h24`, `37,917` params, `1,611.1 s`, source sha `fae0264ccd13`)
 
-> **Key Finding:** Switching post-ReLU activations from symmetric signed `INT8` (`[-127, 127]`) to hardware-authentic asymmetric `UINT8` (`[0, 255]`) + zero-truncation divisor folding eliminates PTQ loss completely (`V8_e75`: **0/0/0 hit drop** at `FA==0`; `V4_e70`: **`+7` hits over FP32** at `FA==0` with **`[0,0,0,0,0]`** across all 5 hours!).
+| Checkpoint | `iso` (`aux/w0/wc`) | `int_vs_fq` (`r / rmse / max`) | `FA==0` (`c/20/10`, sum) | `FA≤1` (`c/20/10`, sum) | `FA≤5` (`c/20/10`, sum) | `FA≤10` (`c/20/10`, sum) | `FA≤20` (`c/20/10`, sum) | `W1/W2/W3` max |
+|---|---:|---|---|---|---|---|---|---|
+| FP32 `V8_e75` | `101/97/83` | — | `92/86/80` (`258`) | `93/87/83` (`263`) | `95/94/88` (`277`) | `95/96/91` (`282`) | `98/96/94` (`288`) | `2.842/2.188/3.242` |
+| `ep00` (PTQ) | `100/98/80` | `0.99912 / 0.1213 / 0.4573` | **`92/86/80` (`258`)** | `92/86/80` (`258`) | `95/93/89` (`277`) | **`96/96/92` (`284`)** | `98/96/95` (`289`) | `3.050/1.512/3.061` |
+| `ep04` | `100/97/81` | `0.99884 / 0.1304 / 0.5153` | `90/85/79` (`254`) | `91/86/83` (`260`) | `95/95/89` (`279`) | **`96/97/94` (`287`)** | `97/97/94` (`288`) | `2.238/2.315/3.471` |
+| **`ep08` ★** | `100/98/83` | **`0.99931 / 0.1131 / 0.4471`** | `85/84/73` (`242`) | **`93/88/83` (`264`)** | `95/94/88` (`277`) | `96/97/93` (`286`) | **`98/97/95` (`290`)** | `2.742/1.995/3.819` |
+| `ep12` | `100/96/84` | `0.99874 / 0.1404 / 0.6405` | `87/84/75` (`246`) | `92/87/84` (`263`) | `95/96/89` (`280`) | `97/96/93` (`286`) | `98/96/95` (`289`) | `2.544/2.525/3.728` |
+| **`ep16` ★** | `100/97/84` | **`0.99941 / 0.1202 / 0.4747`** | `86/84/74` (`244`) | `91/88/84` (`263`) | **`96/95/90` (`281`)** | `96/96/93` (`285`) | **`100/96/94` (`290`)** | `1.957/1.745/3.776` |
+
+- **Highlights**: Every operating point from `FA≤1` to `FA≤20` **beats FP32 `V8_e75`** (`ep08`: **`+1`** at `FA≤1`, **`+4`** at `FA≤10`, **`+2`** at `FA≤20` = `93.9%`; `ep16`: **`+4`** at `FA≤5`, **`100/103` clean** at `FA≤20`!). Sparse `G4b_fixed` parity ≤ `9.54e-7` for `ep04..ep16`.
+
+### B. `V4` (`C56_h24`, `30,853` params, `1,699.8 s`, source sha `875a8df4edca`, **0 B spill in Bank 1!**)
+
+| Checkpoint | `iso` (`aux/w0/wc`) | `int_vs_fq` (`r / rmse / max`) | `FA==0` (`c/20/10`, sum) | `FA≤1` (`c/20/10`, sum) | `FA≤5` (`c/20/10`, sum) | `FA≤10` (`c/20/10`, sum) | `FA≤20` (`c/20/10`, sum) | `W1/W2/W3` max |
+|---|---:|---|---|---|---|---|---|---|
+| FP32 `V4_e70` | `100/98/89` | — | `89/88/83` (`260`) | `88/91/87` (`266`) | — | — | — | — |
+| **`ep00` (PTQ)** | `100/98/85` | `0.99876 / 0.1505 / 0.4624` | **`89/91/87` (`267`)** | `89/91/87` (`267`) | `91/91/89` (`271`) | `93/91/89` (`273`) | **`97/92/91` (`280`)** | `2.598/1.794/2.418` |
+| `ep04` | `100/98/89` | `0.99752 / 0.1895 / 0.7963` | `90/89/84` (`263`) | **`90/91/89` (`270`)** | `91/91/89` (`271`) | `91/91/89` (`271`) | `97/93/90` (`280`) | `2.768/2.054/2.200` |
+| **`ep08` ★** | `100/98/90` | **`0.99938 / 0.1095 / 0.5079`** | **`90/90/87` (`267`)** | `91/91/87` (`269`) | `92/92/89` (`273`) | `93/92/90` (`275`) | `94/92/90` (`276`) | `2.481/2.115/2.222` |
+| **`ep12` ★** | `100/97/90` | `0.99878 / 0.1403 / 0.5532` | `90/90/85` (`265`) | **`91/90/89` (`270`)** | `93/91/89` (`273`) | **`95/91/90` (`276`)** | `95/91/90` (`276`) | `2.590/1.938/`**`1.645`** |
+| `ep16` | `100/97/89` | `0.99838 / 0.1963 / 1.3958` | `89/88/85` (`262`) | `90/91/88` (`269`) | `92/91/89` (`272`) | `93/92/89` (`274`) | `93/92/89` (`274`) | `2.666/1.900/2.724` |
+
+- **Highlights**: **`V4 QAT ep12` (`91/90/89 = 270`, `fa=[0,0,1,0,0]`, `W3_max=1.645`!)** is our **all-time highest single-model `FA≤1` streaming score** (`+4` vs FP32 `V4_e70`, `+7` vs FP32 `V8_e75`, `+6` vs `V8 QAT ep08`). **`V4 QAT ep08`** hits **`90/90/87 = 267`** at **`FA==0`** (`+7` vs FP32 `V4_e70`!) with tightest `int_vs_fq` (`r=0.99938, rmse=0.1095`). Sparse `G4b_fixed` parity ≤ `9.54e-7` on **all** epochs `ep00..ep16`!
+
+> **Key Finding:** Switching post-ReLU activations from symmetric signed `INT8` (`[-127, 127]`) to hardware-authentic asymmetric `UINT8` (`[0, 255]`) + zero-truncation divisor folding eliminated PTQ loss and enabled QAT to surpass FP32 across both architectures while cutting `int_vs_fq` max error by **2.3–2.8×** (`V8`: `1.34 → 0.59 → 0.45`; `V4`: `0.82 → 0.51`).
 
 ### Verifier BN-Folded `INT8/UINT8` PTQ (`sentinel/p18/ver_ptq.py`, Train-Only Calib)
 
@@ -25,22 +44,21 @@
 | **`VerifV8 ep05`** (`V8_e75`) | `1.91e-6` | **`1.00000 / 0.0208 / 0.0782`** | **`0.99987 / 0.0869 / 0.5672`** | `7,256` | `2,344` |
 | **`VerifV7 ep05`** (`V4_e70`) | `1.61e-6` | **`0.99997 / 0.0272 / 0.0737`** | **`0.99953 / 0.0986 / 0.8007`** | `7,176` | `2,344` |
 
-### Zero-Truncation True-Integer Parity (`sentinel/p18/qat.py:integer_forward_verify`)
-
-- Folding `AvgPool2d(1, f_stride)` divisor into `trans_pw` `req_m`/`b_int32`, folding `1/F_out` into `m_f2sum_to_s`, and keeping `INT16` pre-sum residual headroom cut `int_vs_fq` max error by **2.3–2.8×**:
-  - `V8_e75`: `r = 0.99898`, `rmse = 0.1294`, `max_abs_err = 0.5913` (`n=272` ticks).
-  - `V4_e70`: `r = 0.99789`, `rmse = 0.1827`, `max_abs_err = 0.8231` (`n=272` ticks).
-
 ---
 
-## 2. Byte-Verified `3 × RM_IHPSG13_1P_8192x32_c4` SRAM Map (`C64_h24 + aux36 + VerifV8`)
+## 2. Byte-Verified `3 × RM_IHPSG13_1P_8192x32_c4` SRAM Maps (`mem_packer.py`)
 
-Using `UINT8` packing for 5-bit `req_shift` values (`rtl/sentinel_p18/mem_packer.py`) and synthesized ROM/LUT for read-only Mel/log2 tables (`4,644 B`):
+Using `UINT8` packing for 5-bit `req_shift` values (`rtl/sentinel_p18/mem_packer.py`):
 
+### `V8_QAT_ep08` (`C64_h24 + aux36 + VerifV8`, ROM Mel/log2 tables `4,644 B`)
 - **Bank 0 (`32,768 / 32,768 B`)**: `16,384 × INT16` PCM ring buffer (`1,024 ms`).
-- **Bank 1 (`32,768 / 32,768 B`)**: Stage-1 `C64_h24` `INT8` weights (`8,192` words).
+- **Bank 1 (`32,768 / 32,768 B`)**: Stage-1 `C64_h24` `INT8` weights (`8,192` words, `0` free).
 - **Bank 2 (`29,936 / 32,768 B`, `+2,832 B` FREE)**: Stage-1 spill (`4,304 B`) + `b_int32/req_m` (`7,316 B`) + `UINT8 req_shift` (`896 B`) + `VerifV8` (`9,036 B` w/ `UINT8` shifts) + `sparse_cache_int8` (`4,288 B`) + `Mel40` (`1,280 B`) + shared `fft/scratch` (`2,816 B`).
-- **Total SRAM:** **`95,472 / 98,304 B`** (`+2.77 KiB` free inside `2.82 mm²` macro area).
+
+### `V4_QAT_ep12` (`C56_h24 + aux36 + VerifV7`, **0 B spill!**)
+- **Bank 0 (`32,768 / 32,768 B`)**: `16,384 × INT16` PCM ring buffer (`1,024 ms`).
+- **Bank 1 (`30,164 / 32,768 B`, `+2,604 B` FREE)**: Stage-1 `C56_h24` `INT8` weights (`7,541` words, **`651` words free, `0 B` spill!**).
+- **Bank 2 (`7,600 B` Stage-1 meta+shifts)**: `b_int32/req_m` (`6,772 B`) + `UINT8 req_shift` (`828 B`), leaving **`25,168 B` free** in Bank 2 for `VerifV7` (`~8,956 B` w/ `UINT8` shifts) + `C56_h24` sparse cache + `Mel40` + shared `fft/scratch` — fits inside `3 × 32 KiB` **even with read-only Mel/log2 tables in SRAM!**
 
 ---
 
@@ -50,6 +68,9 @@ Using `UINT8` packing for 5-bit `req_shift` values (`rtl/sentinel_p18/mem_packer
 - **`iverilog 12.0` + `vvp tb_g4b_hp_env.v`**: **PASS** (multiplier-free HP env, sleep/wake, hang decay `80/32`).
 - **`iverilog 12.0` + `vvp tb_g4b_real_wav.v`**: **PASS** (`46/46` real train Speech Commands V2 speech frames `go/004ae714_nohash_0.wav` **bit-exact**, `live_frames=17`).
 - **`iverilog 12.0` + `vvp tb_mac_pe_2x.v`**: **PASS** (signed `INT8` & unsigned `UINT8` dual-MAC + Q31 dyadic requant).
-- **`iverilog 12.0` + `vvp tb_mac_vectors.v`**: **PASS** (**`356/356`** real exported `V8_e75` Q31 requant vectors **bit-exact**).
+- **`iverilog 12.0` + `vvp tb_mac_vectors.v +VEC_FILE=...`** *(updated to accept `+VEC_FILE` plusarg, widened to `[2047:0]`)*:
+  - **`V4_QAT_ep12`**: **PASS** (**`296/296`** real exported Q31 requant vectors **bit-exact**).
+  - **`V8_QAT_ep08`**: **PASS** (**`296/296`** real exported Q31 requant vectors **bit-exact**).
+  - **`V8_QAT_ep16`**: **PASS** (**`296/296`** real exported Q31 requant vectors **bit-exact**).
 
 *(All silicon area, power, and timing numbers remain analytical projections until full sequencer integration, Yosys synthesis, and OpenROAD P&R on IHP SG13G2.)*

@@ -114,9 +114,17 @@
 
 ---
 
-## 6. Recommended Next Phase (Awaiting Authorization)
+## 7. Completed `INT8/UINT8` QAT v2 & RTL Verification Summary
 
-- **Recommended primary candidate pair** for **INT8 QAT**, **RTL**, and **P&R** on IHP SG13G2:
-  - **Balanced / high-recall**: **`V8_e75` (`C64_h24`) + `VerifV8 ep05` (`imm`, zero wait)** — `92/90/83 @ FA≤1` (`0.5z+0.5sv`), `89/88/78 @ FA==0` (`0.4z+0.3neg+0.3cut`), `74/77/76 @ FA≤1, UI-46_ab=0` (`min_neg_cut`), `W8A32` zero-loss PTQ.
-  - **Strict `UI-46=[0,0]` fallback**: **`V4_e70` (`C56_h24`) + `VerifV7 ep05`** — `66/64/65` (`EXT1`, `cuts=[6,3]`), `62/61/57` (`imm FA==0`, `cuts=[4,2]`), zero-loss `W8A8_maxabs` PTQ, fits `3×32 KiB` even with tables in SRAM.
-- `cal` and `test` partitions remain **strictly closed** for single-shot final verification after explicit user sign-off.
+See full tables and SRAM maps in [`QAT_RTL_REPORT.md`](QAT_RTL_REPORT.md).
+
+- **`V8 QAT v2` (`C64_h24`, `1,611.1 s`, Kaggle T4)**:
+  - **`ep08`**: `FA≤1 @ 2.875`: **`93/88/83` (`264`, `+1` vs FP32)** | `FA≤10 @ 0.375`: **`96/97/93` (`286`, `+4`)** | `FA≤20 @ -0.125`: **`98/97/95` (`290`, `+2`)** | `int_vs_fq`: `r=0.99931, rmse=0.1131, max=0.4471`.
+  - **`ep16`**: `FA≤5 @ 1.500`: **`96/95/90` (`281`, `+4` vs FP32)** | `FA≤20 @ -0.125`: **`100/96/94` (`290`, `100/103` clean)** | `int_vs_fq`: `r=0.99941, rmse=0.1202, max=0.4747`.
+- **`V4 QAT v2` (`C56_h24`, `1,699.8 s`, Kaggle T4, **0 B spill in Bank 1!**)**:
+  - **`ep00` (PTQ)**: `FA==0 @ 2.625`: **`89/91/87` (`267`, `+7` vs FP32)**, `FA≤20 @ 0.000`: **`97/92/91` (`280`)**.
+  - **`ep08`**: `FA==0 @ 2.625`: **`90/90/87` (`267`, `+7` vs FP32)** | `FA≤1 @ 2.000`: `91/91/87` (`269`) | `int_vs_fq`: `r=0.99938, rmse=0.1095, max=0.5079`.
+  - **`ep12`**: **`FA≤1 @ 2.000: 91/90/89` (`270`, `fa=[0,0,1,0,0]`, `W3_max=1.645` — all-time single-model `FA≤1`!)** | `FA≤10 @ 0.875`: `95/91/90` (`276`).
+- **RTL Lint & Simulation (`rtl/sentinel_p18/`)**: `verilator --lint-only -Wall` **0 warnings/errors**; `tb_g4b_hp_env.v` **PASS**; `tb_g4b_real_wav.v` **PASS** (`46/46` real train Speech Commands V2 frames bit-exact); `tb_mac_pe_2x.v` **PASS**; `tb_mac_vectors.v +VEC_FILE=...` **PASS** (**`296/296`** real Q31 requant vectors bit-exact on `V4_QAT_ep12`, `V8_QAT_ep08`, and `V8_QAT_ep16`).
+- **Closed partitions**: `cal` and `test` remain **strictly closed** for single-shot final verification after explicit user sign-off.
+
