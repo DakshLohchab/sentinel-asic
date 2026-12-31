@@ -1,0 +1,94 @@
+# Phase 1.7b Experiment 2: Recall-restoring, bounded pair-ranking, continued-cut focus, faster iteration
+# Targets exp1's findings: keep +0.047/+0.030 cut AUC gains while restoring overlap/single/iso recall
+# and eliminating grad_norm=14.7 clipping + +18 logit blow-up.
+# Exact same Wake architecture (31,533 deployed / 35,025 training params), G4b_fixed, frontend, cache, decoder.
+name: p17b_exp2
+base: fc8643b
+splits: 53f19b762ce2fd84eba66c2d08a153bf82a8dc2b90dacc549a36a145428b6231
+direction: A
+word: marvin
+gate: G4b_fixed
+channels: [8, 20, 40, 64, 96]
+seed: 7319
+batch: 64
+streams: [16, 16, 24, 8]
+samples: 49152
+
+# SNR schedule (keeps -5 dB coverage for 25% of dev negative hours)
+conditions: [clean, '20', '15', '10', '5', '0', '-5']
+probabilities: [0.25, 0.16, 0.08, 0.21, 0.10, 0.10, 0.10]
+
+# Schedule
+epochs: 80
+steps: 120
+warmup: 5
+peak_lr: 0.0025
+floor_fraction: 0.01
+weight_decay: 0.0005
+clip: 5.0
+norm_batches: 4
+checkpoint_every: 20
+review: [40, 60, 80]
+
+# Evaluation grid (identical frozen acceptance rules)
+grid: [-12, 16, 0.125]
+reject_all: true
+cycles: 1280000
+clock: 10000000
+
+# Loss formulation (calibrated recall + bounded contrast + continued focus)
+loss:
+  label_smoothing: 0.005       # finite optimum +/-5.30 (eliminates runaway saturation)
+  pos_weight: 2.0              # restores pkF and overlap/single/iso recall
+  cut_weight: 1.25             # keeps strong cut pressure without crushing hard targets
+  cut_speech_mult: 1.75        # emphasize continued speech cuts (hardest cohort)
+  cut_worst_frac: 0.85
+  pair_rank_weight: 0.40       # stops pair_rank from dominating 47% of total loss / clipping grads
+  pair_margin: 4.5
+  pair_speech_mult: 1.50
+  pair_pos_cap: 6.0            # stops pushing easy marvins to +18; pushes cuts down instead
+  pair_neg_cap: -6.0
+  pair_local_frac: 0.5
+  comp_weight: 1.0             # balanced against pos_weight=2.0
+  comp_worst_frac: 0.85
+  comp_hard_weight: 0.50       # top-k hardest competitor ticks (suppresses 067f61e2-like spikes)
+  comp_hard_k: 6
+  full_neg_weight: 0.50
+  full_neg_worst_frac: 0.75
+  early_shoulder_weight: 0.15  # mild smoothed suppression in [-128, 0) ms
+  amb_weight: 0.25
+  aux_weight: 0.50             # stronger phonetic trunk (unused class 35 for cuts)
+  aux_cut_class: true
+  aux_include_noisy_targets: true
+  aux_include_all_kinds: true  # include interrupt/overlap/transient single-target windows
+
+# Scene synthesis alignment
+scenes:
+  cut_min_samples: 1400        # 87.5 ms
+  cut_max_samples: 4000        # 250 ms
+  short_cut_prob: 0.50         # 50% focused on hardest 94-162 ms tail cuts
+  short_cut_range: [1500, 2600]
+  min_remaining_samples: 800
+  quality_relax: true
+  unfiltered_full_prob: 0.05   # light exposure to censored/clipped positives without diluting recall
+  probe_continued_prob: 0.65   # digital-zero + 0.3-0.8x follower word matching fragments.py
+  probe_continued_no_onset_taper: true
+  probe_follower_range: [0.30, 0.80]
+  overlap_past_end_prob: 0.50
+  overlap_past_max: 4800
+  neg_single_prob: 0.30
+  neg_pair_prob: 0.30
+  seq_burst_words: [3, 4]
+  seq_gap_range: [800, 8800]
+
+# Regularization / BN / EMA / Runtime
+train:
+  freq_mask_prob: 0.15         # lighter masking to preserve quiet /n/ formants
+  freq_mask_max_width: 2
+  ema_decay: 0.995
+  bn_recal_batches: 80
+  bn_recal_pure_silence_frac: 0.05
+  eval_raw_too: true           # measure raw net vs EMA+BN-recal directly on ep 60/80
+  eval_raw_epochs: [60, 80]
+  cache_wavs: true             # ~5.43 GB float32 RAM cache -> ~15s/epoch
+  skip_wav_sha256: true        # V2 already SHA256-verified twice on Kaggle; still verifies names/speakers/noise SHA

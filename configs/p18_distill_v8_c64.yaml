@@ -1,0 +1,137 @@
+name: p18_stage1_v8_c64_poskd_v4v7
+seed: 9091
+epochs: 75
+steps: 120
+batch: 64
+warmup: 5
+peak_lr: 0.0024
+floor_fraction: 0.04
+weight_decay: 0.0006
+clip: 2.0
+checkpoint_every: 15
+review: [45, 60, 75]
+stage1_milestone_target: 95
+
+frozen_front_checkpoint_path: /home/antigravity/sentinel17_baseline/p18_stage1_out/SENTINEL18/p18_stage1_bcresnet_recog/epoch_40.pt
+frozen_front_checkpoint_sha256: 5596f662fefc9b7042ff6b5e3e6a732923d4eba9528d8d03c27b53475ba1f4b5
+frozen_front_json: configs/p18_stage1_frozen_front.json
+
+# Heterogeneous 2-teacher distillation: V4_e70 (C56, FA==0: 89/88/83) + V7_e75 (C64, FA<=5: 97/91/88)
+# Ensemble ceiling: FA==0: 92/90/85 (W3_max=1.949!), FA<=1: 93/90/87, FA<=10: 96/94/89
+teacher1_path: /home/antigravity/sentinel17_baseline/p18_stage1_v4_out/SENTINEL18_V3/p18_stage1_v4_aux36_70ep/epoch_70.pt
+teacher1_sha256: 875a8df4edca140f753c06d695b2740c5a22a591a2f992deaff283ea71524df7
+teacher2_path: /home/antigravity/sentinel17_baseline/p18_stage1_v7_out/SENTINEL18_V3/p18_stage1_v7_c64_h24_aux36/epoch_75.pt
+teacher2_sha256: 9ddd39a3b48f847d6d094f2436ac2ba0cf4c3c1ade63c3a833e738d8542fb48d
+
+changes_from_v6:
+  - Student upgraded C56_h24 (30,933 p) -> C64_h24 (37,917 p, cold=1,177,330 cyc fits 128ms)
+  - Teachers switched to V4_e70 (C56) + V7_e75 (C64) (W3_max=1.949 vs V3+V4's 3.509 -> ZERO bird poisoning!)
+  - Positive-only wake_kd (kd_wake_pos_only=true) + aux_kd=0.30, comp_hard=0.95 / worst_frac=0.78
+  - 75 epochs, seed 9091, review [45, 60, 75]
+
+selection_rule: >-
+  Select one checkpoint and shared cutoff per stated operating point. Require <=1 FA/h
+  in each negative workload (silence/W0/W1/W2/W3) for both continuous and G4b_fixed modes.
+  Maximize worst primary recall (clean/+20/+10), then total hits, then fewer unmatched
+  wakes, then earlier epoch.
+
+conditions: ["clean", "20", "10", "0", "-5"]
+probabilities: [0.30, 0.25, 0.25, 0.12, 0.08]
+
+frontend:
+  n_fft: 512
+  hop: 256
+  n_mels: 32
+  power_floor: 1.0e-6
+  active_margin_bits: 1.0
+
+arch:
+  family: bc_resnet_causal
+  stem_channels: 8
+  stem_t_stride: 2
+  stages:
+    - [16, 3, 1, 2, 4]
+    - [24, 3, 2, 2, 4]
+    - [40, 3, 2, 1, 2]
+    - [64, 3, 4, 1, 2]
+  taps: [12, 8, 4, 0]
+  head_hidden: 24
+  n_classes: 36
+  dropout: 0.07
+
+scenes:
+  batch_pos: 24
+  batch_amb: 6
+  min_source_samples: 640
+  follower_prob: 0.30
+  overlap_past_end_prob: 0.50
+  overlap_past_max: 4800
+  overlap_sir_range_db: [-3.0, 12.0]
+  interrupt_sir_range_db: [-3.0, 15.0]
+  short_pos_prob: 0.32
+  long_pos_prob: 0.32
+  short_max_samples: 5600
+  long_min_samples: 10400
+  confusable_prob: 0.60
+  max_neg_repeats_per_epoch: 2
+  max_pos_repeats_per_epoch: 4
+  confusable_words:
+    - nine
+    - seven
+    - one
+    - learn
+    - down
+    - "on"
+    - follow
+    - forward
+    - happy
+    - five
+    - dog
+    - bird
+    - go
+    - house
+    - "no"
+    - right
+    - up
+    - "off"
+    - backward
+    - wow
+    - left
+  speed_perturb_prob: 0.40
+  speed_range: [0.95, 1.05]
+  dc_drift_prob: 0.25
+  dc_offset_max: 0.008
+  drift_amp_max: 0.012
+  drift_freq_range_hz: [0.15, 1.50]
+
+loss:
+  cut_weight: 0.0
+  pair_rank_weight: 0.0
+  spike_weight: 0.0
+  pos_weight: 1.5
+  comp_weight: 1.15
+  comp_hard_weight: 0.95
+  comp_hard_k: 22
+  comp_worst_frac: 0.78
+  full_neg_weight: 0.55
+  amb_weight: 0.25
+  aux_weight: 0.35
+  stream_aux_neg_weight: 0.20
+  aux_neg_rand_ticks: 6
+  aux_margin_weight: 0.30
+  label_smoothing: 0.005
+  teacher1_weight: 0.50
+  kd_wake_pos_only: true
+  kd_wake_weight: 0.40
+  kd_wake_beta: 1.0
+  kd_aux_weight: 0.30
+  kd_aux_temp: 2.0
+
+train:
+  ema_decay: 0.995
+  freq_mask_max_width: 5
+  freq_mask_prob: 0.35
+  cache_wavs: true
+  skip_wav_sha256: true
+  max_wall_seconds: 3420
+  estimated_review_seconds: 210

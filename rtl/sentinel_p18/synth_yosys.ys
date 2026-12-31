@@ -1,0 +1,27 @@
+# Fast generic Yosys synthesis check for SENTINEL Phase 1.8 RTL blocks.
+# Reports exact FF, latch, multiplier, adder, mux, and gate/cell counts
+# (NOT IHP SG13G2 .lib silicon area — pending OpenROAD P&R!).
+# Run from repo root: yosys -q -s rtl/sentinel_p18/synth_yosys.ys
+
+read_verilog rtl/sentinel_p18/g4b_hp_env.v
+hierarchy -check -top g4b_hp_env
+synth -top g4b_hp_env -noabc
+opt_clean -purge
+log "\n=== SYNTH STATS: g4b_hp_env ==="
+stat
+design -reset
+
+read_verilog rtl/sentinel_p18/mac_pe_2x.v
+hierarchy -check -top mac_pe_2x
+synth -top mac_pe_2x -noabc
+opt_clean -purge
+log "\n=== SYNTH STATS: mac_pe_2x ==="
+stat
+design -reset
+
+read_verilog rtl/sentinel_p18/g4b_hp_env.v rtl/sentinel_p18/mac_pe_2x.v rtl/sentinel_p18/sentinel_top.v
+hierarchy -check -top sentinel_top
+synth -top sentinel_top -noabc
+opt_clean -purge
+log "\n=== SYNTH STATS: sentinel_top ==="
+stat

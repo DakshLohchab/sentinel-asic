@@ -1,0 +1,109 @@
+name: p18_verifier_v7_mf40_c32_v4e70
+seed: 4242
+# Frozen Stage 1 v4 aux36 epoch 70 (non-overfitting aux36=82/79/76, W2=1.62, W3=2.21, proved best verifier proposer!)
+base_checkpoint_path: /home/antigravity/sentinel17_baseline/p18_stage1_v4_out/SENTINEL18_V3/p18_stage1_v4_aux36_70ep/epoch_70.pt
+base_checkpoint_sha256: 875a8df4edca140f753c06d695b2740c5a22a591a2f992deaff283ea71524df7
+cand_cutoff: -1.000
+
+frontend:
+  n_fft: 512
+  hop: 256
+  n_mels: 32
+  power_floor: 1.0e-6
+  active_margin_bits: 1.0
+
+arch:
+  family: bc_resnet_causal
+  stem_channels: 8
+  stem_t_stride: 2
+  stages:
+    - [16, 3, 1, 2, 4]
+    - [24, 3, 2, 2, 4]
+    - [36, 3, 2, 1, 2]
+    - [56, 3, 4, 1, 2]
+  taps: [12, 8, 4, 0]
+  head_hidden: 24
+  n_classes: 36
+  dropout: 0.05
+
+# VerifV7: 640ms Mel (40 frames), channels=32 (7,412 p), ordered 4-segment + last frame, anti-overfit reg!
+verifier:
+  mel_frames: 40
+  channels: 32
+  bottleneck: 12
+  emb_dim: 56
+  emb_proj_dim: 10
+  aux_dim: 36
+  aux_proj_dim: 16
+  hidden_dim: 28
+  dropout: 0.18
+
+mining:
+  n_pos_streams: 10000
+  n_cut_pairs: 13000
+  n_neg_minutes: 1800
+  neg_cand_cutoff: -1.75
+  max_neg_ticks: 14000
+  max_neg_source_repeats: 4
+  confusable_prob: 0.60
+  pair_conditions: ["clean", "20", "10", "0"]
+  pair_probabilities: [0.30, 0.25, 0.25, 0.20]
+  conditions: ["clean", "20", "10", "0", "-5"]
+  probabilities: [0.30, 0.25, 0.25, 0.15, 0.05]
+  neg_conditions: ["clean", "20", "10", "0", "-5"]
+  neg_probabilities: [0.20, 0.25, 0.25, 0.20, 0.10]
+  cut_min_samples: 1600
+  cut_max_samples: 4000
+  faint_rms_threshold: 0.012
+  faint_sample_weight: 0.35
+  start_aligned_prob: 0.50
+  fade80_prob: 0.50
+  speech_follower_prob: 0.55
+  speech_follower_range: [0.30, 0.80]
+  overlap_sir_range_db: [-3.0, 12.0]
+  overlap_past_end_prob: 0.50
+  overlap_past_max: 4800
+
+train:
+  epochs: 25
+  batch_size: 256
+  peak_lr: 0.0018
+  floor_fraction: 0.08
+  warmup_epochs: 3
+  weight_decay: 0.01
+  clip: 2.0
+  ema_decay: 0.990
+  gain_jitter: 0.08
+  freq_mask_w: 4
+  freq_mask_p: 0.40
+  mel_noise_std: 0.05
+  emb_noise_std: 0.04
+  review_epochs: [5, 10, 15, 20, 25]
+  save_all_review_npz: true
+  cache_wavs: true
+  max_wall_seconds: 3420
+
+loss:
+  class_weights: [1.8, 1.4, 1.8, 2.0]
+  ce_weight: 1.0
+  margin_weight: 1.0
+  margin_neg_weight: 1.8
+  margin_ab_weight: 1.4
+  margin_co_weight: 1.8
+  margin_pos_weight: 2.2
+  label_smoothing: 0.05
+
+hardware:
+  opt2a_base_cold_cycles: 1199180
+  opt2a_base_warm_cycles: 181710
+  opt2a_ver_cycles: 29000
+  opt2a_clock_hz: 10000000
+  opt2c_base_cold_cycles: 1375050
+  opt2c_base_warm_cycles: 214130
+  opt2c_ver_cycles: 58000
+  opt2c_clock_hz: 12000000
+
+eval:
+  tau_grid: [-6.0, 8.0, 0.25]
+  ext_delta_grid: [0.5, 1.0, 1.5, 2.0]
+  ext_combine: ["mean", "latest"]

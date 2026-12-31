@@ -1,0 +1,84 @@
+# Phase 1.7b Experiment 1: Balanced event/cut/hard-neg loss + domain-aligned scenes + EMA/BN-recal
+# Preserves exact Wake architecture (31,533 deployed / 35,025 training params),
+# G4b_fixed gate, frontend, sparse cache, decoder, and frozen acceptance rules.
+name: p17b_exp1
+base: fc8643b
+splits: 53f19b762ce2fd84eba66c2d08a153bf82a8dc2b90dacc549a36a145428b6231
+direction: A
+word: marvin
+gate: G4b_fixed
+channels: [8, 20, 40, 64, 96]
+seed: 7319
+batch: 64
+streams: [16, 16, 24, 8]
+samples: 49152
+
+# Training SNR distribution (adds -5 dB matching 25% of dev negative hours)
+conditions: [clean, '20', '15', '10', '5', '0', '-5']
+probabilities: [0.24, 0.14, 0.08, 0.20, 0.10, 0.12, 0.12]
+
+# Schedule
+epochs: 80
+steps: 120
+warmup: 5
+peak_lr: 0.0025
+floor_fraction: 0.01
+weight_decay: 0.001
+clip: 5.0
+norm_batches: 4
+checkpoint_every: 10
+review: [20, 40, 60, 80]
+
+# Evaluation grid (identical frozen acceptance rules)
+grid: [-12, 16, 0.125]
+reject_all: true
+cycles: 1280000
+clock: 10000000
+
+# Loss formulation (H1 + H4)
+loss:
+  label_smoothing: 0.01        # caps optimal logit magnitude near +/-4.60, eliminating saturation
+  pos_weight: 1.0
+  cut_weight: 2.0              # fixes 6.6:1 full-vs-cut bias; cuts penalized >= positives
+  cut_worst_frac: 0.85         # emphasize peak tick on every cut stream
+  pair_rank_weight: 1.0        # direct contrastive margin: full_peak - cut_peak >= pair_margin
+  pair_margin: 6.0
+  pair_local_frac: 0.5         # mix local [e-128, e+512] cut max and global cut max
+  comp_weight: 1.25            # dedicated competitor speech term (not diluted by ambient/silence)
+  comp_worst_frac: 0.85
+  comp_hard_weight: 0.75       # batch-level top-k hardest ticks over all competitor ticks (no log-N bias)
+  comp_hard_k: 8
+  full_neg_weight: 0.75        # non-shoulder ticks on full streams (includes premature [-512,-128))
+  full_neg_worst_frac: 0.75
+  early_shoulder_weight: 0.0   # keep [-128, 0) ms masked in exp1; flip if premature persists
+  amb_weight: 0.25             # ambient/silence streams
+  aux_weight: 0.35             # auxiliary 36-class CE (class 35 activated for cut windows!)
+  aux_cut_class: true
+  aux_include_noisy_targets: true
+
+# Scene synthesis alignment (H2)
+scenes:
+  cut_min_samples: 1200        # 75 ms (broader coverage around 100 ms boundary)
+  cut_max_samples: 4800        # 300 ms
+  min_remaining_samples: 800   # allow shorter prefixes (50 ms)
+  quality_relax: true          # softer weak-tail filter so soft-/n/ 100 ms cuts are trained
+  unfiltered_full_prob: 0.20   # expose full-only draws to censored/clipped/weak marvin sources
+  probe_continued_prob: 0.50   # match fragments.py: digital-zero bed + 0.3-0.8x follower word
+  probe_follower_range: [0.30, 0.80]
+  overlap_past_end_prob: 0.50  # allow overlap competitors to extend past marvin's end
+  overlap_past_max: 4800
+  neg_single_prob: 0.34        # 1/3 single, 1/3 overlapping pair, 1/3 sequential 3-4 word burst
+  neg_pair_prob: 0.33
+  seq_burst_words: [3, 4]
+  seq_gap_range: [800, 8800]   # 50 ms - 550 ms gaps (W2/W3 cadence)
+
+# Regularization / BN / EMA (H3 + H4)
+train:
+  freq_mask_prob: 0.30         # training-only Mel freq mask (no time mask, preserves final /n/)
+  freq_mask_max_width: 3
+  ema_decay: 0.995
+  bn_recal_batches: 80         # unpaired train-only BN recalibration before review (0 deploy cost)
+  bn_recal_pure_silence_frac: 0.05
+  eval_raw_too: false          # keep eval fast; compare raw vs EMA+BN-recal when desired
+  cache_wavs: true             # cache decoded float32 train WAVs in host RAM (~5.43 GB) for speed
+  prefetch_batches: 0          # deterministic main-thread sampling; RAM cache eliminates disk I/O

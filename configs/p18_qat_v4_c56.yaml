@@ -1,0 +1,131 @@
+name: p18_qat_v4_c56_h24
+seed: 2026
+epochs: 16
+steps: 120
+batch: 64
+warmup: 1
+peak_lr: 0.00025
+floor_fraction: 0.05
+weight_decay: 0.0002
+clip: 2.0
+checkpoint_every: 4
+review: [0, 4, 8, 12, 16]
+stage1_milestone_target: 95
+
+frozen_front_checkpoint_path: /home/antigravity/sentinel17_baseline/p18_stage1_out/SENTINEL18/p18_stage1_bcresnet_recog/epoch_40.pt
+frozen_front_checkpoint_sha256: 5596f662fefc9b7042ff6b5e3e6a732923d4eba9528d8d03c27b53475ba1f4b5
+frozen_front_json: configs/p18_stage1_frozen_front.json
+
+source_checkpoint_path: /home/antigravity/sentinel17_baseline/p18_stage1_v4_out/SENTINEL18_V3/p18_stage1_v4_aux36_70ep/epoch_70.pt
+source_checkpoint_sha256: 875a8df4edca140f753c06d695b2740c5a22a591a2f992deaff283ea71524df7
+
+qat:
+  learnable_act: true
+  calib_batches: 8
+  calib_quantile: 0.9999
+  calib_margin: 1.05
+  act_lr_mult: 0.50
+
+selection_rule: >-
+  Evaluate quantized W8ch/A8u(ReLU)/A8s(signed) BN/SSN-folded model on frozen dev protocol
+  for both continuous and G4b_fixed modes. Compare epoch 0 (PTQ baseline) vs epochs 4..16 (QAT).
+  Maximize worst primary recall at <=1 FA/h, then total hits, then W3_max tightness.
+
+conditions: ["clean", "20", "10", "0", "-5"]
+probabilities: [0.30, 0.25, 0.25, 0.12, 0.08]
+
+frontend:
+  n_fft: 512
+  hop: 256
+  n_mels: 32
+  power_floor: 1.0e-6
+  active_margin_bits: 1.0
+
+arch:
+  family: bc_resnet_causal
+  stem_channels: 8
+  stem_t_stride: 2
+  stages:
+    - [16, 3, 1, 2, 4]
+    - [24, 3, 2, 2, 4]
+    - [36, 3, 2, 1, 2]
+    - [56, 3, 4, 1, 2]
+  taps: [12, 8, 4, 0]
+  head_hidden: 24
+  n_classes: 36
+  dropout: 0.05
+
+scenes:
+  batch_pos: 24
+  batch_amb: 6
+  min_source_samples: 640
+  follower_prob: 0.30
+  overlap_past_end_prob: 0.50
+  overlap_past_max: 4800
+  overlap_sir_range_db: [-3.0, 12.0]
+  interrupt_sir_range_db: [-3.0, 15.0]
+  short_pos_prob: 0.32
+  long_pos_prob: 0.32
+  short_max_samples: 5600
+  long_min_samples: 10400
+  confusable_prob: 0.60
+  max_neg_repeats_per_epoch: 2
+  max_pos_repeats_per_epoch: 4
+  confusable_words:
+    - nine
+    - seven
+    - one
+    - learn
+    - down
+    - "on"
+    - follow
+    - forward
+    - happy
+    - five
+    - dog
+    - bird
+    - go
+    - house
+    - "no"
+    - right
+    - up
+    - "off"
+    - backward
+    - wow
+    - left
+  speed_perturb_prob: 0.40
+  speed_range: [0.95, 1.05]
+  dc_drift_prob: 0.25
+  dc_offset_max: 0.008
+  drift_amp_max: 0.012
+  drift_freq_range_hz: [0.15, 1.50]
+
+loss:
+  cut_weight: 0.0
+  pair_rank_weight: 0.0
+  spike_weight: 0.0
+  pos_weight: 1.5
+  comp_weight: 1.15
+  comp_hard_weight: 0.95
+  comp_hard_k: 22
+  comp_worst_frac: 0.78
+  full_neg_weight: 0.55
+  amb_weight: 0.25
+  aux_weight: 0.35
+  stream_aux_neg_weight: 0.20
+  aux_neg_rand_ticks: 6
+  aux_margin_weight: 0.30
+  label_smoothing: 0.005
+  kd_wake_pos_only: true
+  kd_wake_weight: 0.50
+  kd_wake_beta: 0.5
+  kd_aux_weight: 0.25
+  kd_aux_temp: 2.0
+
+train:
+  ema_decay: 0.990
+  freq_mask_max_width: 4
+  freq_mask_prob: 0.30
+  cache_wavs: true
+  skip_wav_sha256: true
+  max_wall_seconds: 3420
