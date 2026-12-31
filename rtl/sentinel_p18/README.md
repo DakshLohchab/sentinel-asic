@@ -20,10 +20,10 @@ Target architecture: **`BCWake` (`C64_h24` primary / `C56_h24` fallback) + `Veri
 |---|---|---|---:|
 | Bank 0 | `RM_IHPSG13_1P_8192x32_c4` | `16,384 × INT16` PCM ring buffer (`1,024 ms`) | `32,768` |
 | Bank 1 | `RM_IHPSG13_1P_8192x32_c4` | Stage-1 `INT8` weights (`C64_h24` unrolled SSN; tail spills to Bank 2) | `32,768` |
-| Bank 2 | `RM_IHPSG13_1P_8192x32_c4` | Weight spill + `INT32` biases/Q31 multipliers + sparse cache (`4,288 B`) + `VerifV8` (`8,444 B` incl. B32) + `Mel40` (`1,280 B`) + shared `fft/scratch` (`2,816 B`) | `28,941` *(w/ ROM tables)* |
+| Bank 2 | `RM_IHPSG13_1P_8192x32_c4` | Weight spill (`4,304 B`) + `b_int32/req_m` (`7,316 B`) + `UINT8 req_shift` (`896 B`) + `VerifV8` (`9,036 B`) + sparse cache (`4,288 B`) + `Mel40` (`1,280 B`) + shared `fft/scratch` (`2,816 B`) | `29,936` *(+2,832 B free!)* |
 | ROM/LUT | Synthesized logic | Read-only Mel filterbank / log2 / norm tables (`4,644 B`) | `0` SRAM |
 
-*(Total SRAM: **`94,477 B` / `98,304 B`** = **`+3,827 B` free** for `C64_h24 + aux36 + VerifV8`! All SRAM/area/timing/power figures remain analytical projections until full sequencer integration, Yosys synthesis, and OpenROAD P&R.)*
+*(Byte-verified total SRAM: **`95,472 B` / `98,304 B`** = **`+2,832 B` (`+2.77 KiB`) free** inside `3 × 32 KiB` for `C64_h24 + aux36 + VerifV8`! All area/timing/power figures remain analytical projections until full sequencer integration, Yosys synthesis, and OpenROAD P&R.)*
 
 ## 3. Verification Commands
 
