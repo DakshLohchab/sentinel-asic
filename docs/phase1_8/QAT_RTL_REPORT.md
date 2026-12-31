@@ -72,5 +72,47 @@ Using `UINT8` packing for 5-bit `req_shift` values (`rtl/sentinel_p18/mem_packer
   - **`V4_QAT_ep12`**: **PASS** (**`296/296`** real exported Q31 requant vectors **bit-exact**).
   - **`V8_QAT_ep08`**: **PASS** (**`296/296`** real exported Q31 requant vectors **bit-exact**).
   - **`V8_QAT_ep16`**: **PASS** (**`296/296`** real exported Q31 requant vectors **bit-exact**).
+  - **`VerifV8_ep05`** (`BN-folded W8A8/UINT8`, `9,020 B` aligned): **PASS** (**`118/118`** real Q31 requant vectors **bit-exact**).
+  - **`VerifV7_ep05`** (`BN-folded W8A8/UINT8`, `8,940 B` aligned): **PASS** (**`118/118`** real Q31 requant vectors **bit-exact**).
 
-*(All silicon area, power, and timing numbers remain analytical projections until full sequencer integration, Yosys synthesis, and OpenROAD P&R on IHP SG13G2.)*
+---
+
+## 4. End-to-End Quantized Cascade on `dev` (`scripts/p18_eval_quant_cascade.py`)
+
+*(Full two-stage **quantized** pipeline: `Stage-1 QAT (INT8/UINT8)` → `Verif BN-folded W8A8/UINT8 PTQ`, train-only calibration, `G4b_fixed` gating, frozen `p14` cuts + `UI-46` supplementary tier, zero `cal`/`test` access!)*
+
+### A. `V8_QAT_ep08 + VerifV8 ep05` (`calib=1,648`, `fold_diff=9.54e-7`, `dev W8A8 vs FP32: n=13,480, r=0.999782, rmse=0.05682`)
+
+| Rule (`imm`, zero wait) | Mode | `FA==0` (`c/20/10`, sum) | `FA≤1` (`c/20/10`, sum) | `FA≤5` (`c/20/10`, sum) | `cuts` (`p14` / `UI-46` @ `FA≤1`) |
+|---|---|---:|---:|---:|---|
+| `0.5zw+0.5sv` | `QAT + FP32 Verif` | `88/83/78` (`249`) | `92/89/83` (`264`) | `92/95/88` (`275`) | `[69,81]` / `[27,38]` |
+| **`0.5zw+0.5sv` ★** | **`QAT + W8A8 Verif`** | `85/81/77` (`243`) | **`92/88/82` (`262`)** | **`92/95/88` (`275`)** | `[68,74]` / `[27,34]` |
+| **`0.4zw+0.3neg+0.3cut`** | **`QAT + W8A8 Verif`** | `85/79/77` (`241`) | **`90/89/83` (`262`)** | **`92/96/87` (`275`)** | `[77,81]` / `[31,38]` |
+| **`sv_only` ★** | **`QAT + W8A8 Verif`** | `67/72/66` (`205`) | **`78/78/77` (`233`)** | **`86/87/86` (`259`)** | `[19,27]` / `[2,6]` |
+| `min_neg_cut` | `QAT + W8A8 Verif` | `64/71/67` (`202`) | `71/77/74` (`222`) | `80/83/83` (`246`) | `[12,19]` / `[1,6]` |
+| `m_cut_only` | `QAT + W8A8 Verif` | `48/55/44` (`147`) | `63/63/56` (`182`) | `83/83/82` (`248`) | **`[3,2]` / `[0,1]`** |
+
+### B. `V4_QAT_ep12 + VerifV7 ep05` (**0 B spill!**, `calib=1,876`, `fold_diff=5.96e-7`, `dev W8A8 vs FP32: n=15,312, r=0.999395, rmse=0.08494`)
+
+| Rule (`imm`, zero wait) | Mode | `FA==0` (`c/20/10`, sum) | `FA≤1` (`c/20/10`, sum) | `FA≤5` (`c/20/10`, sum) | `cuts` (`p14` / `UI-46` @ `FA≤1`) |
+|---|---|---:|---:|---:|---|
+| `0.4zw+0.3neg+0.3cut` | `QAT + FP32 Verif` | `85/85/82` (`252`) | `86/86/83` (`255`) | `90/92/87` (`269`) | `[74,69]` / `[32,28]` |
+| **`0.4zw+0.3neg+0.3cut` ★** | **`QAT + W8A8 Verif`** | **`85/86/81` (`252`)** | **`86/86/83` (`255`)** | `90/91/87` (`268`) | `[74,69]` / `[32,28]` *(0 loss!)* |
+| **`0.5zw+0.5sv`** | **`QAT + W8A8 Verif`** | `80/79/78` (`237`) | **`88/84/81` (`253`)** | `90/89/85` (`264`) | `[60,67]` / `[22,27]` *(0 loss!)* |
+| **`sv_only` (`UI-46=0/0`) ★** | **`QAT + W8A8 Verif`** | `63/62/59` (`184`) | **`64/63/60` (`187`)** | **`79/77/75` (`231`)** | **`[6,3]` / `[0,0]`!!** *(0 loss!)* |
+| **`zw+neg_cut>=1.5` (`UI-46=0/0`)** | **`QAT + W8A8 Verif`** | **`60/61/59` (`180`)** | **`60/61/59` (`180`)** | `60/61/59` (`180`) | **`[5,2]` / `[0,0]`!!** *(0 loss!)* |
+| `m_cut_only` (`UI-46=0/0`) | `QAT + W8A8 Verif` | `52/59/51` (`162`) | `59/62/58` (`179`) | **`66/67/63` (`196`)** | **`[4,1]` / `[0,0]`!!** |
+
+---
+
+## 5. Generic Yosys 0.33 Synthesis Check (`rtl/sentinel_p18/synth_yosys.ys`, `synth -noabc`)
+
+*(Generic cell & FF counts — **0 CHECK problems, 0 latches, 0 inferred memories**. Not mapped to IHP SG13G2 `.lib` standard-cell area yet.)*
+
+| Module | Total Generic Cells | FFs (`$_DFFE_PN0P_ + $_DFF_PN0_`) | Key Notes |
+|---|---:|---:|---|
+| **`g4b_hp_env`** | **`1,680`** | `117` (`115 + 2`) | Always-on, **multiplier-free** (`626 AND, 270 OR, 382 XOR, 147 MUX, 138 NOT`). |
+| **`mac_pe_2x`** | **`9,419`** | `43` (`42 + 1`) | Power-gated outside `ST_SLEEP`; dominated by unmapped `32×32` Q31 requantizer (`4,426 AND, 2,824 XOR`). |
+| **`sentinel_top`** *(total w/ submodules)* | **`11,531`** | — | Top-level FSM/addressing wrapper adds only **`433` cells** (prior to full microcode sequencer). |
+
+*(All silicon area, power, and timing numbers remain analytical projections until full sequencer integration, Yosys synthesis with IHP SG13G2 `.lib`, and OpenROAD P&R.)*
